@@ -5,10 +5,10 @@
     'pluralLabel',
 ])
 
-<div class="px-8 py-7 border-b border-[var(--border)]">
+<div class="px-4 py-4 sm:px-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-            <h3 class="list-header-title">{{ $title }}</h3>
+            <h2 class="list-header-title">{{ $title }}</h2>
             <p class="list-header-subtitle">{{ $items->total() }} {{ Str::plural($singularLabel, $items->total()) }} {{ __('total') }}</p>
         </div>
         @if($items->hasPages())

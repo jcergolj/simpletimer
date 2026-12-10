@@ -1,11 +1,11 @@
 <x-layouts.app :title="__('Reports')">
-    <div class="space-y-8">
+    <div class="space-y-6">
         <!-- Page Header -->
         <x-page-header title="Reports" subtitle="View detailed time tracking reports and export data." />
 
         <!-- Filters -->
-        <div class="card mx-4 sm:mx-0 p-8">
-            <h2 class="font-display section-heading">{{ __('Report Filters') }}</h2>
+        <div class="card card-padded">
+            <h2 class="section-heading">{{ __('Filters') }}</h2>
             <form method="GET" action="{{ route('reports.index') }}" data-controller="date-filter responsive-form">
                 <!-- Mobile: Stacked layout -->
                 <div class="block xl:hidden" data-responsive-form-layout>
@@ -147,12 +147,12 @@
                     </a>
 
                     <!-- Summary Stats Inline -->
-                    <div class="flex gap-6 text-sm">
-                        <div class="text-center">
+                    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                        <div>
                             <div class="text-gray-500">{{ __('Total Hours') }}</div>
                             <div class="text-lg font-bold text-gray-900">{{ number_format($reportData->totalHours, 1) }}h</div>
                         </div>
-                        <div class="text-center">
+                        <div>
                             <div class="text-gray-500">{{ __('Total Earnings') }}</div>
                             @if($reportData->earningsByCurrency->isNotEmpty())
                                 <div class="text-lg font-bold text-gray-900">

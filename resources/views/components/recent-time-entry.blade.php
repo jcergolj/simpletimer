@@ -1,14 +1,14 @@
 @props(['entry', 'runningTimer' => null])
 
 <turbo-frame id="time-entry-{{ $entry->id }}">
-    <div class="px-4 sm:px-8 py-4 sm:py-6 hover:bg-gray-50 transition-colors group">
-        <!-- Mobile Layout (sm and below) -->
-        <div class="sm:hidden">
+    <div class="px-4 py-4 sm:px-5">
+        <!-- Stacked layout below large screens -->
+        <div class="lg:hidden">
             <div class="flex items-start justify-between mb-3">
                 <div class="flex-1 min-w-0">
-                    <h4 class="font-semibold text-base text-gray-900 truncate">
+                    <h3 class="font-semibold text-base text-gray-900 truncate">
                         {{ $entry->client->name ?? __('No Client') }}
-                    </h4>
+                    </h3>
                     @if($entry->project)
                         <p class="text-sm text-gray-500 truncate">{{ $entry->project->name }}</p>
                     @endif
@@ -40,7 +40,7 @@
                 </div>
                 
                 @if($entry->getEffectiveHourlyRate())
-                    <div class="flex items-center text-blue-600">
+                    <div class="flex items-center text-gray-600">
                         <span class="font-medium">{{ $entry->getEffectiveHourlyRate()->formatted() }}/hr</span>
                     </div>
                 @endif
@@ -97,24 +97,24 @@
             </div>
         </div>
 
-        <!-- Desktop Layout (sm and above) -->
-        <div class="hidden sm:block">
-            <div class="flex items-center justify-between">
+        <!-- Desktop layout -->
+        <div class="hidden lg:block">
+            <div class="flex items-center justify-between gap-4">
                 <div class="flex-1 min-w-0">
-                    <div class="flex items-center space-x-3 mb-3">
+                    <div class="flex items-center space-x-3 mb-1">
                         <!-- Project/Client Info -->
-                        <div class="flex-1">
-                            <h4 class="font-semibold text-lg text-gray-900 truncate">
+                        <div class="min-w-0 flex-1">
+                            <h3 class="font-semibold text-base text-gray-900 truncate">
                                 {{ $entry->client->name ?? __('No Client') }}
                                 @if($entry->project)
                                     <span class="text-gray-500 font-normal">→ {{ $entry->project->name }}</span>
                                 @endif
-                            </h4>
+                            </h3>
                         </div>
                     </div>
                     
                     <!-- Time and Notes -->
-                    <div class="flex items-center space-x-6">
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
                         <div class="flex items-center text-gray-600">
                             <x-icons.clock class="h-4 w-4 mr-2" />
                             <span class="text-sm">
@@ -126,7 +126,7 @@
                         </div>
                         
                         @if($entry->getEffectiveHourlyRate())
-                            <div class="flex items-center text-blue-600">
+                            <div class="flex items-center text-gray-600">
                                 <span class="text-sm font-medium">{{ $entry->getEffectiveHourlyRate()->formatted() }}/hr</span>
                             </div>
                         @endif

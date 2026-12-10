@@ -15,6 +15,50 @@ use Tests\TestCase;
 final class RunningTimerSessionControllerTest extends TestCase
 {
     #[Test]
+    public function the_dashboard_shows_starting_a_timer_before_the_weekly_summary(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get(route('dashboard'))
+            ->assertOk()
+            ->assertSeeInOrder(['Start Timer', 'This week', 'Recent time entries'])
+            ->assertSee('aria-current="page"', false)
+            ->assertSee('data-keyboard-shortcuts-target="startButton"', false);
+    }
+
+    #[Test]
+    public function the_dashboard_shows_the_running_timer_before_the_weekly_summary(): void
+    {
+        $user = User::factory()->create();
+
+        TimeEntry::factory()->ongoing()->create();
+
+        $this->actingAs($user)->get(route('dashboard'))
+            ->assertOk()
+            ->assertSeeInOrder(['Session in progress', 'Stop Timer', 'This week', 'Recent time entries'])
+            ->assertSee('data-keyboard-shortcuts-target="stopButton"', false);
+    }
+
+    #[Test]
+    public function the_timer_editor_displays_labeled_fields_and_keeps_discard_in_the_timer_frame(): void
+    {
+        $user = User::factory()->create();
+
+        TimeEntry::factory()->ongoing()->create();
+
+        $this->actingAs($user)
+            ->withHeader('Turbo-Frame', 'timer-widget')
+            ->get(route('running-timer-session.edit'))
+            ->assertOk()
+            ->assertSee('<turbo-frame id="timer-widget"', false)
+            ->assertSee('for="edit-timer-session-client-name"', false)
+            ->assertSee('for="edit-timer-session-project-name"', false)
+            ->assertSee('for="start_time"', false)
+            ->assertSee('href="'.route('dashboard').'" data-turbo-frame="timer-widget"', false)
+            ->assertSeeInOrder(['Edit running timer', 'Discard changes', 'Save changes']);
+    }
+
+    #[Test]
     public function a_stale_edit_cannot_change_the_current_timer(): void
     {
         $user = User::factory()->create();

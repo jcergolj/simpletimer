@@ -1,11 +1,11 @@
 <x-layouts.app :title="__('Time Entries')">
-    <div class="space-y-8">
+    <div class="space-y-6">
         <!-- Page Header -->
         <x-page-header title="Time Entries" subtitle="Track and manage your time entries" />
 
         <!-- Filters Section -->
-        <div class="card card-padded mx-4 sm:mx-0">
-            <h3 class="section-heading">{{ __('Filters') }}</h3>
+        <div class="card card-padded">
+            <h2 class="section-heading">{{ __('Filters') }}</h2>
             <form method="GET" action="{{ route('time-entries.index') }}" data-controller="responsive-form">
                 <!-- Mobile/Tablet: Stacked layout -->
                 <div class="block xl:hidden" data-responsive-form-layout>
@@ -106,7 +106,7 @@
         </div>
 
         <!-- Add Time Entry Section -->
-        <div class="card card-padded mx-4 sm:mx-0">
+        <div class="card card-padded">
             <turbo-frame id="time-entry-create-form">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-3 sm:space-y-0">
                     <div>

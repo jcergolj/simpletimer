@@ -3,7 +3,7 @@
     'description',
 ])
 
-<div class="text-center py-4 mb-8">
-    <h1 class="text-3xl font-bold mb-2" style="color: var(--color-text);">{{ $title }}</h1>
-    <p style="color: var(--color-text-secondary);">{{ $description }}</p>
+<div class="mb-6">
+    <h1 class="page-heading">{{ $title }}</h1>
+    <p class="page-subheading">{{ $description }}</p>
 </div>

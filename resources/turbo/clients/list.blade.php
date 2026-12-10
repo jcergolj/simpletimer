@@ -1,4 +1,4 @@
-<div class="card mx-4 sm:mx-0" style="padding: 0;">
+<div class="card">
     <x-list.header
         :title="__('Your Clients')"
         :items="$clients"
@@ -8,7 +8,7 @@
 
     @forelse($clients as $client)
         <turbo-frame id="client-{{ $client->id }}">
-        <div style="padding: 28px 32px; border-bottom: 1px solid var(--border);" class="last:border-b-0">
+        <div class="border-t border-[var(--border)] px-4 py-4 sm:px-6">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                 <!-- Client Info -->
                 <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4">

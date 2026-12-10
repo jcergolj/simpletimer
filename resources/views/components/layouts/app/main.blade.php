@@ -13,10 +13,10 @@
 
         <meta name="csrf-token" content="{{ csrf_token() }}">
     </head>
-    <body @class(["min-h-screen", "hotwire-native" => Turbo::isHotwireNativeVisit()]) data-controller="session-recovery" data-session-recovery-session-lifetime-value="{{ config('session.lifetime') }}" style="background: var(--color-bg);">
+    <body @class(["app-ui min-h-screen", "hotwire-native" => Turbo::isHotwireNativeVisit()]) data-controller="session-recovery" data-session-recovery-session-lifetime-value="{{ config('session.lifetime') }}" style="background: var(--color-bg);">
         <!-- Top Navigation - Dark Theme -->
         <nav class="app-nav sticky top-0 z-50">
-            <div class="mx-auto px-2 sm:px-4 lg:px-8">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex justify-between h-16">
                     <!-- Left side - Logo and main navigation -->
                     <div class="flex items-center">
@@ -48,7 +48,7 @@
                     <!-- Right side - User menu -->
                     <div class="flex items-center space-x-4">
                         <!-- Settings link -->
-                        <a href="{{ route('settings') }}" class="nav-user-link flex items-center space-x-2 px-3 py-2 text-sm font-medium rounded-md transition-colors">
+                        <a href="{{ route('settings') }}" aria-label="{{ __('Settings') }}" class="nav-user-link flex items-center space-x-2 px-3 py-2 text-sm font-medium rounded-md transition-colors">
                             <x-profile :initials="auth()->user()->initials()" class="p-0!" />
                             <span class="hidden sm:block">{{ auth()->user()->username }}</span>
                         </a>

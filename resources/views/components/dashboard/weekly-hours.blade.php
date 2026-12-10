@@ -1,6 +1,6 @@
 @props(['metrics'])
 
-<div id="weekly-hours" class="card p-5">
-    <div class="stat-label">{{ __('Total Hours This Week') }}</div>
-    <div class="stat-value">{{ number_format($metrics->totalHours, 1) }}h</div>
+<div id="weekly-hours" class="px-4 py-4 sm:px-5">
+    <dt class="text-sm text-gray-600">{{ __('Hours tracked') }}</dt>
+    <dd class="mt-1 text-lg font-semibold tabular-nums text-gray-900">{{ number_format($metrics->totalHours, 1) }}h</dd>
 </div>

@@ -1,6 +1,6 @@
 @props(['type' => 'submit', 'icon' => null])
 
-<button type="{{ $type }}" {{ $attributes->merge(['class' => 'btn-primary sm:w-auto', 'style' => 'display: inline-flex; align-items: center; justify-content: center; gap: 6px; line-height: 1;']) }}>
+<button type="{{ $type }}" {{ $attributes->merge(['class' => 'btn-primary inline-flex items-center justify-center gap-2 sm:w-auto']) }}>
     @if($icon)
         {!! $icon !!}
     @endif

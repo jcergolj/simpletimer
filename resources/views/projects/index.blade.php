@@ -1,16 +1,16 @@
 <x-layouts.app :title="__('Projects')">
-    <div class="space-y-8">
+    <div class="space-y-6">
         <!-- Page Header -->
         <x-page-header title="Projects" subtitle="Manage your projects and track time" />
 
         <!-- Search Filter -->
-        <div class="card card-padded mx-4 sm:mx-0">
-            <h3 class="section-heading">{{ __('Search Projects') }}</h3>
+        <div class="card card-padded">
             <form method="GET" action="{{ route('projects.index') }}">
                 <div class="flex flex-col sm:flex-row gap-4">
                     <div class="flex-1">
-                        <label class="label">{{ __('Search by project name or client name') }}</label>
+                        <label class="label" for="project-search">{{ __('Search projects') }}</label>
                         <input type="text"
+                               id="project-search"
                                name="search"
                                value="{{ request('search') }}"
                                placeholder="{{ __('Enter project name or client name...') }}"
@@ -36,7 +36,7 @@
         </div>
 
         <!-- Add Project Section -->
-        <div class="card card-padded mx-4 sm:mx-0">
+        <div class="card card-padded">
             <turbo-frame id="project-create-form">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
                     <div>

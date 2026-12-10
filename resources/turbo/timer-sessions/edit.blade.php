@@ -1,72 +1,61 @@
 <turbo-frame id="timer-widget" class="contents">
-    <div class="card-timer bg-white border border-base-300 mx-4 sm:mx-0 min-h-[252px] lg:min-h-[312px]">
-        <div class="relative px-4 py-4 lg:px-6 lg:py-5 min-h-[216px] lg:min-h-[276px] flex flex-col"
+    <section class="rounded-xl border border-base-300 bg-white p-4 sm:p-6"
              data-controller="timer keyboard-shortcuts"
              data-timer-running-value="true"
              data-timer-start-time-value="{{ $runningTimer->start_time->timestamp }}">
 
-            <!-- Top Controls: Back button (right) -->
-            <div class="flex justify-end items-start -mt-4 -mx-4 lg:-mt-5 lg:-mx-6 mb-1.5 lg:mb-2">
-                <x-form.button.cancel :href="route('dashboard')" turboFrame="timer-widget">{{ __('Cancel') }}</x-form.button.cancel>
+            <div class="mb-4">
+                <h2 class="text-sm font-semibold text-gray-700">{{ __('Edit running timer') }}</h2>
+                <div class="mt-2 font-mono text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl" data-timer-target="display">00:00:00</div>
             </div>
 
-            <!-- Center Content: Timer -->
-            <div class="text-center space-y-1.5 lg:space-y-2 mb-2 lg:mb-3">
-                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('Edit Running Session') }}</p>
-                <div class="text-5xl lg:text-7xl font-mono font-bold text-gray-900 tracking-tight" data-timer-target="display">00:00:00</div>
-            </div>
-
-            <!-- Edit Form -->
-            <form action="{{ route('running-timer-session.update') }}" method="POST" data-turbo-frame="_top" class="space-y-2 lg:space-y-3">
+            <form action="{{ route('running-timer-session.update') }}" method="POST" data-turbo-frame="_top">
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="time_entry_id" value="{{ $runningTimer->id }}">
 
-                <!-- Client, Project, and Start Time Row -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 lg:gap-3">
-                    <div class="w-full">
+                <div class="grid gap-3 lg:grid-cols-3">
+                    <div class="min-w-0">
+                        <label for="edit-timer-session-client-name" class="mb-1 block text-sm font-medium text-gray-700">{{ __('Client') }}</label>
                         <x-form.search-clients
                             searchId="edit-timer-session"
                             :client="$runningTimer->client"
                         />
+                        <x-form.error for="client_id" />
                     </div>
 
-                    <div class="w-full">
+                    <div class="min-w-0">
+                        <label for="edit-timer-session-project-name" class="mb-1 block text-sm font-medium text-gray-700">{{ __('Project') }}</label>
                         <x-form.search-projects
                             searchId="edit-timer-session"
                             :project="$runningTimer->project"
                         />
+                        <x-form.error for="project_id" />
                     </div>
 
-                    <div class="w-full">
+                    <div class="min-w-0">
+                        <label for="start_time" class="mb-1 block text-sm font-medium text-gray-700">{{ __('Start time') }}</label>
                         <input
                             type="datetime-local"
                             id="start_time"
                             name="start_time"
                             value="{{ old('start_time', $runningTimer->start_time->format('Y-m-d\TH:i')) }}"
                             max="{{ now()->format('Y-m-d\TH:i') }}"
-                            class="input-field @error('start_time') border-red-500 @enderror"
-                            title="{{ __('Start Time') }}"
+                            class="input-field w-full @error('start_time') border-red-500 @enderror"
                             required
                         >
+                        <x-form.error for="start_time" />
                     </div>
                 </div>
 
-                <!-- Error Messages -->
-                <div class="space-y-1">
-                    <x-form.error for="client_id" />
-                    <x-form.error for="project_id" />
-                    <x-form.error for="start_time" />
-                </div>
-
-                <!-- Save Button (Centered) -->
-                <div class="flex justify-center pt-1.5 lg:pt-2">
-                    <button type="submit" class="btn-timer-edit px-4 lg:px-6 py-2 lg:py-2.5 rounded-lg inline-flex items-center justify-center gap-2">
-                        <x-icons.check class="h-5 w-5" />
-                        <span class="text-sm lg:text-base">{{ __('Save Changes') }}</span>
+                <div class="mt-4 flex flex-wrap items-center justify-end gap-3 border-t border-base-300 pt-3">
+                    <a href="{{ route('dashboard') }}" data-turbo-frame="timer-widget" class="inline-flex min-h-11 items-center px-2 text-sm text-gray-700 underline underline-offset-4">
+                        {{ __('Discard changes') }}
+                    </a>
+                    <button type="submit" class="btn-timer-edit inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2.5 text-sm">
+                        {{ __('Save changes') }}
                     </button>
                 </div>
             </form>
-        </div>
-    </div>
+    </section>
 </turbo-frame>
