@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Time Tracking for Freelance Developers &amp; Consultants | SimpleTimer</title>
+    <title>Dead Simple Time Tracking | SimpleTimer</title>
     <meta name="description" content="Simple time tracking for freelance developers and consultants who bill hourly. Track client work, see billable totals, and export reports. €59/year after a 60-day free trial.">
     <link rel="canonical" href="{{ url('/') }}">
 
     {{-- Open Graph --}}
-    <meta property="og:title" content="Time Tracking for Freelance Developers &amp; Consultants | SimpleTimer">
+    <meta property="og:title" content="Dead Simple Time Tracking | SimpleTimer">
     <meta property="og:description" content="Know exactly what to invoice. Track client work, review billable totals, and export reports without a complicated app.">
     <meta property="og:image" content="{{ asset('screenshots/workspace-dashboard.webp') }}">
     <meta property="og:url" content="{{ url('/') }}">
@@ -16,7 +16,7 @@
 
     {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Time Tracking for Freelance Developers &amp; Consultants | SimpleTimer">
+    <meta name="twitter:title" content="Dead Simple Time Tracking | SimpleTimer">
     <meta name="twitter:description" content="Know exactly what to invoice. Track client work, review billable totals, and export reports without a complicated app.">
     <meta name="twitter:image" content="{{ asset('screenshots/workspace-dashboard.webp') }}">
 
@@ -101,12 +101,19 @@
                     </div>
 
                     <h1 class="font-display text-4xl leading-[1.1] tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-6xl">
-                        {{ __('Know exactly what to invoice.') }}
+                        {{ __('Dead simple time tracking.') }}
                     </h1>
+
+                    <p class="text-xl font-medium text-[var(--color-text)]">
+                        {{ __('Start a timer in one click. Or hit a shortcut before you reach for the mouse.') }}
+                    </p>
 
                     <div class="space-y-3">
                         <p class="text-lg text-[var(--color-text-secondary)] leading-relaxed">
                             {{ __('Simple time tracking for freelance developers and consultants who bill by the hour.') }}
+                        </p>
+                        <p class="text-lg text-[var(--color-text-secondary)] leading-relaxed">
+                            {{ __('Your time tracker should never be the focus of your work.') }}
                         </p>
                         <p class="text-lg text-[var(--color-text-secondary)] leading-relaxed">
                             {{ __('Track client work, review your hours and billable totals, then export a report for your invoicing tool.') }}
@@ -274,7 +281,7 @@
                 <!-- Feature 1: Track Time Instantly -->
                 <div class="space-y-6">
                     <div class="screenshot-container relative mb-6">
-                        <img src="{{ asset('screenshots/running-timer.png') }}" alt="Running timer with keyboard shortcuts" class="marketing-screenshot relative z-10" loading="lazy" width="1216" height="1065">
+                        <img src="{{ asset('screenshots/running-timer.png') }}" alt="Running timer with keyboard shortcuts" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="950">
                     </div>
                     <div class="inline-flex items-center gap-2 bg-[var(--color-primary-light)] text-[var(--color-primary)] px-4 py-2 rounded-full text-sm font-semibold">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -304,7 +311,7 @@
                 <!-- Feature 2: Reports That Get You Paid -->
                 <div class="space-y-6">
                     <div class="screenshot-container relative mb-6">
-                        <img src="{{ asset('screenshots/reports.png') }}" alt="CSV reports showing per-client totals" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="1158">
+                        <img src="{{ asset('screenshots/reports.png') }}" alt="CSV reports showing per-client totals" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="1000">
                     </div>
                     <div class="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -337,7 +344,7 @@
                 <!-- Feature 3: Privacy & Control -->
                 <div class="space-y-6">
                     <div class="screenshot-container relative mb-6">
-                        <img src="{{ asset('screenshots/start-tracking-with-new-client.png') }}" alt="Self-hosting privacy control" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="1046">
+                        <img src="{{ asset('screenshots/start-tracking-with-new-client.png') }}" alt="Create a new client without leaving the timer" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="805">
                     </div>
                     <div class="inline-flex items-center gap-2 bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

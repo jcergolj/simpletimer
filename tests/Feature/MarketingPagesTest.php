@@ -17,7 +17,6 @@ final class MarketingPagesTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Know exactly what to invoice.')
             ->assertSee('href="'.route('login').'"', false)
             ->assertSee('href="#demo"', false)
             ->assertSee('id="demo"', false);
@@ -102,9 +101,10 @@ final class MarketingPagesTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertOk()
-            ->assertSee('<title>Time Tracking for Freelance Developers &amp; Consultants | SimpleTimer</title>', false)
+            ->assertSee('<title>Dead Simple Time Tracking | SimpleTimer</title>', false)
             ->assertSee('rel="canonical" href="'.route('home').'"', false)
-            ->assertSee('Know exactly what to invoice.')
+            ->assertSee('Dead simple time tracking.')
+            ->assertSee('Start a timer in one click.')
             ->assertSee('Simple time tracking for freelance developers and consultants who bill by the hour.')
             ->assertSee('An app that tracks time, not you.');
 

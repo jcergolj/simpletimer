@@ -11,7 +11,7 @@
         <div class="mt-12 grid gap-8 lg:grid-cols-2">
             <figure class="overflow-hidden rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-lg">
                 <div class="bg-[var(--color-surface-raised)] p-3 sm:p-5">
-                    <img src="{{ asset('screenshots/running-timer.png') }}" alt="SimpleTimer running timer" class="block h-auto w-full rounded-xl shadow-sm" loading="lazy" width="1216" height="1065">
+                    <img src="{{ asset('screenshots/running-timer.png') }}" alt="SimpleTimer running timer" class="block h-auto w-full rounded-xl shadow-sm" loading="lazy" width="1280" height="950">
                 </div>
                 <figcaption class="p-6">
                     <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('Track time in one click') }}</h3>
@@ -20,7 +20,7 @@
             </figure>
             <figure class="overflow-hidden rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-lg">
                 <div class="bg-[var(--color-surface-raised)] p-3 sm:p-5">
-                    <img src="{{ asset('screenshots/dashboard.png') }}" alt="SimpleTimer dashboard" class="block h-auto w-full rounded-xl shadow-sm" loading="lazy" width="1216" height="1199">
+                    <img src="{{ asset('screenshots/dashboard.png') }}" alt="SimpleTimer dashboard" class="block h-auto w-full rounded-xl shadow-sm" loading="lazy" width="1280" height="805">
                 </div>
                 <figcaption class="p-6">
                     <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('Review the day at a glance') }}</h3>
@@ -31,7 +31,7 @@
 
         <figure class="mt-8 grid items-center gap-8 overflow-hidden rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-lg lg:grid-cols-2 lg:p-8">
             <div class="bg-[var(--color-surface-raised)] p-3 sm:p-5">
-                <img src="{{ asset('screenshots/reports.png') }}" alt="SimpleTimer reports" class="block h-auto w-full rounded-xl shadow-sm" loading="lazy" width="1280" height="1158">
+                <img src="{{ asset('screenshots/reports.png') }}" alt="SimpleTimer reports" class="block h-auto w-full rounded-xl shadow-sm" loading="lazy" width="1280" height="1000">
             </div>
             <figcaption>
                 <p class="text-sm font-semibold uppercase tracking-wider text-[var(--color-primary)]">{{ __('Reports') }}</p>
