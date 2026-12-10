@@ -1,12 +1,12 @@
 <x-layouts.app :title="__('Time Tracking Dashboard')">
-    <div class="mx-auto flex max-w-4xl flex-col gap-6">
-        <h1 class="text-2xl font-semibold tracking-tight text-gray-900">{{ __('Dashboard') }}</h1>
+    <div class="mx-auto flex max-w-5xl flex-col gap-8">
+        <h1 class="text-3xl font-semibold tracking-tight text-gray-900">{{ __('Dashboard') }}</h1>
 
         @if($runningTimer)
             @include('turbo::timer-sessions.running', ['runningTimer' => $runningTimer])
         @else
             <turbo-frame id="timer-widget" class="contents">
-                <section class="rounded-xl border border-base-300 bg-white p-4 sm:p-6" data-controller="keyboard-shortcuts">
+                <section class="rounded-xl border border-[var(--color-border)] bg-white p-4 sm:p-6" data-controller="keyboard-shortcuts">
                     <div class="mb-3 flex items-baseline justify-between gap-3">
                         <h2 class="text-lg font-semibold text-gray-900">{{ __('Track time') }}</h2>
                         <kbd class="hidden text-xs text-gray-600 sm:inline">Ctrl+Shift+S</kbd>
@@ -33,9 +33,9 @@
             </turbo-frame>
         @endif
 
-        <section>
-            <h2 class="mb-3 text-lg font-semibold text-gray-900">{{ __('This week') }}</h2>
-            <dl class="grid divide-y divide-[var(--color-border)] rounded-xl border border-[var(--color-border)] bg-white sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        <section class="border-b border-[var(--color-border)] pb-5">
+            <h2 class="mb-3 text-sm font-semibold text-gray-900">{{ __('This week') }}</h2>
+            <dl class="grid grid-cols-2 divide-x divide-[var(--color-border)]">
                 <x-dashboard.weekly-hours :metrics="$weeklyMetrics" />
                 <x-dashboard.weekly-earnings :metrics="$weeklyMetrics" />
             </dl>

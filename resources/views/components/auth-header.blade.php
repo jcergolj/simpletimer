@@ -1,6 +1,6 @@
 @props(['title', 'description'])
 
-<div class="flex w-full flex-col text-center">
-    <x-text.heading size="xl">{{ $title }}</x-text.heading>
-    <x-text.subheading>{{ $description }}</x-text.subheading>
-</div>
+<header>
+    <h1 class="page-heading">{{ $title }}</h1>
+    <p class="page-subheading">{{ $description }}</p>
+</header>

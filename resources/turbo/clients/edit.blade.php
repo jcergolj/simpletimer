@@ -1,22 +1,15 @@
 <turbo-frame id="client-{{ $client->id }}">
-  <div class="p-6 bg-base-50 border-b border-base-200 last:border-b-0">
-    <div class="card bg-base-100 shadow-lg">
-      <div class="card-body space-y-6">
+  <div class="inline-editor space-y-3">
 
         <!-- Header -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-4">
-          <div>
-            <h3 class="card-title text-xl">{{ __('Edit Client') }}</h3>
-            <p class="text-base-content/70">{{ __('Update client information and default hourly rate.') }}</p>
-          </div>
-        </div>
+        <h3 class="text-base font-semibold">{{ __('Edit Client') }}</h3>
 
         <!-- Form -->
-        <form action="{{ route('clients.update', $client->id) }}" method="POST" class="space-y-4">
+        <form action="{{ route('clients.update', $client->id) }}" method="POST" class="space-y-3">
             @csrf
             @method('PUT')
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid gap-3 md:grid-cols-2">
                 <!-- Client Name -->
                 <div class="form-control">
                     <label class="label" for="name">
@@ -26,7 +19,7 @@
                     <div class="relative">
                         <input type="text" id="name" name="name" value="{{ old('name', $client->name) }}"
                             placeholder="{{ __('Enter client name (e.g., Acme Corporation)') }}"
-                            class="input input-bordered input-lg w-full pl-12 text-lg @error('name') input-error @enderror" required autofocus />
+                            class="input-field pl-11! @error('name') border-red-500 @enderror" required autofocus />
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <svg class="h-6 w-6 text-base-content/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -50,13 +43,11 @@
             </div>
 
             <!-- Form Actions -->
-            <div class="flex justify-end gap-2 mt-4">
+            <div class="flex flex-wrap justify-end gap-2">
                 <x-form.button.cancel :href="route('clients.index')" :turboFrame="'client-'.$client->id">{{ __('Cancel') }}</x-form.button.cancel>
                 <x-form.button.save text="{{ __('Update Client') }}" />
             </div>
         </form>
 
-      </div>
-    </div>
   </div>
 </turbo-frame>

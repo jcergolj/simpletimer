@@ -7,7 +7,7 @@
     </div>
 
     @if($recentEntries->isNotEmpty())
-        <ul class="divide-y divide-[var(--color-border)] rounded-xl border border-[var(--color-border)] bg-white">
+        <ul class="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
             @foreach($recentEntries->take(5) as $entry)
                 <li>
                     <x-recent-time-entry :entry="$entry" :running-timer="$runningTimer ?? null" />
@@ -15,7 +15,7 @@
             @endforeach
         </ul>
     @else
-        <p class="rounded-xl border border-[var(--color-border)] bg-white px-4 py-4 text-sm text-gray-600">
+        <p class="border-y border-[var(--color-border)] py-4 text-sm text-gray-600">
             {{ __('No time entries yet. Start a timer to record your first entry.') }}
         </p>
     @endif

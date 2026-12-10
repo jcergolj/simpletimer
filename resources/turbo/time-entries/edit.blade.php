@@ -1,20 +1,17 @@
 <turbo-frame id="time-entry-{{ $timeEntry->id }}">
-  <div class="card-body space-y-6">
+  <div class="inline-editor space-y-3">
 
     <!-- Header -->
-    <div class="mb-4">
-      <h2 class="card-title text-xl mb-1">{{ __('Edit Time Entry') }}</h2>
-      <p class="text-base-content/70">{{ __('Update time tracking information for this entry.') }}</p>
-    </div>
+    <h3 class="text-base font-semibold">{{ __('Edit Time Entry') }}</h3>
 
     <!-- Form -->
-    <form action="{{ route('time-entries.update', $timeEntry) }}" method="POST" class="space-y-6">
+    <form action="{{ route('time-entries.update', $timeEntry) }}" method="POST" class="space-y-3">
       @csrf
       @method('PUT')
       @if($is_recent)
         <input type="hidden" name="is_recent" value="1">
         @endif
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid gap-3 sm:grid-cols-2">
         <div>
           <x-form.search-clients
             searchId="edit-time-entry-{{ $timeEntry->id }}"
@@ -30,7 +27,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid gap-3 sm:grid-cols-2">
         <div>
           <label for="start_time" class="block text-sm font-medium text-gray-700 mb-2">{{ __('Start Time') }}</label>
           <input
@@ -38,7 +35,7 @@
             id="start_time"
             name="start_time"
             value="{{ old('start_time', $timeEntry->start_time?->format('Y-m-d\TH:i')) }}"
-            class="w-full px-4 py-4 text-lg border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent @error('start_time') border-red-500 @enderror"
+            class="input-field @error('start_time') border-red-500 @enderror"
             required
           >
             <x-form.error for="start_time" />
@@ -51,7 +48,7 @@
             id="end_time"
             name="end_time"
             value="{{ old('end_time', $timeEntry->end_time?->format('Y-m-d\TH:i')) }}"
-            class="w-full px-4 py-4 text-lg border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent @error('end_time') border-red-500 @enderror"
+            class="input-field @error('end_time') border-red-500 @enderror"
           >
             <x-form.error for="end_time" />
           </div>
@@ -75,19 +72,17 @@
         <textarea
           id="notes"
           name="notes"
-          rows="3"
-          class="w-full px-4 py-4 text-lg border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent @error('notes') border-red-500 @enderror"
+          rows="2"
+          class="input-field @error('notes') border-red-500 @enderror"
           placeholder="{{ __('Optional notes about this time entry...') }}"
         >{{ old('notes', $timeEntry->notes) }}</textarea>
         <x-form.error for="notes" />
       </div>
 
       
-      <div class="flex gap-3 justify-end">
+      <div class="flex flex-wrap justify-end gap-2">
         @if ($is_recent)
-            <a href="{{ route('dashboard') }}" class="text-gray-600 hover:text-gray-900 px-6 py-3 font-medium transition-colors inline-flex items-center" data-turbo-frame="time-entry-{{ $timeEntry->id }}">
-            {{ __('Cancel') }}
-            </a>
+            <x-form.button.cancel :href="route('dashboard')" :turboFrame="'time-entry-'.$timeEntry->id">{{ __('Cancel') }}</x-form.button.cancel>
         @else
             <x-form.button.cancel :href="route('time-entries.index')" :turboFrame="'time-entry-'.$timeEntry->id">{{ __('Cancel') }}</x-form.button.cancel>
         @endif

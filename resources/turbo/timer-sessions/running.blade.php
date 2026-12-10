@@ -1,5 +1,5 @@
 <turbo-frame id="timer-widget" class="contents">
-    <section class="rounded-xl border border-base-300 bg-white p-4 sm:p-6"
+    <section class="rounded-xl border border-[var(--color-border)] bg-white p-4 sm:p-6"
              data-controller="timer keyboard-shortcuts"
              data-timer-running-value="true"
              data-timer-start-time-value="{{ $runningTimer->start_time->timestamp }}">
@@ -9,7 +9,7 @@
         </div>
         <div class="mt-2 flex flex-wrap items-center justify-between gap-4">
             <div class="min-w-0">
-                <div class="font-mono text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl" data-timer-target="display">00:00:00</div>
+                <div class="text-4xl font-semibold tracking-tight tabular-nums text-gray-900 sm:text-5xl" data-timer-target="display">00:00:00</div>
                 <p class="mt-1 break-words text-sm text-gray-600">
                     {{ collect([$runningTimer->client?->name, $runningTimer->project?->name])->filter()->implode(' · ') ?: __('No client or project assigned') }}
                 </p>

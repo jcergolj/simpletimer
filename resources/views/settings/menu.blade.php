@@ -7,7 +7,7 @@
         />
 
         <!-- Settings Menu -->
-        <div class="card divide-y" style="border-color: var(--color-border);">
+        <div class="card divide-y divide-[var(--color-border)] overflow-hidden">
             <x-settings.menu-item
                 route="settings.profile.edit"
                 icon="user"

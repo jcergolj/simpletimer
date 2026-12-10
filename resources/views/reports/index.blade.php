@@ -171,9 +171,9 @@
 
         <!-- Project Summary -->
         @if($reportData->projectTotals->isNotEmpty())
-            <div class="bg-white rounded-lg border border-gray-200">
-                <div class="px-6 py-4 border-b border-gray-200">
-                    <h3 class="text-xl font-medium text-gray-900">{{ __('Summary by Project') }}</h3>
+            <div class="card">
+                <div class="border-b border-[var(--color-border)] px-4 py-4 sm:px-6">
+                    <h2 class="text-lg font-semibold text-gray-900">{{ __('Summary by project') }}</h2>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full">
@@ -201,7 +201,7 @@
                                     <td class="py-4 px-6 font-mono text-gray-900">
                                         {{ number_format($total['hours'], 1) }}h
                                     </td>
-                                    <td class="py-4 px-6 font-medium text-green-600">
+                                    <td class="py-4 px-6 font-medium tabular-nums text-gray-900">
                                         @if($total['earningsByCurrency']->isNotEmpty())
                                             @foreach($total['earningsByCurrency'] as $currencyCode => $totalMoney)
                                                 <div>{{ $totalMoney->formatted() }} ({{ $currencyCode }})</div>
@@ -220,9 +220,9 @@
 
         <!-- Detailed Time Entries -->
         @if($reportData->timeEntries->isNotEmpty())
-            <div class="bg-white rounded-lg border border-gray-200">
-                <div class="px-6 py-4 border-b border-gray-200">
-                    <h3 class="text-xl font-medium text-gray-900">{{ __('Detailed Time Entries') }} ({{ $reportData->timeEntries->count() }} {{ Str::plural('entry', $reportData->timeEntries->count()) }})</h3>
+            <div class="card">
+                <div class="border-b border-[var(--color-border)] px-4 py-4 sm:px-6">
+                    <h2 class="text-lg font-semibold text-gray-900">{{ __('Detailed time entries') }} ({{ $reportData->timeEntries->count() }} {{ Str::plural('entry', $reportData->timeEntries->count()) }})</h2>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full">

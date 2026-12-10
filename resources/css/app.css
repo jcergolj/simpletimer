@@ -868,7 +868,7 @@ a.link-hover:hover::after {
 .app-ui .page-subheading {
     margin-top: 0.375rem;
     font-size: 0.9375rem;
-    color: var(--color-edit-hover);
+    color: var(--color-text-secondary);
 }
 
 .app-ui :is(.section-heading, .card-heading, .list-header-title) {
@@ -955,4 +955,57 @@ a.link-hover:hover::after {
 
 .app-ui .app-nav :is(a, button):focus-visible {
     outline-color: var(--color-nav-text);
+}
+
+.app-ui {
+    --color-bg: #f7f8fa;
+    --color-text: #182230;
+    --color-text-secondary: #526174;
+    --color-text-muted: #637287;
+    --color-border: #dce2e9;
+    --color-border-light: #e8ecf1;
+    --color-nav-bg: #fff;
+    --color-nav-text: #182230;
+    --color-nav-text-muted: #526174;
+    --color-nav-active: #e7f3f0;
+    --color-nav-hover: #f1f4f7;
+    --bg: var(--color-bg);
+    --text: var(--color-text);
+    --text-secondary: var(--color-text-secondary);
+    --text-muted: var(--color-text-muted);
+    --border: var(--color-border);
+    font-family: var(--font-display);
+}
+
+.app-ui nav.app-nav {
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: none;
+}
+
+.app-ui nav.app-nav .nav-item.active {
+    color: var(--color-primary-hover);
+}
+
+.app-ui .nav-user-link svg rect {
+    fill: var(--color-nav-active);
+}
+
+.app-ui .nav-user-link svg text {
+    fill: var(--color-primary-hover);
+}
+
+.app-ui .inline-editor {
+    padding: 1rem;
+    border-block-start: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+.app-ui .inline-editor textarea.input-field {
+    min-height: 4rem;
+}
+
+@media (min-width: 40rem) {
+    .app-ui .inline-editor {
+        padding-inline: 1.5rem;
+    }
 }

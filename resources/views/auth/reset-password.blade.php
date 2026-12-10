@@ -1,8 +1,7 @@
 <x-layouts.auth :title="__('Reset Password')">
     <div>
-        <div class="text-center mb-10">
-            <h2 class="font-display text-[32px] text-[var(--color-text)] mb-2">{{ __('Reset Password') }}</h2>
-            <p class="text-base text-[var(--color-text-secondary)]">{{ __('Enter your new password') }}</p>
+        <div class="mb-6">
+            <x-auth-header :title="__('Reset password')" :description="__('Enter your new password.')" />
         </div>
 
         <form action="{{ Request::fullUrl() }}" method="post" class="space-y-6" data-turbo-action="replace">

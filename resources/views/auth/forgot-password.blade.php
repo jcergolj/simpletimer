@@ -1,11 +1,10 @@
 <x-layouts.auth :title="__('Forgot Password')">
     <div>
-        <div class="text-center mb-10">
-            <h2 class="font-display text-[32px] text-[var(--color-text)] mb-2">{{ __('Forgot Password?') }}</h2>
-            <p class="text-base text-[var(--color-text-secondary)]">{{ __('Enter your email address and we\'ll send you a password reset link') }}</p>
+        <div class="mb-6">
+            <x-auth-header :title="__('Forgot password?')" :description="__('Enter your email address and we’ll send you a reset link.')" />
         </div>
 
-        <form action="{{ route('password.email') }}" method="post" class="space-y-6" data-turbo-action="replace">
+        <form action="{{ route('password.email') }}" method="post" class="space-y-5" data-turbo-action="replace">
             @csrf
 
             <!-- Email Address -->
@@ -27,16 +26,14 @@
                 <x-form.error for="email" />
             </div>
 
-            <div class="pt-4">
-                <x-form.button.primary type="submit" class="w-full">
-                    {{ __('Send Reset Link') }}
-                </x-form.button.primary>
-            </div>
+            <x-form.button.primary type="submit" class="w-full">
+                {{ __('Send reset link') }}
+            </x-form.button.primary>
         </form>
 
-        <div class="mt-6 text-center">
-            <a href="{{ route('login') }}" class="text-sm text-[var(--accent)] hover:underline">
-                {{ __('Back to Login') }}
+        <div class="mt-5 border-t border-[var(--color-border)] pt-4">
+            <a href="{{ route('login') }}" class="text-sm text-[var(--color-primary-hover)] underline underline-offset-4">
+                {{ __('Back to sign in') }}
             </a>
         </div>
     </div>

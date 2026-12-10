@@ -14,7 +14,6 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
     </head>
     <body @class(["app-ui min-h-screen", "hotwire-native" => Turbo::isHotwireNativeVisit()]) data-controller="session-recovery" data-session-recovery-session-lifetime-value="{{ config('session.lifetime') }}" style="background: var(--color-bg);">
-        <!-- Top Navigation - Dark Theme -->
         <nav class="app-nav sticky top-0 z-50">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex justify-between h-16">
@@ -26,7 +25,7 @@
                         </a>
 
                         <!-- Desktop Navigation -->
-                        <div class="hidden md:flex space-x-1">
+                        <div class="hidden space-x-1 lg:flex">
                             <x-navbar.nav-item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')">
                                 {{ __('Dashboard') }}
                             </x-navbar.nav-item>
@@ -54,8 +53,8 @@
                         </a>
 
                         <!-- Mobile menu button -->
-                        <div class="md:hidden" data-controller="mobile-menu">
-                            <button type="button" class="mobile-menu-btn inline-flex items-center justify-center p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white/20" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open main menu" data-mobile-menu-target="button" data-action="mobile-menu#toggle">
+                        <div class="lg:hidden" data-controller="mobile-menu">
+                            <button type="button" class="mobile-menu-btn inline-flex items-center justify-center rounded-md p-2" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open main menu" data-mobile-menu-target="button" data-action="mobile-menu#toggle">
                                 <span class="sr-only" data-mobile-menu-target="label">Open main menu</span>
                                 <svg data-mobile-menu-target="openIcon" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -66,7 +65,7 @@
                             </button>
 
                             <!-- Mobile menu -->
-                            <div data-mobile-menu-target="menu" class="md:hidden hidden absolute right-0 top-full mt-1 w-56 rounded-lg shadow-lg overflow-hidden" id="mobile-menu" style="background: var(--color-nav-bg);">
+                            <div data-mobile-menu-target="menu" class="absolute right-4 top-full mt-2 hidden w-56 rounded-xl border border-[var(--color-border)] bg-white shadow-sm lg:hidden" id="mobile-menu">
                                 <div class="px-2 pt-2 pb-3 space-y-1">
                                     <x-navbar.nav-item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" class="block w-full text-left" data-action="click->mobile-menu#close">
                                         {{ __('Dashboard') }}

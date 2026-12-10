@@ -1,7 +1,7 @@
 @props(['entry', 'runningTimer' => null])
 
 <turbo-frame id="time-entry-{{ $entry->id }}">
-    <div class="px-4 py-4 sm:px-5">
+    <div class="py-4">
         <!-- Stacked layout below large screens -->
         <div class="lg:hidden">
             <div class="flex items-start justify-between mb-3">

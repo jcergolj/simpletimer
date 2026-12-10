@@ -1,19 +1,16 @@
 <turbo-frame id="project-{{ $project->id }}">
-  <div class="card-body space-y-6">
+  <div class="inline-editor space-y-3">
 
     <!-- Header -->
-    <div class="mb-4">
-      <h2 class="card-title text-xl mb-1">{{ __('Edit Project') }}</h2>
-      <p class="text-base-content/70">{{ __('Update :name\'s information and settings.', ['name' => $project->name]) }}</p>
-    </div>
+    <h3 class="text-base font-semibold">{{ __('Edit Project') }}</h3>
 
     <!-- Form -->
-    <form action="{{ route('projects.update', $project) }}" method="POST" class="space-y-6">
+    <form action="{{ route('projects.update', $project) }}" method="POST" class="space-y-3">
       @csrf
       @method('PUT')
 
       <!-- Project Name, Client, and Hourly Rate in One Row -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="grid gap-3 lg:grid-cols-3">
         <!-- Project Name -->
         <div class="form-control">
           <label class="label" for="edit_name_{{ $project->id }}">
@@ -23,7 +20,7 @@
           <div class="relative">
             <input type="text" id="edit_name_{{ $project->id }}" name="name" value="{{ old('name', $project->name) }}"
               placeholder="{{ __('Enter project name') }}"
-              class="input input-bordered input-lg w-full pl-12 text-lg @error('name') input-error @enderror" required autofocus />
+              class="input-field pl-11! @error('name') border-red-500 @enderror" required autofocus />
             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
               <svg class="h-6 w-6 text-base-content/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -75,7 +72,7 @@
       @endif
 
       <!-- Form Actions -->
-      <div class="flex gap-2 justify-end">
+      <div class="flex flex-wrap justify-end gap-2">
         <x-form.button.cancel :href="route('projects.index')" :turboFrame="'project-'.$project->id">{{ __('Cancel') }}</x-form.button.cancel>
         <x-form.button.save text="{{ __('Update Project') }}" />
       </div>

@@ -1,8 +1,7 @@
 <x-layouts.auth :title="__('Login')">
     <div>
-        <div class="text-center mb-10">
-            <h2 class="font-display text-[32px] text-[var(--color-text)] mb-2">Welcome Back</h2>
-            <p class="text-base text-[var(--color-text-secondary)]">Enter your credentials to access your account</p>
+        <div class="mb-6">
+            <x-auth-header :title="__('Sign in')" :description="__('Sign in to your SimpleTimer workspace.')" />
         </div>
 
         <!-- Session Status -->
@@ -42,7 +41,7 @@
             });
         </script>
 
-        <form action="{{ route('login.store') }}" method="post" class="space-y-6" data-turbo-action="replace">
+        <form action="{{ route('login.store') }}" method="post" class="space-y-5" data-turbo-action="replace">
             @csrf
 
             <!-- Email Address -->
@@ -66,11 +65,11 @@
 
             <!-- Password -->
             <div class="space-y-2">
-                <div class="flex items-center justify-between">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-3">
                     <label class="label" for="password">
                         {{ __('Password') }}
                     </label>
-                    <a href="{{ route('password.request') }}" class="text-sm text-[var(--accent)] hover:underline">
+                    <a href="{{ route('password.request') }}" class="text-sm text-[var(--color-primary-hover)] underline underline-offset-4">
                         {{ __('Forgot password?') }}
                     </a>
                 </div>
@@ -93,11 +92,9 @@
                 </div>
             @endhotwirenative
 
-            <div class="pt-4">
-                <x-form.button.primary type="submit" class="w-full">
-                    {{ __('Sign In') }}
-                </x-form.button.primary>
-            </div>
+            <x-form.button.primary type="submit" class="w-full">
+                {{ __('Sign in') }}
+            </x-form.button.primary>
         </form>
     </div>
 </x-layouts.auth>

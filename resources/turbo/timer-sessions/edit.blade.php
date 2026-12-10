@@ -1,12 +1,12 @@
 <turbo-frame id="timer-widget" class="contents">
-    <section class="rounded-xl border border-base-300 bg-white p-4 sm:p-6"
+    <section class="rounded-xl border border-[var(--color-border)] bg-white p-4 sm:px-6"
              data-controller="timer keyboard-shortcuts"
              data-timer-running-value="true"
              data-timer-start-time-value="{{ $runningTimer->start_time->timestamp }}">
 
-            <div class="mb-4">
+            <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="text-sm font-semibold text-gray-700">{{ __('Edit running timer') }}</h2>
-                <div class="mt-2 font-mono text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl" data-timer-target="display">00:00:00</div>
+                <div class="text-xl font-semibold tabular-nums text-gray-900 sm:text-2xl" data-timer-target="display">00:00:00</div>
             </div>
 
             <form action="{{ route('running-timer-session.update') }}" method="POST" data-turbo-frame="_top">
@@ -48,7 +48,7 @@
                     </div>
                 </div>
 
-                <div class="mt-4 flex flex-wrap items-center justify-end gap-3 border-t border-base-300 pt-3">
+                <div class="mt-3 flex flex-wrap items-center justify-end gap-2 border-t border-[var(--color-border)] pt-2">
                     <a href="{{ route('dashboard') }}" data-turbo-frame="timer-widget" class="inline-flex min-h-11 items-center px-2 text-sm text-gray-700 underline underline-offset-4">
                         {{ __('Discard changes') }}
                     </a>
