@@ -10,7 +10,7 @@
     {{-- Open Graph --}}
     <meta property="og:title" content="Time Tracking for Freelance Developers &amp; Consultants | SimpleTimer">
     <meta property="og:description" content="Know exactly what to invoice. Track client work, review billable totals, and export reports without a complicated app.">
-    <meta property="og:image" content="{{ asset('screenshots/dashboard.png') }}">
+    <meta property="og:image" content="{{ asset('screenshots/workspace-dashboard.webp') }}">
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:type" content="website">
 
@@ -18,7 +18,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Time Tracking for Freelance Developers &amp; Consultants | SimpleTimer">
     <meta name="twitter:description" content="Know exactly what to invoice. Track client work, review billable totals, and export reports without a complicated app.">
-    <meta name="twitter:image" content="{{ asset('screenshots/dashboard.png') }}">
+    <meta name="twitter:image" content="{{ asset('screenshots/workspace-dashboard.webp') }}">
 
     {{-- Structured Data --}}
     <script type="application/ld+json">
@@ -47,17 +47,20 @@
     }
     </script>
 
-    <link href="{{ tailwindcss('css/app.css') }}@tailwindcssVersion" rel="stylesheet" data-turbo-track="reload" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ tailwindcss('css/app.css') }}" rel="stylesheet" data-turbo-track="reload" />
 </head>
-<body class="min-h-screen" style="background: var(--color-bg);">
+<body class="app-ui min-h-screen">
     <!-- Navigation -->
     @if (Route::has('login'))
         <nav class="app-nav sticky top-0 z-50">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8">
-                <div class="flex justify-between items-center h-20">
-                    <div class="flex items-center gap-16">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
+                    <div class="flex items-center gap-8">
                         <a href="{{ route('home') }}" class="text-xl font-display text-[var(--color-nav-text)]" aria-label="SimpleTimer home">{{ config('app.name', 'Simple') }}</a>
-                        <div class="hidden md:flex items-center gap-8">
+                        <div class="hidden items-center gap-2 lg:flex">
                             <a href="#features" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('Features') }}</a>
                             <a href="#pricing" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('Pricing') }}</a>
                             <a href="#faq" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('FAQ') }}</a>
@@ -69,12 +72,12 @@
                             </a>
                         </div>
                     </div>
-                    <div class="flex items-center gap-4">
+                    <div class="flex flex-wrap items-center gap-3">
                         @auth
                             <a href="{{ url('/dashboard') }}" class="btn-primary px-6 py-2.5 rounded-xl text-sm">{{ __('Dashboard') }}</a>
                         @else
                             @if (!\App\Facades\TenantDatabaseServiceFacade::isMainDomain(request()) || Config::get('app.single_user_mode'))
-                                <a href="{{ route('login') }}" class="text-sm font-semibold text-[var(--color-nav-text-muted)] hover:text-[var(--color-nav-text)] transition-colors hidden sm:inline-block">{{ __('Log in') }}</a>
+                                <a href="{{ route('login') }}" class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--color-nav-text)] hover:underline">{{ __('Log in') }}</a>
                             @endif
                             @if (Route::has('register') && !\App\Models\User::exists())
                                 <a href="{{ route('register') }}" class="btn-primary px-6 py-2.5 rounded-xl text-sm">{{ __('Start free trial') }}</a>
@@ -87,28 +90,19 @@
     @endif
 
     <!-- Hero Section -->
-    <section class="section-spacing gradient-bg overflow-hidden relative">
-        <!-- Geometric Accents -->
-        <div class="geometric-accent circle" style="top: 20%; right: 15%; animation: float 4s ease-in-out infinite;"></div>
-        <div class="geometric-accent square" style="bottom: 30%; left: 10%; animation: float 4s ease-in-out infinite; animation-delay: 1s;"></div>
-
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-center">
-                <div class="lg:col-span-6 space-y-8">
-                    <div class="badge">
+    <main>
+    <section class="border-b border-[var(--color-border)] py-12 sm:py-18 lg:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+                <div class="min-w-0 space-y-5">
+                    <div class="flex items-center gap-2 text-sm font-semibold text-[var(--color-primary-hover)]">
                         <span class="accent-dot"></span>
-                        <span class="text-[var(--color-text)]">{{ __('For independent developers & consultants') }}</span>
+                        <span>{{ __('For independent developers & consultants') }}</span>
                     </div>
 
-                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display mb-4 leading-[1.05]">
-                        <span class="bg-gradient-to-br from-[var(--color-text)] via-[var(--color-text-secondary)] to-[var(--color-text)] bg-clip-text text-transparent">
-                            {{ __('Know exactly what to invoice.') }}
-                        </span>
+                    <h1 class="font-display text-4xl leading-[1.1] tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-6xl">
+                        {{ __('Know exactly what to invoice.') }}
                     </h1>
-
-                    <p class="text-2xl sm:text-3xl font-display text-[var(--color-text-secondary)] leading-[1.25]">
-                        <span class="text-orange-500">{{ __('Without another complicated app.') }}</span>
-                    </p>
 
                     <div class="space-y-3">
                         <p class="text-lg text-[var(--color-text-secondary)] leading-relaxed">
@@ -122,7 +116,7 @@
                         </p>
                     </div>
 
-                    <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex flex-col flex-wrap gap-3 sm:flex-row">
                         @auth
                             <a href="{{ route('dashboard') }}" class="btn-primary px-8 py-4 rounded-2xl text-center inline-flex items-center justify-center gap-2">
                                 <span>{{ __('Go to Dashboard') }}</span>
@@ -138,33 +132,24 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                                     </svg>
                                 </a>
-                                <a href="#demo" class="btn-secondary px-10 py-5 rounded-2xl text-center inline-flex items-center justify-center gap-2 text-base font-semibold">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                                    </svg>
-                                    <span>{{ __('See how it works') }}</span>
-                                </a>
                             @endif
                         @endauth
+                        <a href="#demo" class="btn-secondary">{{ __('See how it works') }}</a>
                     </div>
                     <p class="text-sm text-[var(--color-text-muted)]">
                         {{ __(':days-day free trial, then :price/year.', ['days' => config('app.trial_period_days'), 'price' => config('app.yearly_price')]) }}
                     </p>
                 </div>
 
-                <div class="lg:col-span-6">
-                    <div class="screenshot-container relative">
-                        <div class="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full opacity-20 blur-3xl"></div>
-                        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-hover)] rounded-full opacity-20 blur-3xl"></div>
-                        <img src="{{ asset('screenshots/dashboard.png') }}" alt="SimpleTimer dashboard with client work, tracked hours, and billable totals" class="marketing-screenshot relative z-10" width="1216" height="1199">
-                    </div>
+                <div class="min-w-0">
+                    <img src="{{ asset('screenshots/workspace-dashboard.webp') }}" alt="SimpleTimer dashboard with a running timer, weekly hours and earnings, and recent entries" class="h-auto w-full rounded-xl border border-[var(--color-border)]" width="1280" height="805">
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Demo Video Section -->
-    <section id="demo" class="py-24 bg-[var(--color-surface)]">
+    <section id="demo" class="scroll-mt-24 bg-white py-12 sm:py-20">
         <div class="max-w-4xl mx-auto px-6 lg:px-8">
             <div class="text-center mb-12">
                 <h2 class="text-3xl sm:text-4xl font-display mb-4 text-[var(--color-text)]">
@@ -174,7 +159,7 @@
                     {{ __('See how to track client work and find the totals for your next invoice.') }}
                 </p>
             </div>
-            <div class="relative w-full rounded-2xl overflow-hidden shadow-2xl" style="padding-bottom: 56.25%;">
+            <div class="relative aspect-video w-full overflow-hidden rounded-xl border border-[var(--color-border)]">
                 <iframe
                     class="absolute inset-0 w-full h-full"
                     src="https://www.youtube.com/embed/iAdK0C3ZuuM"
@@ -189,7 +174,7 @@
     </section>
 
     <!-- Target Audience Filter -->
-    <section class="py-24 bg-[var(--color-bg)]">
+    <section class="bg-[var(--color-bg)] py-12 sm:py-20">
         <div class="max-w-5xl mx-auto px-6 lg:px-8">
             <div class="text-center">
                 <div class="inline-flex items-center justify-center w-16 h-16 mb-6 rounded-2xl bg-[var(--color-primary-light)]">
@@ -208,7 +193,7 @@
     </section>
 
     <!-- Pricing Section -->
-    <section id="pricing" class="section-spacing bg-gradient-to-br from-[var(--color-bg)] to-[var(--color-surface)]">
+    <section id="pricing" class="scroll-mt-24 border-y border-[var(--color-border)] bg-white py-12 sm:py-20">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
             <!-- Section Header -->
             <div class="text-center mb-16">
@@ -222,7 +207,7 @@
 
             <div class="max-w-xl mx-auto">
                 <!-- Managed SaaS -->
-                <div class="bg-[var(--color-surface)] rounded-3xl p-8 border-2 border-[var(--color-primary)] relative overflow-hidden">
+                <div class="card p-5 sm:p-8">
                     <div class="relative z-10">
                         <div class="inline-flex items-center gap-2 bg-green-100 px-3 py-1 rounded-full text-xs font-semibold text-green-800 mb-6">
                             {{ __(':days-day free trial', ['days' => config('app.trial_period_days')]) }}
@@ -273,7 +258,7 @@
     </section>
 
     <!-- Features Section -->
-    <section id="features" class="section-spacing bg-[var(--color-surface)]">
+    <section id="features" class="scroll-mt-24 bg-[var(--color-surface)] py-12 sm:py-20">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
             <div class="text-center mb-20">
                 <h2 class="text-4xl sm:text-5xl font-display mb-4 text-[var(--color-text)]">
@@ -289,7 +274,6 @@
                 <!-- Feature 1: Track Time Instantly -->
                 <div class="space-y-6">
                     <div class="screenshot-container relative mb-6">
-                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-hover)] rounded-full opacity-15 blur-3xl"></div>
                         <img src="{{ asset('screenshots/running-timer.png') }}" alt="Running timer with keyboard shortcuts" class="marketing-screenshot relative z-10" loading="lazy" width="1216" height="1065">
                     </div>
                     <div class="inline-flex items-center gap-2 bg-[var(--color-primary-light)] text-[var(--color-primary)] px-4 py-2 rounded-full text-sm font-semibold">
@@ -320,7 +304,6 @@
                 <!-- Feature 2: Reports That Get You Paid -->
                 <div class="space-y-6">
                     <div class="screenshot-container relative mb-6">
-                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-br from-green-400 to-green-600 rounded-full opacity-15 blur-3xl"></div>
                         <img src="{{ asset('screenshots/reports.png') }}" alt="CSV reports showing per-client totals" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="1158">
                     </div>
                     <div class="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">
@@ -354,7 +337,6 @@
                 <!-- Feature 3: Privacy & Control -->
                 <div class="space-y-6">
                     <div class="screenshot-container relative mb-6">
-                        <div class="absolute -top-6 -left-6 w-32 h-32 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full opacity-15 blur-3xl"></div>
                         <img src="{{ asset('screenshots/start-tracking-with-new-client.png') }}" alt="Self-hosting privacy control" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="1046">
                     </div>
                     <div class="inline-flex items-center gap-2 bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold">
@@ -385,8 +367,7 @@
                 <!-- Feature 4: Multi-Currency & Hourly Rates -->
                 <div class="space-y-6">
                     <div class="screenshot-container relative mb-6">
-                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-hover)] rounded-full opacity-15 blur-3xl"></div>
-                        <img src="{{ asset('screenshots/dashboard.png') }}" alt="Multi-currency client tracking" class="marketing-screenshot relative z-10" loading="lazy" width="1216" height="1199">
+                        <img src="{{ asset('screenshots/workspace-dashboard.webp') }}" alt="Tracked time and earnings in euros" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="805">
                     </div>
                     <div class="inline-flex items-center gap-2 bg-[var(--color-primary-light)] text-[var(--color-primary)] px-4 py-2 rounded-full text-sm font-semibold">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -462,7 +443,7 @@
     </section>
 
     <!-- FAQ Section -->
-    <section id="faq" class="py-24 bg-gradient-to-b from-[var(--color-bg)] to-[var(--color-surface)]">
+    <section id="faq" class="scroll-mt-24 bg-[var(--color-bg)] py-12 sm:py-20">
         <div class="max-w-4xl mx-auto px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="text-3xl sm:text-4xl font-display mb-4 text-[var(--color-text)]">
@@ -509,8 +490,10 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
-    <footer class="bg-gradient-to-b from-[var(--color-surface)] to-[var(--color-bg)] border-t-2 border-[var(--color-border-light)] py-20">
+    <footer class="border-t border-[var(--color-border)] bg-white py-12 sm:py-16">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
                 <!-- Brand -->

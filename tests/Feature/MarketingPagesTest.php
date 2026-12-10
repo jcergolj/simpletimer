@@ -10,6 +10,19 @@ use Tests\TestCase;
 
 final class MarketingPagesTest extends TestCase
 {
+    #[Test]
+    public function the_welcome_page_links_to_sign_in_and_the_demo(): void
+    {
+        config(['app.single_user_mode' => true]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Know exactly what to invoice.')
+            ->assertSee('href="'.route('login').'"', false)
+            ->assertSee('href="#demo"', false)
+            ->assertSee('id="demo"', false);
+    }
+
     /** @return array<string, array{string, string, string}> */
     public static function marketingPages(): array
     {
