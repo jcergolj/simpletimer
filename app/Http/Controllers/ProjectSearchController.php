@@ -32,12 +32,13 @@ class ProjectSearchController extends Controller
         $projects = $projectsQuery->limit(10)->get();
 
         $selectedClient = $clientId ? Client::find($clientId) : null;
+        $clientHourlyRate = $selectedClient?->hourlyRate;
 
         return view('turbo::projects-search.index', [
             'projects' => $projects,
             'clientId' => $clientId,
             'selectedClient' => $selectedClient,
-            'defaultHourlyRate' => $selectedClient?->hourlyRate ?? $request->user()->hourlyRate,
+            'defaultHourlyRate' => $clientHourlyRate ?? $request->user()->hourlyRate,
         ]);
     }
 }
