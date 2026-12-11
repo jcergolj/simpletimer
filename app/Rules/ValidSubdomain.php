@@ -10,7 +10,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 
 final readonly class ValidSubdomain implements ValidationRule
 {
-    private const array RESERVED_SUBDOMAINS = [
+    private const RESERVED_SUBDOMAINS = [
         'www',
         'api',
         'admin',
