@@ -26,7 +26,16 @@ final readonly class EnsureTenantSessionMatchesHost
 
         if ($this->tenantDb->isMainDomain($request)) {
             if ($sessionTenant !== null) {
-                abort(Response::HTTP_FORBIDDEN, 'Unauthorized access to the main domain.');
+                abort_if(
+                    ! is_string($sessionTenant) || $this->tenantDb->databaseExists($sessionTenant),
+                    Response::HTTP_FORBIDDEN,
+                    'Unauthorized access to the main domain.',
+                );
+
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return redirect($request->getSchemeAndHttpHost().'/');
             }
 
             return $next($request);

@@ -6,10 +6,12 @@ namespace Tests\Unit\Middleware;
 
 use App\Http\Middleware\EnsureTenantSessionMatchesHost;
 use App\Models\User;
+use App\Services\TenantDatabaseService;
 use Illuminate\Http\Request;
 use Illuminate\Session\ArraySessionHandler;
 use Illuminate\Session\Store;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\File;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -52,12 +54,42 @@ final class EnsureTenantSessionMatchesHostTest extends TestCase
     #[Test]
     public function a_tenant_session_cannot_access_the_main_domain(): void
     {
-        $request = $this->requestWithTenant('simpletimer.test', 'alice');
+        $tenant = 'active-'.bin2hex(random_bytes(8));
 
-        $this->expectException(HttpException::class);
-        $this->expectExceptionMessage('Unauthorized access to the main domain.');
+        $path = app(TenantDatabaseService::class)->getDatabasePath($tenant);
 
-        app(EnsureTenantSessionMatchesHost::class)->handle($request, fn (): mixed => response('ok'));
+        $request = $this->requestWithTenant('simpletimer.test', $tenant);
+
+        File::ensureDirectoryExists(dirname($path));
+        touch($path);
+
+        try {
+            $this->expectException(HttpException::class);
+            $this->expectExceptionMessage('Unauthorized access to the main domain.');
+
+            app(EnsureTenantSessionMatchesHost::class)->handle($request, fn (): mixed => response('ok'));
+        } finally {
+            unlink($path);
+        }
+    }
+
+    #[Test]
+    public function the_main_domain_replaces_a_deleted_tenants_session(): void
+    {
+        $request = $this->requestWithTenant('simpletimer.test', 'deleted-'.bin2hex(random_bytes(8)));
+
+        $session = $request->session();
+        $session->put(TenantDatabaseService::ACCOUNT_SESSION_KEY, 'deleted-account');
+
+        $oldSessionId = $session->getId();
+
+        $response = app(EnsureTenantSessionMatchesHost::class)->handle($request, fn (): mixed => response('ok'));
+
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertSame('https://simpletimer.test/', $response->headers->get('Location'));
+        $this->assertNotSame($oldSessionId, $session->getId());
+        $this->assertFalse($session->has(TenantDatabaseService::SESSION_KEY));
+        $this->assertFalse($session->has(TenantDatabaseService::ACCOUNT_SESSION_KEY));
     }
 
     #[Test]
