@@ -27,13 +27,13 @@
     "require-dev": {
         "brianium/paratest": "^7",
         "fakerphp/faker": "^1.23",
-        "hotwired-laravel/hotreload": "^0.0.10",
+        "hotwired-laravel/hotreload": "^0.0.12",
         "jcergolj/additional-test-assertions-for-laravel": "^2.2",
         "jcergolj/http-client-generator-for-laravel": "dev-master",
         "jcergolj/laravel-form-request-assertions": "^1.5",
         "jcergolj/laravel-view-test-assertions": "^3.0",
-        "jcergolj/metator-for-laravel": "^11.0",
-        "jcergolj/rector-for-laravel": "^3.0",
+        "jcergolj/metator-for-laravel": "11",
+        "jcergolj/rector-for-laravel": "3",
         "larastan/larastan": "^3.0",
         "laravel/boost": "^2.0",
         "laravel/pail": "^1.2.2",
@@ -95,7 +95,7 @@
             "@env-prune",
             "@phpstan",
             "@rector",
-            "@pint", 
+            "@pint",
             "@test"
         ]
     },

@@ -13,9 +13,13 @@ use Tests\TestCase;
 final class MarketingPagesTest extends TestCase
 {
     #[Test]
-    public function a_visitor_can_send_a_message_from_the_welcome_page(): void
+    #[DataProvider('contactRecipients')]
+    public function a_visitor_can_send_a_message_from_the_welcome_page(?string $contactAddress, string $recipient): void
     {
-        config(['mail.contact_address' => 'support@example.com']);
+        config([
+            'mail.contact_address' => $contactAddress,
+            'mail.from.address' => 'hello@example.com',
+        ]);
         Mail::fake();
 
         $this->get(route('home'))
@@ -33,14 +37,24 @@ final class MarketingPagesTest extends TestCase
             ->assertRedirect(route('home').'#contact')
             ->assertSessionHas('contact_status', 'Thanks. Your message was sent.');
 
-        Mail::assertSent(ContactFormSubmitted::class, function (ContactFormSubmitted $mail): bool {
-            $mail->assertHasTo('support@example.com');
+        Mail::assertSent(ContactFormSubmitted::class, function (ContactFormSubmitted $mail) use ($recipient): bool {
+            $mail->assertHasTo($recipient);
             $mail->assertHasReplyTo('alex@example.com');
             $mail->assertSeeInText('CSV exports');
             $mail->assertSeeInText('Can I export one project at a time?');
 
             return true;
         });
+    }
+
+    /** @return array<string, array{?string, string}> */
+    public static function contactRecipients(): array
+    {
+        return [
+            'configured contact address' => ['support@example.com', 'support@example.com'],
+            'missing contact address' => [null, 'hello@example.com'],
+            'empty contact address' => ['', 'hello@example.com'],
+        ];
     }
 
     #[Test]
