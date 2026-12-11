@@ -47,6 +47,13 @@ task('deploy:migrate-tenants', function (): void {
     });
 });
 
+task('deploy:cache', function (): void {
+    within('{{release_path}}', function (): void {
+        run('mkdir -p bootstrap/cache/views');
+        run('VIEW_COMPILED_PATH={{release_path}}/bootstrap/cache/views {{bin/php}} artisan optimize --except=views --no-interaction');
+    });
+});
+
 task('deploy', [
     'deploy:prepare',
     'deploy:vendors',
@@ -54,7 +61,7 @@ task('deploy', [
     'artisan:storage:link',
     'artisan:migrate',
     'deploy:migrate-tenants',
-    'artisan:optimize',
+    'deploy:cache',
     'deploy:publish',
 ]);
 
