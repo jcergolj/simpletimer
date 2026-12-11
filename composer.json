@@ -19,6 +19,8 @@
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
         "opcodesio/log-viewer": "^3.21",
+        "symfony/brevo-mailer": "^8.0",
+        "symfony/http-client": "^8.0",
         "tonysm/importmap-laravel": "^2.4",
         "tonysm/tailwindcss-laravel": "^2.2"
     },
