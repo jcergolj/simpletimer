@@ -104,11 +104,12 @@ final class MarketingPagesTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertOk()
-            ->assertSee('<title>Dead Simple Time Tracking for Freelancers &amp; Consultants | SimpleTimer</title>', false)
+            ->assertSee('<title>Time Tracking App for Freelancers | SimpleTimer</title>', false)
             ->assertSee('rel="canonical" href="'.route('home').'"', false)
             ->assertSee('For freelancers & consultants who bill by the hour')
             ->assertSee('Dead simple time tracking.')
-            ->assertSeeInOrder(['<span>Start</span>', '<span>Stop</span>', '<span>Report</span>', '<span>Bill</span>'], false)
+            ->assertSeeInOrder(['<span>Start</span>', '<span>Stop</span>', '<span>Export to CSV</span>'], false)
+            ->assertDontSee('<span>Bill</span>', false)
             ->assertSee('One click. Your client and project already selected.')
             ->assertSee('screenshots/running-timer.png?v=2', false)
             ->assertSee('screenshots/reports.png?v=2', false)

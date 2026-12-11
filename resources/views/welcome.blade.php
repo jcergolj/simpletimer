@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dead Simple Time Tracking for Freelancers &amp; Consultants | SimpleTimer</title>
+    <title>Time Tracking App for Freelancers | SimpleTimer</title>
     <meta name="description" content="Dead simple time tracking for freelancers and consultants who bill by the hour. Track client work, see billable totals, and export reports. €59/year after a 60-day free trial.">
     <link rel="canonical" href="{{ url('/') }}">
 
     {{-- Open Graph --}}
-    <meta property="og:title" content="Dead Simple Time Tracking for Freelancers &amp; Consultants | SimpleTimer">
+    <meta property="og:title" content="Time Tracking App for Freelancers | SimpleTimer">
     <meta property="og:description" content="For freelancers and consultants who bill by the hour. Track client work, review billable totals, and export reports for your invoicing tool.">
     <meta property="og:image" content="{{ asset('screenshots/workspace-dashboard.webp') }}">
     <meta property="og:url" content="{{ url('/') }}">
@@ -16,7 +16,7 @@
 
     {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Dead Simple Time Tracking for Freelancers &amp; Consultants | SimpleTimer">
+    <meta name="twitter:title" content="Time Tracking App for Freelancers | SimpleTimer">
     <meta name="twitter:description" content="For freelancers and consultants who bill by the hour. Track client work, review billable totals, and export reports for your invoicing tool.">
     <meta name="twitter:image" content="{{ asset('screenshots/workspace-dashboard.webp') }}">
 
@@ -50,7 +50,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="{{ tailwindcss('css/app.css') }}" rel="stylesheet" data-turbo-track="reload" />
+    <link href="{{ tailwindcss('css/app.css') }}@tailwindcssVersion" rel="stylesheet" data-turbo-track="reload" />
 </head>
 <body class="app-ui min-h-screen">
     <!-- Navigation -->
@@ -104,25 +104,20 @@
                         {{ __('Dead simple time tracking.') }}
                     </h1>
 
-                    <ol role="list" class="grid max-w-md grid-cols-4 py-2 text-center text-sm font-medium">
+                    <ol role="list" class="grid max-w-md grid-cols-3 py-2 text-center text-sm font-medium">
                         <li class="relative flex flex-col items-center gap-2">
-                            <x-heroicon-o-play-circle class="size-6 text-[var(--color-primary-hover)]" aria-hidden="true" />
+                            <x-heroicon-o-play-circle class="size-4 text-[var(--color-primary-hover)]" aria-hidden="true" />
                             <span>{{ __('Start') }}</span>
-                            <x-icons.arrow-right class="absolute top-1/2 right-0 size-4 translate-x-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" aria-hidden="true" />
+                            <x-icons.arrow-right class="absolute top-0 right-0 size-3 translate-x-1/2 text-[var(--color-text-muted)]" aria-hidden="true" />
                         </li>
                         <li class="relative flex flex-col items-center gap-2">
-                            <x-heroicon-o-stop-circle class="size-6 text-[var(--color-primary-hover)]" aria-hidden="true" />
+                            <x-heroicon-o-stop-circle class="size-4 text-[var(--color-primary-hover)]" aria-hidden="true" />
                             <span>{{ __('Stop') }}</span>
-                            <x-icons.arrow-right class="absolute top-1/2 right-0 size-4 translate-x-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" aria-hidden="true" />
-                        </li>
-                        <li class="relative flex flex-col items-center gap-2">
-                            <x-heroicon-o-document-text class="size-6 text-[var(--color-primary-hover)]" aria-hidden="true" />
-                            <span>{{ __('Report') }}</span>
-                            <x-icons.arrow-right class="absolute top-1/2 right-0 size-4 translate-x-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" aria-hidden="true" />
+                            <x-icons.arrow-right class="absolute top-0 right-0 size-3 translate-x-1/2 text-[var(--color-text-muted)]" aria-hidden="true" />
                         </li>
                         <li class="flex flex-col items-center gap-2">
-                            <x-heroicon-o-wallet class="size-6 text-[var(--color-primary-hover)]" aria-hidden="true" />
-                            <span>{{ __('Bill') }}</span>
+                            <x-heroicon-o-document-text class="size-4 text-[var(--color-primary-hover)]" aria-hidden="true" />
+                            <span>{{ __('Export to CSV') }}</span>
                         </li>
                     </ol>
 
