@@ -4,12 +4,63 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Mail\ContactFormSubmitted;
+use Illuminate\Support\Facades\Mail;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 final class MarketingPagesTest extends TestCase
 {
+    #[Test]
+    public function a_visitor_can_send_a_message_from_the_welcome_page(): void
+    {
+        config(['mail.contact_address' => 'support@example.com']);
+        Mail::fake();
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('href="#contact"', false)
+            ->assertSee('action="'.url('/contact').'"', false);
+
+        $this->post('/contact', [
+            'name' => 'Alex Rivera',
+            'email' => 'alex@example.com',
+            'subject' => 'CSV exports',
+            'message' => 'Can I export one project at a time?',
+            'honeypot' => '',
+        ])
+            ->assertRedirect(route('home').'#contact')
+            ->assertSessionHas('contact_status', 'Thanks. Your message was sent.');
+
+        Mail::assertSent(ContactFormSubmitted::class, function (ContactFormSubmitted $mail): bool {
+            $mail->assertHasTo('support@example.com');
+            $mail->assertHasReplyTo('alex@example.com');
+            $mail->assertSeeInText('CSV exports');
+            $mail->assertSeeInText('Can I export one project at a time?');
+
+            return true;
+        });
+    }
+
+    #[Test]
+    public function a_filled_honeypot_prevents_the_contact_email_from_being_sent(): void
+    {
+        Mail::fake();
+
+        $this->post('/contact', [
+            'name' => 'Alex Rivera',
+            'email' => 'alex@example.com',
+            'subject' => 'CSV exports',
+            'message' => 'Can I export one project at a time?',
+            'honeypot' => 'filled',
+        ])
+            ->assertRedirect(route('home').'#contact')
+            ->assertSessionHasErrors('honeypot');
+
+        Mail::assertNothingSent();
+    }
+
     #[Test]
     public function the_welcome_page_links_to_sign_in_and_the_demo(): void
     {

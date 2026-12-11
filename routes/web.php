@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ClientSearchController;
+use App\Http\Controllers\ContactFormController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectFilterController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\TimerSessionCompletionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('welcome'))->name('home');
+Route::post('contact', ContactFormController::class)->middleware('throttle:5,1')->name('contact.submit');
 
 Route::view('simple-time-tracker', 'marketing.simple-time-tracker')->name('marketing.simple-time-tracker');
 Route::view('time-tracker-for-freelancers', 'marketing.time-tracker-for-freelancers')->name('marketing.time-tracker-for-freelancers');

@@ -110,6 +110,8 @@ return [
     |
     */
 
+    'contact_address' => env('MAIL_CONTACT_ADDRESS'),
+
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', 'Example'),
