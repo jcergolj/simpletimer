@@ -3,21 +3,21 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dead Simple Time Tracking | SimpleTimer</title>
-    <meta name="description" content="Simple time tracking for freelance developers and consultants who bill hourly. Track client work, see billable totals, and export reports. €59/year after a 60-day free trial.">
+    <title>Dead Simple Time Tracking for Freelancers &amp; Consultants | SimpleTimer</title>
+    <meta name="description" content="Dead simple time tracking for freelancers and consultants who bill by the hour. Track client work, see billable totals, and export reports. €59/year after a 60-day free trial.">
     <link rel="canonical" href="{{ url('/') }}">
 
     {{-- Open Graph --}}
-    <meta property="og:title" content="Dead Simple Time Tracking | SimpleTimer">
-    <meta property="og:description" content="Know exactly what to invoice. Track client work, review billable totals, and export reports without a complicated app.">
+    <meta property="og:title" content="Dead Simple Time Tracking for Freelancers &amp; Consultants | SimpleTimer">
+    <meta property="og:description" content="For freelancers and consultants who bill by the hour. Track client work, review billable totals, and export reports for your invoicing tool.">
     <meta property="og:image" content="{{ asset('screenshots/workspace-dashboard.webp') }}">
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:type" content="website">
 
     {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Dead Simple Time Tracking | SimpleTimer">
-    <meta name="twitter:description" content="Know exactly what to invoice. Track client work, review billable totals, and export reports without a complicated app.">
+    <meta name="twitter:title" content="Dead Simple Time Tracking for Freelancers &amp; Consultants | SimpleTimer">
+    <meta name="twitter:description" content="For freelancers and consultants who bill by the hour. Track client work, review billable totals, and export reports for your invoicing tool.">
     <meta name="twitter:image" content="{{ asset('screenshots/workspace-dashboard.webp') }}">
 
     {{-- Structured Data --}}
@@ -43,7 +43,7 @@
                 "description": "Managed SaaS — yearly"
             }
         ],
-         "description": "Simple time tracking for freelance developers and consultants who bill hourly, with clients, projects, hourly rates, and exportable reports."
+         "description": "Simple time tracking for freelancers and consultants who bill by the hour, with clients, projects, hourly rates, and exportable reports."
     }
     </script>
 
@@ -97,29 +97,48 @@
                 <div class="min-w-0 space-y-5">
                     <div class="flex items-center gap-2 text-sm font-semibold text-[var(--color-primary-hover)]">
                         <span class="accent-dot"></span>
-                        <span>{{ __('For independent developers & consultants') }}</span>
+                        <span>{{ __('For freelancers & consultants who bill by the hour') }}</span>
                     </div>
 
                     <h1 class="font-display text-4xl leading-[1.1] tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-6xl">
                         {{ __('Dead simple time tracking.') }}
                     </h1>
 
-                    <p class="text-xl font-medium text-[var(--color-text)]">
-                        {{ __('Start a timer in one click. Or hit a shortcut before you reach for the mouse.') }}
-                    </p>
+                    <ol role="list" class="grid max-w-md grid-cols-4 py-2 text-center text-sm font-medium">
+                        <li class="relative flex flex-col items-center gap-2">
+                            <x-heroicon-o-play-circle class="size-6 text-[var(--color-primary-hover)]" aria-hidden="true" />
+                            <span>{{ __('Start') }}</span>
+                            <x-icons.arrow-right class="absolute top-1/2 right-0 size-4 translate-x-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" aria-hidden="true" />
+                        </li>
+                        <li class="relative flex flex-col items-center gap-2">
+                            <x-heroicon-o-stop-circle class="size-6 text-[var(--color-primary-hover)]" aria-hidden="true" />
+                            <span>{{ __('Stop') }}</span>
+                            <x-icons.arrow-right class="absolute top-1/2 right-0 size-4 translate-x-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" aria-hidden="true" />
+                        </li>
+                        <li class="relative flex flex-col items-center gap-2">
+                            <x-heroicon-o-document-text class="size-6 text-[var(--color-primary-hover)]" aria-hidden="true" />
+                            <span>{{ __('Report') }}</span>
+                            <x-icons.arrow-right class="absolute top-1/2 right-0 size-4 translate-x-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" aria-hidden="true" />
+                        </li>
+                        <li class="flex flex-col items-center gap-2">
+                            <x-heroicon-o-wallet class="size-6 text-[var(--color-primary-hover)]" aria-hidden="true" />
+                            <span>{{ __('Bill') }}</span>
+                        </li>
+                    </ol>
 
                     <div class="space-y-3">
-                        <p class="text-lg text-[var(--color-text-secondary)] leading-relaxed">
-                            {{ __('Simple time tracking for freelance developers and consultants who bill by the hour.') }}
+                        <p class="text-xl font-medium text-[var(--color-text)]">
+                            {{ __('One click. Your client and project already selected.') }}
                         </p>
                         <p class="text-lg text-[var(--color-text-secondary)] leading-relaxed">
-                            {{ __('Your time tracker should never be the focus of your work.') }}
+                            {{ __('Track client work, review your hours and billable totals, and export a report for your invoicing tool.') }}
                         </p>
-                        <p class="text-lg text-[var(--color-text-secondary)] leading-relaxed">
-                            {{ __('Track client work, review your hours and billable totals, then export a report for your invoicing tool.') }}
-                        </p>
+                    </div>
+
+                    <div class="space-y-1">
+                        <p class="font-semibold text-[var(--color-text)]">{{ __('An app that tracks time, not you.') }}</p>
                         <p class="text-base text-[var(--color-text-muted)]">
-                            {{ __('An app that tracks time, not you. No screenshots, activity scores, or mouse tracking.') }}
+                            {{ __('No screenshots, activity scores or mouse tracking.') }}
                         </p>
                     </div>
 
@@ -195,7 +214,7 @@
                     {{ __('Bill by the hour? Keep your time tracking simple.') }}
                 </h2>
                 <p class="text-xl text-[var(--color-text-secondary)] max-w-3xl mx-auto leading-relaxed">
-                    {{ __('Built for solo developers and consultants who manage their own clients and already have an invoicing tool. No team management, employee monitoring, or accounting suite to learn.') }}
+                    {{ __('Built for freelancers and consultants who manage their own clients and already have an invoicing tool. No team management, employee monitoring, or accounting suite to learn.') }}
                 </p>
             </div>
         </div>
@@ -509,7 +528,7 @@
                 <div class="md:col-span-2">
                     <h3 class="font-display text-2xl mb-4 text-[var(--color-text)]">{{ config('app.name', 'Simple Timer') }}</h3>
                     <p class="text-[var(--color-text-secondary)] leading-relaxed mb-6 max-w-md">
-                        {{ __('Simple time tracking for freelance developers and consultants. Track client work, see billable totals, and keep your existing invoicing tool.') }}
+                        {{ __('Simple time tracking for freelancers and consultants who bill by the hour. Track client work, see billable totals, and keep your existing invoicing tool.') }}
                     </p>
                     <div class="flex items-center gap-3">
                         <a href="https://github.com/jcergolj/simpletimer" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-[var(--color-nav-bg)] hover:bg-[var(--color-primary)] rounded-xl flex items-center justify-center transition-all duration-300 group">
