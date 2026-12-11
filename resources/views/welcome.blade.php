@@ -166,22 +166,19 @@
                     {{ __('See how to track client work and find the totals for your next invoice.') }}
                 </p>
             </div>
-            <div class="relative aspect-video w-full overflow-hidden rounded-xl border border-[var(--color-border)]">
-                <iframe
-                    class="absolute inset-0 w-full h-full"
-                    src="https://www.youtube.com/embed/iAdK0C3ZuuM"
-                    title="SimpleTimer Demo"
-                    loading="lazy"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                ></iframe>
+            <div class="card grid items-center gap-5 p-4 sm:grid-cols-2 sm:p-6">
+                <img src="{{ asset('screenshots/workspace-dashboard.webp') }}" alt="" class="h-auto w-full rounded-lg border border-[var(--color-border)]" width="1280" height="805" loading="lazy">
+                <div>
+                    <h3 class="text-lg font-semibold">{{ __('SimpleTimer in 30 seconds') }}</h3>
+                    <p class="mt-1 mb-4 text-sm text-[var(--color-text-secondary)]">
+                        {{ __('See how to start a timer and find your billable totals.') }}
+                    </p>
+                    <a href="https://www.youtube.com/watch?v=iAdK0C3ZuuM" class="btn-primary">
+                        <x-icons.play-circle class="h-5 w-5" aria-hidden="true" />
+                        {{ __('Watch the demo on YouTube') }}
+                    </a>
+                </div>
             </div>
-            <p class="mt-4 text-center text-sm">
-                <a href="https://www.youtube.com/watch?v=iAdK0C3ZuuM" class="font-medium text-[var(--color-primary-hover)] underline underline-offset-4">
-                    {{ __('Watch the demo on YouTube') }}
-                </a>
-            </p>
         </div>
     </section>
 
