@@ -52,6 +52,10 @@
                             <span class="hidden sm:block">{{ auth()->user()->username }}</span>
                         </a>
 
+                        <x-navbar.nav-item :href="route('documentation')" :current="request()->routeIs('documentation')">
+                            {{ __('Documentation') }}
+                        </x-navbar.nav-item>
+
                         <!-- Mobile menu button -->
                         <div class="lg:hidden" data-controller="mobile-menu">
                             <button type="button" class="mobile-menu-btn inline-flex items-center justify-center rounded-md p-2" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open main menu" data-mobile-menu-target="button" data-action="mobile-menu#toggle">
