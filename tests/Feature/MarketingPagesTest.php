@@ -19,7 +19,10 @@ final class MarketingPagesTest extends TestCase
             ->assertOk()
             ->assertSee('href="'.route('login').'"', false)
             ->assertSee('href="#demo"', false)
-            ->assertSee('id="demo"', false);
+            ->assertSee('id="demo"', false)
+            ->assertSee('referrerpolicy="strict-origin-when-cross-origin"', false)
+            ->assertSee('href="https://www.youtube.com/watch?v=iAdK0C3ZuuM"', false)
+            ->assertDontSee('/hotwired-laravel-hotreload/hotreload.js', false);
     }
 
     /** @return array<string, array{string, string, string}> */

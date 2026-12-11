@@ -172,11 +172,16 @@
                     src="https://www.youtube.com/embed/iAdK0C3ZuuM"
                     title="SimpleTimer Demo"
                     loading="lazy"
-                    frameborder="0"
+                    referrerpolicy="strict-origin-when-cross-origin"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowfullscreen
                 ></iframe>
             </div>
+            <p class="mt-4 text-center text-sm">
+                <a href="https://www.youtube.com/watch?v=iAdK0C3ZuuM" class="font-medium text-[var(--color-primary-hover)] underline underline-offset-4">
+                    {{ __('Watch the demo on YouTube') }}
+                </a>
+            </p>
         </div>
     </section>
 
