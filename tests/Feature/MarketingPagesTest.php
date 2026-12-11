@@ -47,14 +47,12 @@ final class MarketingPagesTest extends TestCase
         });
     }
 
-    /** @return array<string, array{?string, string}> */
-    public static function contactRecipients(): array
+    /** @return \Iterator<string, array{string|null, string}> */
+    public static function contactRecipients(): \Iterator
     {
-        return [
-            'configured contact address' => ['support@example.com', 'support@example.com'],
-            'missing contact address' => [null, 'hello@example.com'],
-            'empty contact address' => ['', 'hello@example.com'],
-        ];
+        yield 'configured contact address' => ['support@example.com', 'support@example.com'];
+        yield 'missing contact address' => [null, 'hello@example.com'];
+        yield 'empty contact address' => ['', 'hello@example.com'];
     }
 
     #[Test]
