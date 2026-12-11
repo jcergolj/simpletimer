@@ -302,7 +302,7 @@
                 <!-- Feature 1: Track Time Instantly -->
                 <div class="space-y-6">
                     <div class="screenshot-container relative mb-6">
-                        <img src="{{ asset('screenshots/running-timer.png') }}" alt="Running timer with keyboard shortcuts" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="950">
+                        <img src="{{ asset('screenshots/running-timer.png?v=2') }}" alt="Running timer with keyboard shortcuts" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="950">
                     </div>
                     <div class="inline-flex items-center gap-2 bg-[var(--color-primary-light)] text-[var(--color-primary)] px-4 py-2 rounded-full text-sm font-semibold">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -332,7 +332,7 @@
                 <!-- Feature 2: Reports That Get You Paid -->
                 <div class="space-y-6">
                     <div class="screenshot-container relative mb-6">
-                        <img src="{{ asset('screenshots/reports.png') }}" alt="CSV reports showing per-client totals" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="1000">
+                        <img src="{{ asset('screenshots/reports.png?v=2') }}" alt="CSV reports showing per-client totals" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="1000">
                     </div>
                     <div class="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -365,7 +365,7 @@
                 <!-- Feature 3: Privacy & Control -->
                 <div class="space-y-6">
                     <div class="screenshot-container relative mb-6">
-                        <img src="{{ asset('screenshots/start-tracking-with-new-client.png') }}" alt="Create a new client without leaving the timer" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="805">
+                        <img src="{{ asset('screenshots/start-tracking-with-new-client.png?v=2') }}" alt="Create a new client without leaving the timer" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="805">
                     </div>
                     <div class="inline-flex items-center gap-2 bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

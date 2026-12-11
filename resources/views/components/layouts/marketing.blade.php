@@ -11,7 +11,7 @@
 
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
-    <meta property="og:image" content="{{ asset('screenshots/dashboard.png') }}">
+    <meta property="og:image" content="{{ asset('screenshots/dashboard.png?v=2') }}">
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">

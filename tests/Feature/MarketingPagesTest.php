@@ -110,6 +110,9 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('Dead simple time tracking.')
             ->assertSeeInOrder(['<span>Start</span>', '<span>Stop</span>', '<span>Report</span>', '<span>Bill</span>'], false)
             ->assertSee('One click. Your client and project already selected.')
+            ->assertSee('screenshots/running-timer.png?v=2', false)
+            ->assertSee('screenshots/reports.png?v=2', false)
+            ->assertSee('screenshots/start-tracking-with-new-client.png?v=2', false)
             ->assertSee('An app that tracks time, not you.')
             ->assertDontSee('developers');
 
