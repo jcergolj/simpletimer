@@ -13,7 +13,7 @@ final class ContactFormController extends Controller
 {
     public function __invoke(ContactFormRequest $request): RedirectResponse
     {
-        Mail::to(config('mail.contact_address') ?? config('mail.from.address'))
+        Mail::to(config('mail.contact_address', config('mail.from.address')))
             ->send(new ContactFormSubmitted($request->safe()->only(['name', 'email', 'subject', 'message'])));
 
         return redirect(route('home').'#contact')
