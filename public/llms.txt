@@ -1,0 +1,17 @@
+# SimpleTimer
+
+> SimpleTimer is an open-source, self-hostable time tracker for freelancers and consultants who bill by the hour.
+
+Use the dashboard to create clients and projects, then start and stop a timer. Set hourly rates in multiple currencies and export filtered reports as CSV for invoicing. SimpleTimer supports single-user and multi-tenant deployments.
+
+## Documentation
+
+- [Installation](https://github.com/jcergolj/simpletimer#installation): Set up a self-hosted instance.
+- [Configuration](https://github.com/jcergolj/simpletimer#configuration): Configure single-user or multi-tenant mode.
+- [Usage](https://github.com/jcergolj/simpletimer#usage): Track time and export reports.
+
+## Source and support
+
+- [Source code](https://github.com/jcergolj/simpletimer): SimpleTimer's public repository.
+- [MIT license](https://github.com/jcergolj/simpletimer/blob/master/LICENSE): Terms for using, modifying, and distributing SimpleTimer.
+- [GitHub issues](https://github.com/jcergolj/simpletimer/issues): Report bugs or request features.
