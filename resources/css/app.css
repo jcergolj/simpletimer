@@ -1,9 +1,12 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
 @import './turbo-loading.css';
 
 @source "../views";
 @source "../turbo";
+@source "../js/controllers";
+@source "../../app";
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/jcergolj/in-app-notifications-for-laravel/resources/views';
 
 @plugin "./tailwind/daisyui.js" {
     /* Light theme only - clean and minimalistic */
