@@ -5,7 +5,10 @@
 
 <figure class="rounded-xl border border-[var(--color-border)] bg-white p-3 sm:p-4">
     <img src="{{ asset('screenshots/reports.png?v=2') }}" alt="SimpleTimer report showing project totals, hourly rates, and a CSV export button" class="block h-auto w-full rounded-lg" loading="lazy" width="1280" height="1000">
-    <figcaption class="mt-3 text-sm">Use project totals to draft invoice lines and the detailed entries to double-check them.</figcaption>
+    <figcaption class="mt-3 text-sm">
+        Use project totals to draft invoice lines and the detailed entries to double-check them.
+        <a href="{{ asset('screenshots/reports.png?v=2') }}" class="font-semibold underline underline-offset-4">View the full-size report screenshot</a>.
+    </figcaption>
 </figure>
 
 <h2>Group work by project and rate</h2>

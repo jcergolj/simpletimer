@@ -8,7 +8,10 @@
 
 <figure class="rounded-xl border border-[var(--color-border)] bg-white p-3 sm:p-4">
     <img src="{{ asset('screenshots/time-entries.webp') }}" alt="SimpleTimer time entries with client, project, and date filters" class="block h-auto w-full rounded-lg" loading="lazy" width="1280" height="835">
-    <figcaption class="mt-3 text-sm">Filter your time entries by client, project, and date to review the work covered by the agreement.</figcaption>
+    <figcaption class="mt-3 text-sm">
+        Filter your time entries by client, project, and date to review the work covered by the agreement.
+        <a href="{{ asset('screenshots/time-entries.webp') }}" class="font-semibold underline underline-offset-4">View the full-size time entries screenshot</a>.
+    </figcaption>
 </figure>
 
 <h2>Send a balance the client can act on</h2>
