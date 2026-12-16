@@ -8,11 +8,17 @@
         ['route' => 'marketing.privacy-friendly-time-tracking', 'changefreq' => 'monthly', 'priority' => '0.9'],
         ['route' => 'marketing.project-time-tracking', 'changefreq' => 'monthly', 'priority' => '0.8'],
         ['route' => 'marketing.time-tracker-for-virtual-assistants', 'changefreq' => 'monthly', 'priority' => '0.9'],
+        ['route' => 'blog.index', 'changefreq' => 'weekly', 'priority' => '0.8'],
     ] as $page)
     <url>
         <loc>{{ route($page['route']) }}</loc>
         <changefreq>{{ $page['changefreq'] }}</changefreq>
         <priority>{{ $page['priority'] }}</priority>
+    </url>
+    @endforeach
+    @foreach (array_keys(config('blog')) as $slug)
+    <url>
+        <loc>{{ route('blog.show', $slug) }}</loc>
     </url>
     @endforeach
 </urlset>

@@ -235,6 +235,39 @@ final class MarketingPagesTest extends TestCase
     }
 
     #[Test]
+    public function visitors_can_find_and_read_blog_articles(): void
+    {
+        $blog = url('/blog');
+        $article = url('/blog/track-prepaid-client-hours');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('href="'.$blog.'"', false);
+
+        $this->get('/blog')
+            ->assertOk()
+            ->assertSee('<title>Blog | SimpleTimer</title>', false)
+            ->assertSee('rel="canonical" href="'.$blog.'"', false)
+            ->assertSee('href="'.$article.'"', false);
+
+        $this->get('/blog/track-prepaid-client-hours')
+            ->assertOk()
+            ->assertSee('<title>How to track prepaid client hours | SimpleTimer</title>', false)
+            ->assertSee('rel="canonical" href="'.$article.'"', false)
+            ->assertSee('name="description" content="A simple way to track prepaid hours', false)
+            ->assertSee('href="'.route('register').'"', false)
+            ->assertSee('Start your free trial');
+
+        $this->get('/blog/unknown-article')->assertNotFound();
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertSee('<loc>'.$blog.'</loc>', false)
+            ->assertSee('<loc>'.$article.'</loc>', false)
+            ->assertSee('<loc>'.url('/blog/prepare-a-freelance-invoice').'</loc>', false);
+    }
+
+    #[Test]
     public function sitemap_contains_every_public_marketing_page(): void
     {
         $response = $this->get(route('sitemap'));

@@ -1,4 +1,4 @@
-@props(['title', 'description', 'canonical'])
+@props(['title', 'description', 'canonical', 'type' => 'website'])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -13,7 +13,7 @@
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:image" content="{{ asset('screenshots/dashboard.png?v=2') }}">
     <meta property="og:url" content="{{ $canonical }}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ $type }}">
     <meta name="twitter:card" content="summary_large_image">
 
     <link href="{{ tailwindcss('css/app.css') }}@tailwindcssVersion" rel="stylesheet" data-turbo-track="reload">
@@ -31,6 +31,7 @@
                         <a href="{{ route('marketing.time-tracker-for-freelancers') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('For freelancers') }}</a>
                         <a href="{{ route('marketing.time-tracker-for-virtual-assistants') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('For virtual assistants') }}</a>
                         <a href="{{ route('marketing.privacy-friendly-time-tracking') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('Privacy') }}</a>
+                        <a href="{{ route('blog.index') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('Blog') }}</a>
                     </div>
                 </div>
                 <div class="flex items-center gap-4">
@@ -58,6 +59,7 @@
                     <li><a class="hover:text-[var(--color-primary)]" href="{{ route('marketing.simple-time-tracker') }}">{{ __('Simple time tracker') }}</a></li>
                     <li><a class="hover:text-[var(--color-primary)]" href="{{ route('marketing.project-time-tracking') }}">{{ __('Project time tracking') }}</a></li>
                     <li><a class="hover:text-[var(--color-primary)]" href="{{ route('marketing.privacy-friendly-time-tracking') }}">{{ __('Privacy-friendly time tracking') }}</a></li>
+                    <li><a class="hover:text-[var(--color-primary)]" href="{{ route('blog.index') }}">{{ __('Blog') }}</a></li>
                 </ul>
             </div>
             <div>

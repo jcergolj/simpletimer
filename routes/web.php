@@ -19,6 +19,7 @@ use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TimeEntryController;
 use App\Http\Controllers\TimerSessionCompletionController;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('welcome'))->name('home');
@@ -30,6 +31,15 @@ Route::view('time-tracker-for-small-business', 'marketing.time-tracker-for-small
 Route::view('privacy-friendly-time-tracking', 'marketing.privacy-friendly-time-tracking')->name('marketing.privacy-friendly-time-tracking');
 Route::view('project-time-tracking', 'marketing.project-time-tracking')->name('marketing.project-time-tracking');
 Route::view('time-tracker-for-virtual-assistants', 'marketing.time-tracker-for-virtual-assistants')->name('marketing.time-tracker-for-virtual-assistants');
+
+Route::view('blog', 'blog.index')->name('blog.index');
+Route::get('blog/{slug}', function (string $slug): View {
+    $article = config('blog')[$slug] ?? null;
+
+    abort_if($article === null, 404);
+
+    return view('blog.show', ['article' => $article, 'slug' => $slug]);
+})->where('slug', '[a-z0-9-]+')->name('blog.show');
 
 Route::view('/llms.txt', 'llms');
 

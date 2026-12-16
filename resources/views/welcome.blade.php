@@ -540,6 +540,7 @@
                 <div>
                     <h4 class="font-display text-sm font-bold text-[var(--color-text)] mb-5 uppercase tracking-wider">{{ __('Resources') }}</h4>
                     <ul class="space-y-3">
+                        <li><a href="{{ route('blog.index') }}" class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]">{{ __('Blog') }}</a></li>
                         <li><a href="#contact" class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]">{{ __('Contact') }}</a></li>
                         <li>
                             <a href="https://github.com/jcergolj/simpletimer" target="_blank" rel="noopener noreferrer" class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors inline-flex items-center gap-2 group">
