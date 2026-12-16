@@ -99,7 +99,7 @@
                 <div class="min-w-0 space-y-5">
                     <div class="flex items-center gap-2 text-sm font-semibold text-[var(--color-primary-hover)]">
                         <span class="accent-dot"></span>
-                        <span>{{ __('For freelancers & consultants who bill by the hour') }}</span>
+                        <span>{{ __('For freelancers who bill hourly or track prepaid client hours') }}</span>
                     </div>
 
                     <h1 class="font-display text-4xl leading-[1.1] tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-6xl">

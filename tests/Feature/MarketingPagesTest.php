@@ -159,7 +159,7 @@ final class MarketingPagesTest extends TestCase
         $response->assertOk()
             ->assertSee('<title>Time Tracking App for Freelancers | SimpleTimer</title>', false)
             ->assertSee('rel="canonical" href="'.route('home').'"', false)
-            ->assertSee('For freelancers & consultants who bill by the hour')
+            ->assertSee('For freelancers who bill hourly or track prepaid client hours')
             ->assertSee('Dead simple time tracking.')
             ->assertSeeInOrder(['<span>Start</span>', '<span>Stop</span>', '<span>Export to CSV</span>'], false)
             ->assertDontSee('<span>Bill</span>', false)
