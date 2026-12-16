@@ -278,11 +278,9 @@ final class MarketingPagesTest extends TestCase
     }
 
     #[Test]
-    public function the_old_privacy_page_redirects_to_the_homepage_privacy_section(): void
+    public function the_old_privacy_page_is_gone_and_the_homepage_explains_privacy(): void
     {
-        $this->get('/privacy-friendly-time-tracking')
-            ->assertMovedPermanently()
-            ->assertRedirect(url('/#privacy'));
+        $this->get('/privacy-friendly-time-tracking')->assertNotFound();
 
         $this->get('/')
             ->assertOk()
