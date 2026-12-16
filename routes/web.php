@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', fn () => view('welcome'))->name('home');
 Route::post('contact', ContactFormController::class)->middleware('throttle:5,1')->name('contact.submit');
 
-Route::view('simple-time-tracker', 'marketing.simple-time-tracker')->name('marketing.simple-time-tracker');
+Route::redirect('simple-time-tracker', '/');
 Route::view('time-tracker-for-freelancers', 'marketing.time-tracker-for-freelancers')->name('marketing.time-tracker-for-freelancers');
 Route::view('time-tracker-for-small-business', 'marketing.time-tracker-for-small-business')->name('marketing.time-tracker-for-small-business');
 Route::view('privacy-friendly-time-tracking', 'marketing.privacy-friendly-time-tracking')->name('marketing.privacy-friendly-time-tracking');

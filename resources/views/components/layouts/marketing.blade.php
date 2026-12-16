@@ -30,7 +30,6 @@
                         {{ config('app.name', 'SimpleTimer') }}
                     </a>
                     <div class="hidden items-center gap-2 lg:flex">
-                        <a href="{{ route('marketing.simple-time-tracker') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('Simple tracker') }}</a>
                         <a href="{{ route('marketing.time-tracker-for-freelancers') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('For freelancers') }}</a>
                         <a href="{{ route('marketing.time-tracker-for-virtual-assistants') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('For virtual assistants') }}</a>
                         <a href="{{ route('marketing.privacy-friendly-time-tracking') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('Privacy') }}</a>
@@ -59,7 +58,6 @@
             <div>
                 <h2 class="font-display text-sm uppercase tracking-wider mb-4">{{ __('Time tracking') }}</h2>
                 <ul class="space-y-2 text-[var(--color-text-secondary)]">
-                    <li><a class="hover:text-[var(--color-primary)]" href="{{ route('marketing.simple-time-tracker') }}">{{ __('Simple time tracker') }}</a></li>
                     <li><a class="hover:text-[var(--color-primary)]" href="{{ route('marketing.project-time-tracking') }}">{{ __('Project time tracking') }}</a></li>
                     <li><a class="hover:text-[var(--color-primary)]" href="{{ route('marketing.privacy-friendly-time-tracking') }}">{{ __('Privacy-friendly time tracking') }}</a></li>
                     <li><a class="hover:text-[var(--color-primary)]" href="{{ route('blog.index') }}">{{ __('Blog') }}</a></li>

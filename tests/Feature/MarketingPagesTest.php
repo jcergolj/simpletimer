@@ -92,11 +92,6 @@ final class MarketingPagesTest extends TestCase
     public static function marketingPages(): array
     {
         return [
-            'simple time tracker' => [
-                'marketing.simple-time-tracker',
-                'Simple Time Tracker for Clear, Effortless Time Tracking | SimpleTimer',
-                'A simple time tracker that stays simple',
-            ],
             'freelancers' => [
                 'marketing.time-tracker-for-freelancers',
                 'Time Tracker for Freelancers, Consultants and Client Work | SimpleTimer',
@@ -265,6 +260,18 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('<loc>'.$blog.'</loc>', false)
             ->assertSee('<loc>'.$article.'</loc>', false)
             ->assertSee('<loc>'.url('/blog/prepare-a-freelance-invoice').'</loc>', false);
+    }
+
+    #[Test]
+    public function the_removed_simple_time_tracker_page_redirects_home(): void
+    {
+        $this->get('/simple-time-tracker')
+            ->assertFound()
+            ->assertRedirect(route('home'));
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertDontSee('<loc>'.url('/simple-time-tracker').'</loc>', false);
     }
 
     #[Test]
