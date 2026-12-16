@@ -28,7 +28,7 @@ Route::post('contact', ContactFormController::class)->middleware('throttle:5,1')
 Route::redirect('simple-time-tracker', '/');
 Route::view('time-tracker-for-freelancers', 'marketing.time-tracker-for-freelancers')->name('marketing.time-tracker-for-freelancers');
 Route::view('time-tracker-for-small-business', 'marketing.time-tracker-for-small-business')->name('marketing.time-tracker-for-small-business');
-Route::view('privacy-friendly-time-tracking', 'marketing.privacy-friendly-time-tracking')->name('marketing.privacy-friendly-time-tracking');
+Route::permanentRedirect('privacy-friendly-time-tracking', '/#privacy');
 Route::view('project-time-tracking', 'marketing.project-time-tracking')->name('marketing.project-time-tracking');
 Route::view('time-tracker-for-virtual-assistants', 'marketing.time-tracker-for-virtual-assistants')->name('marketing.time-tracker-for-virtual-assistants');
 

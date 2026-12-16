@@ -360,7 +360,7 @@
                 </div>
 
                 <!-- Feature 3: Privacy & Control -->
-                <div class="space-y-6">
+                <div id="privacy" class="scroll-mt-24 space-y-6">
                     <div class="screenshot-container relative mb-6">
                         <img src="{{ asset('screenshots/start-tracking-with-new-client.png?v=2') }}" alt="Create a new client without leaving the timer" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="805">
                     </div>
@@ -384,7 +384,7 @@
                         </li>
                         <li class="flex items-start gap-2">
                             <x-icons.check class="w-5 h-5 text-orange-600 mt-0.5 flex-shrink-0" />
-                            <span>{{ __('Your data, your rules') }}</span>
+                            <span>{{ __('No screen capture or activity monitoring') }}</span>
                         </li>
                     </ul>
                 </div>

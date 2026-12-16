@@ -102,11 +102,6 @@ final class MarketingPagesTest extends TestCase
                 'Simple Time Tracker for Small Business Project Work | SimpleTimer',
                 'Keep project time clear without enterprise complexity',
             ],
-            'privacy friendly' => [
-                'marketing.privacy-friendly-time-tracking',
-                'Privacy-Friendly Time Tracking Without Surveillance | SimpleTimer',
-                'Time tracking without surveillance',
-            ],
             'project time tracking' => [
                 'marketing.project-time-tracking',
                 'Project Time Tracking with Clients, Rates and Reports | SimpleTimer',
@@ -280,6 +275,23 @@ final class MarketingPagesTest extends TestCase
         $this->get('/sitemap.xml')
             ->assertOk()
             ->assertDontSee('<loc>'.url('/simple-time-tracker').'</loc>', false);
+    }
+
+    #[Test]
+    public function the_old_privacy_page_redirects_to_the_homepage_privacy_section(): void
+    {
+        $this->get('/privacy-friendly-time-tracking')
+            ->assertMovedPermanently()
+            ->assertRedirect(url('/#privacy'));
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('id="privacy"', false)
+            ->assertSee('No screen capture or activity monitoring');
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertDontSee('<loc>'.url('/privacy-friendly-time-tracking').'</loc>', false);
     }
 
     #[Test]
