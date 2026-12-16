@@ -4,10 +4,11 @@
 <p>Run a report for one client and the billing period you agreed on. Scan for duplicate entries, work already invoiced, and time you agreed not to charge. Fix the source entries if they’re wrong so your report and invoice tell the same story.</p>
 
 <figure class="rounded-xl border border-[var(--color-border)] bg-white p-3 sm:p-4">
-    <img src="{{ asset('screenshots/reports.png?v=2') }}" alt="SimpleTimer report showing project totals, hourly rates, and a CSV export button" class="block h-auto w-full rounded-lg" loading="lazy" width="1280" height="1000">
+    <a href="{{ asset('screenshots/reports.png?v=2') }}" class="block cursor-zoom-in rounded-lg" aria-label="View the full-size report screenshot">
+        <img src="{{ asset('screenshots/reports.png?v=2') }}" alt="SimpleTimer report showing project totals, hourly rates, and a CSV export button" class="block h-auto w-full rounded-lg" loading="lazy" width="1280" height="1000">
+    </a>
     <figcaption class="mt-3 text-sm">
         Use project totals to draft invoice lines and the detailed entries to double-check them.
-        <a href="{{ asset('screenshots/reports.png?v=2') }}" class="font-semibold underline underline-offset-4">View the full-size report screenshot</a>.
     </figcaption>
 </figure>
 

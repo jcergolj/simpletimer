@@ -7,10 +7,11 @@
 <p>Use a dedicated project for the prepaid work. Add a short note to each entry that explains what you did, such as “Reviewed the onboarding draft” instead of “Admin.” Track out-of-scope work separately so it doesn’t accidentally reduce the prepaid balance.</p>
 
 <figure class="rounded-xl border border-[var(--color-border)] bg-white p-3 sm:p-4">
-    <img src="{{ asset('screenshots/time-entries.webp') }}" alt="SimpleTimer time entries with client, project, and date filters" class="block h-auto w-full rounded-lg" loading="lazy" width="1280" height="835">
+    <a href="{{ asset('screenshots/time-entries.webp') }}" class="block cursor-zoom-in rounded-lg" aria-label="View the full-size time entries screenshot">
+        <img src="{{ asset('screenshots/time-entries.webp') }}" alt="SimpleTimer time entries with client, project, and date filters" class="block h-auto w-full rounded-lg" loading="lazy" width="1280" height="835">
+    </a>
     <figcaption class="mt-3 text-sm">
         Filter your time entries by client, project, and date to review the work covered by the agreement.
-        <a href="{{ asset('screenshots/time-entries.webp') }}" class="font-semibold underline underline-offset-4">View the full-size time entries screenshot</a>.
     </figcaption>
 </figure>
 
