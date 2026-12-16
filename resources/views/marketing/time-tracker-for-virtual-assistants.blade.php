@@ -7,19 +7,20 @@
         $trialUrl = route('register', ['utm_source' => 'va_landing', 'utm_campaign' => 'va_landing']);
     @endphp
 
-    <section class="overflow-hidden bg-[var(--color-bg)] py-20 lg:py-28">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-12 lg:px-8">
+    <section class="border-b border-[var(--color-border)] py-12 sm:py-18 lg:py-24">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
             <div class="lg:col-span-7">
-                <p class="mb-6 inline-flex rounded-full bg-[var(--color-primary-light)] px-4 py-2 text-sm font-semibold text-[var(--color-primary)]">
+                <p class="mb-5 flex items-center gap-2 text-sm font-semibold text-[var(--color-primary-hover)]">
+                    <span class="accent-dot"></span>
                     {{ __('For independent virtual assistants') }}
                 </p>
-                <h1 class="max-w-4xl text-4xl leading-[1.05] font-display text-[var(--color-text)] sm:text-6xl">
+                <h1 class="font-display text-4xl leading-[1.1] tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-6xl">
                     {{ __('Time tracking for virtual assistants with multiple direct clients') }}
                 </h1>
                 <p class="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-text-secondary)] sm:mt-8 sm:text-xl">
                     {{ __('Keep short client tasks accounted for without turning your workday into admin. Start, switch, and stop timers with enough detail to make your next report easy.') }}
                 </p>
-                <div class="mt-6 rounded-2xl border-2 border-[var(--color-primary)] bg-[var(--color-surface)] p-4 sm:mt-8 sm:p-5">
+                <div class="mt-6 rounded-xl border border-[var(--color-border)] bg-white p-4 sm:mt-8 sm:p-5">
                     <p class="font-semibold text-[var(--color-text)]">{{ __('Best for solo VAs who choose their own tools and bill hourly or track prepaid client hours.') }}</p>
                 </div>
                 <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:gap-4">
@@ -33,7 +34,7 @@
                 <p class="mt-3 text-sm text-[var(--color-text-muted)] sm:mt-4">{{ __('60-day trial. Then €59/year for the managed version.') }}</p>
             </div>
             <div class="lg:col-span-5">
-                <div class="rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-xl">
+                <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5 shadow-sm">
                     <div class="mb-4 flex items-center justify-between border-b border-[var(--color-border-light)] pb-4">
                         <span class="font-display text-lg text-[var(--color-text)]">{{ __('Today') }}</span>
                         <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">{{ __('Tracking') }}</span>
@@ -166,11 +167,11 @@
         </div>
     </section>
 
-    <section class="bg-[var(--color-primary)] py-20">
+    <section class="border-t border-[var(--color-border)] bg-white py-12 sm:py-20">
         <div class="mx-auto max-w-3xl px-6 text-center lg:px-8">
-            <h2 class="text-3xl font-display text-white sm:text-4xl">{{ __('Make your next client workday easier to account for') }}</h2>
-            <p class="mt-4 text-lg text-white/80">{{ __('Start with one client, one project, and one real workday. The useful test is whether you come back to it.') }}</p>
-            <a href="{{ $trialUrl }}" data-landing-event="va-final-trial-start" class="mt-8 inline-flex rounded-xl bg-white px-8 py-4 font-semibold text-[var(--color-primary)]">{{ __('Try it on your next client workday') }}</a>
+            <h2 class="font-display text-3xl text-[var(--color-text)] sm:text-4xl">{{ __('Make your next client workday easier to account for') }}</h2>
+            <p class="mt-4 text-lg text-[var(--color-text-secondary)]">{{ __('Start with one client, one project, and one real workday. The useful test is whether you come back to it.') }}</p>
+            <a href="{{ $trialUrl }}" data-landing-event="va-final-trial-start" class="btn-primary mt-8 inline-flex rounded-xl px-8 py-4 font-semibold">{{ __('Try it on your next client workday') }}</a>
         </div>
     </section>
 </x-layouts.marketing>

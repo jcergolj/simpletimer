@@ -4,9 +4,9 @@
     :canonical="route('blog.show', $slug)"
     type="article"
 >
-    <article class="max-w-3xl mx-auto px-6 py-16 sm:py-24">
-        <a href="{{ route('blog.index') }}" class="underline underline-offset-4 hover:text-[var(--color-primary)]">Back to the blog</a>
-        <h1 class="mt-6 font-display text-4xl sm:text-5xl">{{ $article['title'] }}</h1>
+    <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+        <a href="{{ route('blog.index') }}" class="text-sm font-semibold text-[var(--color-primary-hover)] underline underline-offset-4">Back to the blog</a>
+        <h1 class="mt-6 font-display text-4xl leading-[1.1] tracking-tight sm:text-5xl">{{ $article['title'] }}</h1>
         <div class="mt-8 space-y-4 text-lg leading-relaxed text-[var(--color-text-secondary)] [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-[var(--color-text)]">
             @include($article['view'])
         </div>

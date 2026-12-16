@@ -16,25 +16,28 @@
     <meta property="og:type" content="{{ $type }}">
     <meta name="twitter:card" content="summary_large_image">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="{{ tailwindcss('css/app.css') }}@tailwindcssVersion" rel="stylesheet" data-turbo-track="reload">
 </head>
-<body class="min-h-screen bg-[var(--color-bg)]">
+<body class="app-ui min-h-screen">
     <nav class="app-nav sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex items-center gap-10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
+                <div class="flex items-center gap-8">
                     <a href="{{ route('home') }}" class="text-xl font-display text-[var(--color-nav-text)]" aria-label="SimpleTimer home">
                         {{ config('app.name', 'SimpleTimer') }}
                     </a>
-                    <div class="hidden lg:flex items-center gap-5">
+                    <div class="hidden items-center gap-2 lg:flex">
                         <a href="{{ route('marketing.simple-time-tracker') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('Simple tracker') }}</a>
                         <a href="{{ route('marketing.time-tracker-for-freelancers') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('For freelancers') }}</a>
                         <a href="{{ route('marketing.time-tracker-for-virtual-assistants') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('For virtual assistants') }}</a>
                         <a href="{{ route('marketing.privacy-friendly-time-tracking') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('Privacy') }}</a>
-                        <a href="{{ route('blog.index') }}" class="nav-item text-sm font-medium px-3 py-2 rounded-lg">{{ __('Blog') }}</a>
                     </div>
                 </div>
-                <div class="flex items-center gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="{{ route('blog.index') }}" class="nav-item rounded-lg px-3 py-2 text-sm font-medium">{{ __('Blog') }}</a>
                     @auth
                         <a href="{{ route('dashboard') }}" class="btn-primary px-6 py-2.5 rounded-xl text-sm">{{ __('Dashboard') }}</a>
                     @else
@@ -47,7 +50,7 @@
 
     <main>{{ $slot }}</main>
 
-    <footer class="bg-gradient-to-b from-[var(--color-surface)] to-[var(--color-bg)] border-t-2 border-[var(--color-border-light)] py-14">
+    <footer class="border-t border-[var(--color-border)] bg-white py-12 sm:py-16">
         <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
             <div>
                 <a href="{{ route('home') }}" class="font-display text-2xl text-[var(--color-text)]">{{ config('app.name', 'SimpleTimer') }}</a>

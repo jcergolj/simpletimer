@@ -242,7 +242,7 @@ final class MarketingPagesTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('href="'.$blog.'"', false);
+            ->assertSeeInOrder(['<nav', 'href="'.$blog.'"', '</nav>'], false);
 
         $this->get('/blog')
             ->assertOk()
