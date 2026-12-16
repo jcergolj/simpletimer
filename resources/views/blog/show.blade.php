@@ -12,5 +12,12 @@
         </div>
     </article>
 
-    <x-marketing.cta heading="Keep a record of your client work." />
+    <x-marketing.cta
+        heading="See where your client hours went."
+        description="Track time by client and project, then export a report for your next invoice or prepaid-hours check-in."
+    >
+        <p class="mt-5 text-sm text-[var(--color-text-secondary)]">
+            Work on retainers? <a href="{{ route('home') }}#contact" class="font-semibold underline underline-offset-4">Tell us how you track prepaid hours.</a>
+        </p>
+    </x-marketing.cta>
 </x-layouts.marketing>

@@ -250,8 +250,16 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('<title>How to track prepaid client hours | SimpleTimer</title>', false)
             ->assertSee('rel="canonical" href="'.$article.'"', false)
             ->assertSee('name="description" content="A simple way to track prepaid hours', false)
+            ->assertSee('screenshots/time-entries.webp', false)
+            ->assertSee('See where your client hours went.')
+            ->assertSee('Tell us how you track prepaid hours.')
             ->assertSee('href="'.route('register').'"', false)
             ->assertSee('Start your free trial');
+
+        $this->get('/blog/prepare-a-freelance-invoice')
+            ->assertOk()
+            ->assertSee('screenshots/reports.png?v=2', false)
+            ->assertSee('Group work by project and rate');
 
         $this->get('/blog/unknown-article')->assertNotFound();
 

@@ -53,21 +53,21 @@
         <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
             <div>
                 <a href="{{ route('home') }}" class="font-display text-2xl text-[var(--color-text)]">{{ config('app.name', 'SimpleTimer') }}</a>
-                <p class="mt-3 text-[var(--color-text-secondary)]">{{ __('An app that tracks time, not you.') }}</p>
+                <p class="mt-3 text-[var(--color-text-secondary)]">{{ __('Time tracking for freelancers and independent virtual assistants who bill hourly or track prepaid client hours.') }}</p>
             </div>
             <div>
-                <h2 class="font-display text-sm uppercase tracking-wider mb-4">{{ __('Time tracking') }}</h2>
+                <h2 class="font-display text-sm uppercase tracking-wider mb-4">{{ __('Guides and workflows') }}</h2>
                 <ul class="space-y-2 text-[var(--color-text-secondary)]">
                     <li><a class="hover:text-[var(--color-primary)]" href="{{ route('marketing.project-time-tracking') }}">{{ __('Project time tracking') }}</a></li>
-                    <li><a class="hover:text-[var(--color-primary)]" href="{{ route('marketing.privacy-friendly-time-tracking') }}">{{ __('Privacy-friendly time tracking') }}</a></li>
-                    <li><a class="hover:text-[var(--color-primary)]" href="{{ route('blog.index') }}">{{ __('Blog') }}</a></li>
+                    <li><a class="hover:text-[var(--color-primary)]" href="{{ route('blog.show', 'track-prepaid-client-hours') }}">{{ __('Tracking prepaid client hours') }}</a></li>
+                    <li><a class="hover:text-[var(--color-primary)]" href="{{ route('blog.index') }}">{{ __('All articles') }}</a></li>
                 </ul>
             </div>
             <div>
-                <h2 class="font-display text-sm uppercase tracking-wider mb-4">{{ __('Who it is for') }}</h2>
+                <h2 class="font-display text-sm uppercase tracking-wider mb-4">{{ __('Who it’s for') }}</h2>
                 <ul class="space-y-2 text-[var(--color-text-secondary)]">
                     <li><a class="hover:text-[var(--color-primary)]" href="{{ route('marketing.time-tracker-for-freelancers') }}">{{ __('Freelancers') }}</a></li>
-                    <li><a class="hover:text-[var(--color-primary)]" href="{{ route('marketing.time-tracker-for-small-business') }}">{{ __('Small businesses') }}</a></li>
+                    <li><a class="hover:text-[var(--color-primary)]" href="{{ route('marketing.time-tracker-for-virtual-assistants') }}">{{ __('Independent virtual assistants') }}</a></li>
                     <li><a class="hover:text-[var(--color-primary)]" href="https://github.com/jcergolj/simpletimer">{{ __('Self-host on GitHub') }}</a></li>
                 </ul>
             </div>

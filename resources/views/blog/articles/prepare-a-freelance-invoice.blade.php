@@ -3,6 +3,11 @@
 <h2>Check the client and date range</h2>
 <p>Run a report for one client and the billing period you agreed on. Scan for duplicate entries, work already invoiced, and time you agreed not to charge. Fix the source entries if they’re wrong so your report and invoice tell the same story.</p>
 
+<figure class="rounded-xl border border-[var(--color-border)] bg-white p-3 sm:p-4">
+    <img src="{{ asset('screenshots/reports.png?v=2') }}" alt="SimpleTimer report showing project totals, hourly rates, and a CSV export button" class="block h-auto w-full rounded-lg" loading="lazy" width="1280" height="1000">
+    <figcaption class="mt-3 text-sm">Use project totals to draft invoice lines and the detailed entries to double-check them.</figcaption>
+</figure>
+
 <h2>Group work by project and rate</h2>
 <p>If you charge €80 per hour for website updates, 3 hours 30 minutes is 3.5 hours, or €280 before any applicable tax. If support is billed at a different rate, give it its own line. Apply any agreed rounding rule consistently; don’t round each task unless that’s what you agreed with the client.</p>
 
