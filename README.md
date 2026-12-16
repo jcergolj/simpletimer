@@ -277,7 +277,7 @@ User preferences (date/time formats, hourly rates) configurable in Settings page
 
 SimpleTimer is free to use, modify, and distribute, including commercially or as a hosted service, under the MIT License. Include the copyright and permission notices in all copies or substantial portions of the software.
 
-Full license text: [LICENSE](LICENSE)
+The blog's editorial content is excluded from the MIT License and is all rights reserved. See the [license and blog content notice](LICENSE) for details.
 
 ## Contributing
 
