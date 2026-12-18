@@ -93,8 +93,11 @@ final class RegistrationTest extends TestCase
 
             $client = Client::factory()->create();
 
-            $this->put("http://retainer-user.simpletimer.test/retainers/{$client->id}", ['monthly_retainer_hours' => '10'])
-                ->assertRedirect('http://retainer-user.simpletimer.test/retainers');
+            $this->put("http://retainer-user.simpletimer.test/clients/{$client->id}", [
+                'name' => $client->name,
+                'retainer_enabled' => '1',
+                'monthly_retainer_hours' => '10',
+            ])->assertRedirect('http://retainer-user.simpletimer.test/clients');
 
             $this->put('http://retainer-user.simpletimer.test/retainers/timezone', ['retainer_timezone' => 'Europe/Paris'])
                 ->assertRedirect('http://retainer-user.simpletimer.test/retainers');

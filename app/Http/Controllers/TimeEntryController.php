@@ -14,7 +14,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Jcergolj\InAppNotifications\Facades\InAppNotification;
 
@@ -105,7 +104,6 @@ class TimeEntryController extends Controller
         }
 
         $validated = $request->validated();
-        $retainerTimestamps = $this->resolveRetainerTimestamps($timeEntry, $validated['start_time'], $validated['end_time']);
 
         $duration = null;
         if ($validated['end_time']) {
@@ -133,7 +131,7 @@ class TimeEntryController extends Controller
             'client_id' => $validated['client_id'] ?? null,
             'project_id' => $validated['project_id'] ?? null,
             'hourly_rate' => $hourlyRate,
-            ...$retainerTimestamps,
+            ...$request->retainerTimestamps(),
         ]);
 
         Log::channel('time-entries')->info('time-entry-updated', $timeEntry->fresh()->toArray());
@@ -145,34 +143,6 @@ class TimeEntryController extends Controller
         }
 
         return turbo_stream()->reload();
-    }
-
-    /** @return array{retainer_start_timestamp: ?int, retainer_end_timestamp: ?int} */
-    private function resolveRetainerTimestamps(TimeEntry $timeEntry, string $start, string $end): array
-    {
-        $timestamps = $timeEntry->retainerTimestampsForEdit($start, $end);
-
-        if ($timestamps === null) {
-            throw ValidationException::withMessages([
-                'end_time' => __('End time must be after start time.'),
-            ]);
-        }
-
-        $now = now()->getTimestamp();
-
-        if (($timestamps['retainer_start_timestamp'] ?? $now) > $now) {
-            throw ValidationException::withMessages([
-                'start_time' => __('Start time cannot be in the future.'),
-            ]);
-        }
-
-        if (($timestamps['retainer_end_timestamp'] ?? $now) > $now) {
-            throw ValidationException::withMessages([
-                'end_time' => __('End time cannot be in the future.'),
-            ]);
-        }
-
-        return $timestamps;
     }
 
     public function destroy(Request $request, TimeEntry $timeEntry): RedirectResponse

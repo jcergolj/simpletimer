@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreClientRequest;
 use App\Http\Requests\UpdateClientRequest;
 use App\Models\Client;
-use App\ValueObjects\Money;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,19 +26,14 @@ class ClientController extends Controller
         return view('clients.index', ['clients' => $clients]);
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('turbo::clients.create');
+        return view($request->hasHeader('Turbo-Frame') ? 'turbo::clients.create' : 'clients.create');
     }
 
     public function store(StoreClientRequest $request)
     {
-        $validated = $request->validated();
-
-        $client = Client::create([
-            'name' => $validated['name'],
-            'hourly_rate' => Money::fromValidated($validated),
-        ]);
+        $client = Client::create($request->clientAttributes());
 
         if ($request->wantsJson() || $request->ajax()) {
             return new JsonResponse([
@@ -54,24 +48,29 @@ class ClientController extends Controller
 
         InAppNotification::success(__('Client :name successfully created.', ['name' => $client->name]));
 
+        if (! $request->hasHeader('Turbo-Frame')) {
+            return to_route('clients.index', status: 303);
+        }
+
         return turbo_stream()->reload();
     }
 
-    public function edit(Client $client): View
+    public function edit(Request $request, Client $client): View
     {
-        return view('turbo::clients.edit', ['client' => $client]);
+        $view = $request->hasHeader('Turbo-Frame') ? 'turbo::clients.edit' : 'clients.edit';
+
+        return view($view, ['client' => $client]);
     }
 
     public function update(UpdateClientRequest $request, Client $client)
     {
-        $validated = $request->validated();
-
-        $client->update([
-            'name' => $validated['name'],
-            'hourly_rate' => Money::fromValidated($validated),
-        ]);
+        $client->update($request->clientAttributes());
 
         InAppNotification::success(__('Client :name successfully updated.', ['name' => $client->name]));
+
+        if (! $request->hasHeader('Turbo-Frame')) {
+            return to_route('clients.index', status: 303);
+        }
 
         return turbo_stream()->reload();
     }

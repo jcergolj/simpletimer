@@ -5,7 +5,8 @@
         <h3 class="text-base font-semibold">{{ __('Edit Client') }}</h3>
 
         <!-- Form -->
-        <form action="{{ route('clients.update', $client->id) }}" method="POST" class="space-y-3">
+        <form action="{{ route('clients.update', $client->id) }}" method="POST" class="space-y-3"
+              @if($standalone ?? false) data-turbo-frame="_top" @endif>
             @csrf
             @method('PUT')
 
@@ -42,9 +43,11 @@
                 </div>
             </div>
 
+            <x-form.client-retainer :id="'client-retainer-'.$client->id" :allowance="$client->monthly_retainer_hours" />
+
             <!-- Form Actions -->
             <div class="flex flex-wrap justify-end gap-2">
-                <x-form.button.cancel :href="route('clients.index')" :turboFrame="'client-'.$client->id">{{ __('Cancel') }}</x-form.button.cancel>
+                <x-form.button.cancel :href="route('clients.index')" :turboFrame="($standalone ?? false) ? '_top' : 'client-'.$client->id">{{ __('Cancel') }}</x-form.button.cancel>
                 <x-form.button.save text="{{ __('Update Client') }}" />
             </div>
         </form>

@@ -272,22 +272,38 @@ final class RetainerControllerTest extends TestCase
 
         $this->get('/dashboard')->assertDontSee('retainer-overview');
 
-        $this->get("/retainers/{$client->id}/edit")->assertOk()->assertSee('Monthly allowance (hours)');
+        $this->get(route('clients.edit', $client))->assertOk()->assertSee('Monthly allowance (hours)');
 
-        $this->put("/retainers/{$client->id}", ['monthly_retainer_hours' => '10.50'])
-            ->assertRedirect('/retainers');
+        $allowance = ['name' => $client->name, 'retainer_enabled' => '1', 'monthly_retainer_hours' => '10.50'];
 
-        $this->put("/retainers/{$client->id}", ['monthly_retainer_hours' => '10.50'])
-            ->assertRedirect('/retainers');
+        $this->put(route('clients.update', $client), $allowance)->assertRedirectToRoute('clients.index');
 
-        $this->get('/retainers')->assertSee('0h of 10h 30m used');
+        $this->put(route('clients.update', $client), $allowance)->assertRedirectToRoute('clients.index');
+
+        $this->put(route('clients.update', $client), ['name' => 'Renamed client'])
+            ->assertRedirectToRoute('clients.index');
+
+        $this->get('/retainers')->assertSee('0h of 10h 30m used')
+            ->assertSee(route('clients.edit', $client), false);
 
         $this->get('/dashboard')->assertSee('0h of 10h 30m used');
 
-        $this->put("/retainers/{$client->id}", ['monthly_retainer_hours' => ''])
-            ->assertRedirect('/retainers');
+        $entry = TimeEntry::factory()->withoutHourlyRate()->create([
+            'client_id' => $client->id,
+            'project_id' => null,
+        ]);
+
+        $this->put(route('clients.update', $client), [
+            'name' => 'Renamed client',
+            'retainer_enabled' => '0',
+            'monthly_retainer_hours' => '99',
+        ])->assertRedirectToRoute('clients.index');
 
         $this->get('/dashboard')->assertDontSee('retainer-overview');
+
+        $this->get('/retainers')->assertSee('No retainers set up yet.');
+
+        $this->assertNotNull($entry->fresh());
     }
 
     public function test_invalid_settings_preserve_the_saved_values(): void
@@ -298,7 +314,11 @@ final class RetainerControllerTest extends TestCase
 
         $this->actingAs($user);
 
-        $this->putJson("/retainers/{$client->id}", ['monthly_retainer_hours' => '-1'])
+        $this->putJson(route('clients.update', $client), ['name' => $client->name, 'retainer_enabled' => '1'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('monthly_retainer_hours');
+
+        $this->putJson(route('clients.update', $client), ['name' => $client->name, 'retainer_enabled' => '1', 'monthly_retainer_hours' => '-1'])
             ->assertUnprocessable()
             ->assertJsonValidationErrors('monthly_retainer_hours');
 
@@ -323,7 +343,7 @@ final class RetainerControllerTest extends TestCase
         $this->withoutExceptionHandling();
 
         try {
-            $this->put("/retainers/{$client->id}", ['monthly_retainer_hours' => '12']);
+            $this->put(route('clients.update', $client), ['name' => $client->name, 'retainer_enabled' => '1', 'monthly_retainer_hours' => '12']);
             $this->fail('The failed write should not return a success redirect.');
         } catch (QueryException $exception) {
             $this->assertStringContainsString('Retainer write failed', $exception->getMessage());
@@ -333,7 +353,8 @@ final class RetainerControllerTest extends TestCase
 
         $this->get('/retainers')->assertSee('0h of 8h used');
 
-        $this->put("/retainers/{$client->id}", ['monthly_retainer_hours' => '12'])->assertRedirect('/retainers');
+        $this->put(route('clients.update', $client), ['name' => $client->name, 'retainer_enabled' => '1', 'monthly_retainer_hours' => '12'])
+            ->assertRedirectToRoute('clients.index');
 
         $this->get('/retainers')->assertSee('0h of 12h used');
     }
@@ -344,9 +365,9 @@ final class RetainerControllerTest extends TestCase
 
         $this->get('/retainers')->assertRedirectToRoute('login');
 
-        $this->get("/retainers/{$client->id}/edit")->assertRedirectToRoute('login');
+        $this->get(route('clients.edit', $client))->assertRedirectToRoute('login');
 
-        $this->put("/retainers/{$client->id}", ['monthly_retainer_hours' => '12'])
+        $this->put(route('clients.update', $client), ['name' => $client->name, 'retainer_enabled' => '1', 'monthly_retainer_hours' => '12'])
             ->assertRedirectToRoute('login');
 
         $this->put('/retainers/timezone', ['retainer_timezone' => 'America/New_York'])

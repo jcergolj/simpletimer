@@ -93,8 +93,6 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('retainers', [RetainerController::class, 'index'])->name('retainers.index');
     Route::put('retainers/timezone', [RetainerController::class, 'updateTimezone'])->name('retainers.timezone.update');
-    Route::get('retainers/{client}/edit', [RetainerController::class, 'edit'])->name('retainers.edit');
-    Route::put('retainers/{client}', [RetainerController::class, 'update'])->name('retainers.update');
 
     Route::get('project-filter', ProjectFilterController::class)->name('project-filter');
 

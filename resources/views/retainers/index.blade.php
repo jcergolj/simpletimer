@@ -3,6 +3,10 @@
         <header>
             <h1 class="text-3xl font-semibold tracking-tight text-gray-900">{{ __('Retainers') }}</h1>
             <p class="mt-2 text-sm">{{ __('Allowances reset each calendar month. Unused hours do not carry over.') }}</p>
+            <p class="mt-2 text-sm">
+                {{ __('Enable or change a monthly retainer on the client form.') }}
+                <a class="underline" href="{{ route('clients.index') }}">{{ __('Manage clients') }}</a>
+            </p>
         </header>
 
         <section class="card p-4 sm:p-6" aria-labelledby="active-retainers-heading">
@@ -14,27 +18,14 @@
                     @foreach($balances as $balance)
                         <li class="flex flex-wrap items-baseline justify-between gap-2 py-3">
                             <div><x-retainer-summary :balance="$balance" /></div>
-                            <a class="text-sm underline" href="{{ route('retainers.edit', $balance->client) }}">
-                                {{ __('Edit allowance') }}<span class="sr-only"> {{ __('for :client', ['client' => $balance->client->name]) }}</span>
+                            <a class="text-sm underline" href="{{ route('clients.edit', $balance->client) }}">
+                                {{ __('Edit client') }}<span class="sr-only"> {{ __(':client', ['client' => $balance->client->name]) }}</span>
                             </a>
                         </li>
                     @endforeach
                 </ul>
             @endif
         </section>
-
-        @if($otherClients->isNotEmpty())
-            <section class="card p-4 sm:p-6" aria-labelledby="add-retainer-heading">
-                <h2 id="add-retainer-heading" class="text-lg font-semibold">{{ __('Set up a retainer') }}</h2>
-                <ul class="mt-2 space-y-2">
-                    @foreach($otherClients as $client)
-                        <li><a class="underline" href="{{ route('retainers.edit', $client) }}">{{ $client->name }}</a></li>
-                    @endforeach
-                </ul>
-            </section>
-        @elseif($balances->isEmpty())
-            <a class="underline" href="{{ route('clients.index') }}">{{ __('Add a client to set up a retainer') }}</a>
-        @endif
 
         <section class="card p-4 sm:p-6" aria-labelledby="retainer-settings-heading">
             <h2 id="retainer-settings-heading" class="text-lg font-semibold">{{ __('Retainer settings') }}</h2>
