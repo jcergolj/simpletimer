@@ -14,6 +14,7 @@ use Illuminate\Support\Str;
  * @property Money|null $hourlyRate
  * @property DateTimeFormatter $preferences
  * @property string $account_uuid
+ * @property string|null $retainer_timezone
  */
 class User extends Authenticatable
 {
@@ -35,6 +36,11 @@ class User extends Authenticatable
     public function initials(): string
     {
         return Str::of($this->username)->substr(0, 2)->upper();
+    }
+
+    public function retainerTimezone(): string
+    {
+        return $this->retainer_timezone ?? config()->string('app.timezone');
     }
 
     public function getAuthIdentifierName(): string

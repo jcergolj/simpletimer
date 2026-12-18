@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Services\RetainerEntryTimes;
 use App\ValueObjects\Money;
 use Carbon\Carbon;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -13,6 +15,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property Carbon $start_time
  * @property Carbon|null $end_time
  * @property int|null $duration
+ * @property int|null $retainer_start_timestamp
+ * @property int|null $retainer_end_timestamp
  * @property string|null $notes
  * @property int|null $client_id
  * @property int|null $project_id
@@ -25,6 +29,8 @@ class TimeEntry extends Model
 {
     use HasFactory;
 
+    protected $hidden = ['retainer_start_timestamp', 'retainer_end_timestamp'];
+
     protected function casts(): array
     {
         return [
@@ -32,9 +38,113 @@ class TimeEntry extends Model
             'duration' => 'integer',
             'start_time' => 'datetime',
             'end_time' => 'datetime',
+            'retainer_start_timestamp' => 'integer',
+            'retainer_end_timestamp' => 'integer',
             'client_id' => 'integer',
             'project_id' => 'integer',
         ];
+    }
+
+    protected function startTime(): Attribute
+    {
+        return Attribute::make(
+            set: fn (mixed $value): array => $this->timeAttributes('start_time', 'retainer_start_timestamp', $value),
+        );
+    }
+
+    protected function endTime(): Attribute
+    {
+        return Attribute::make(
+            set: fn (mixed $value): array => $this->timeAttributes('end_time', 'retainer_end_timestamp', $value),
+        );
+    }
+
+    /**
+     * Keep the existing wall time and capture the instant for retainer splits.
+     * When a date input resubmits an unchanged wall time without an offset,
+     * retain the original instant rather than reinterpreting a repeated hour.
+     *
+     * @return array<string, int|string|null>
+     */
+    private function timeAttributes(string $wallColumn, string $timestampColumn, mixed $value): array
+    {
+        if ($value === null) {
+            return [$wallColumn => null, $timestampColumn => null];
+        }
+
+        $wallTime = $this->fromDateTime($value);
+        $savedInstant = $this->attributes[$timestampColumn] ?? null;
+
+        if (is_string($value) && $this->resubmitsWallTime($wallColumn, $wallTime, $value)) {
+            return [$wallColumn => $wallTime, $timestampColumn => $savedInstant];
+        }
+
+        $instant = $value instanceof DateTimeInterface ? $value : $this->asDateTime($value);
+
+        return [$wallColumn => $wallTime, $timestampColumn => $instant->getTimestamp()];
+    }
+
+    private function resubmitsWallTime(string $column, ?string $wallTime, string $input): bool
+    {
+        $previousWallTime = $this->attributes[$column] ?? null;
+
+        if ($previousWallTime === null || date_parse($input)['is_localtime']) {
+            return false;
+        }
+
+        if ($previousWallTime === $wallTime) {
+            return true;
+        }
+
+        return preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/D', $input) === 1
+            && str_replace(' ', 'T', substr($previousWallTime, 0, 16)) === $input;
+    }
+
+    /** @return array{retainer_start_timestamp: ?int, retainer_end_timestamp: ?int}|null */
+    public function retainerTimestampsForEdit(string $startInput, string $endInput): ?array
+    {
+        $originalStart = $this->start_time;
+        $originalEnd = $this->end_time;
+        $knownStart = $this->retainer_start_timestamp;
+        $knownEnd = $this->retainer_end_timestamp;
+
+        if ($knownStart === null && RetainerEntryTimes::otherOccurrence($originalStart) === null) {
+            $knownStart = $originalStart->getTimestamp();
+        }
+
+        if ($knownEnd === null && $originalEnd !== null) {
+            $knownEnd = RetainerEntryTimes::otherOccurrence($originalEnd) === null
+                ? $originalEnd->getTimestamp()
+                : RetainerEntryTimes::recoverLegacyEnd($originalStart, $originalEnd, $this->duration);
+        }
+
+        $startCandidates = $this->retainerEditCandidates('start_time', $startInput, $knownStart);
+        $endCandidates = $this->retainerEditCandidates('end_time', $endInput, $knownEnd);
+
+        foreach ($startCandidates as $start) {
+            foreach ($endCandidates as $end) {
+                if ($start === null || $end === null || $start <= $end) {
+                    return ['retainer_start_timestamp' => $start, 'retainer_end_timestamp' => $end];
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /** @return list<int|null> */
+    private function retainerEditCandidates(string $column, string $input, ?int $knownTimestamp): array
+    {
+        $time = $this->asDateTime($input);
+
+        if ($this->resubmitsWallTime($column, $time->format($this->getDateFormat()), $input)) {
+            return [$knownTimestamp];
+        }
+
+        $timestamp = $time->getTimestamp();
+        $alternative = date_parse($input)['is_localtime'] ? null : RetainerEntryTimes::otherOccurrence($time);
+
+        return $alternative === null ? [$timestamp] : [$timestamp, $alternative];
     }
 
     public function client(): BelongsTo

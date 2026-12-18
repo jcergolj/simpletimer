@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Services\DashboardMetricsService;
+use App\Services\RetainerBalances;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function __invoke(DashboardMetricsService $dashboardMetrics): View
+    public function __invoke(Request $request, DashboardMetricsService $dashboardMetrics, RetainerBalances $retainers): View
     {
         $recentEntries = $dashboardMetrics->getRecentEntries();
         $lastEntry = $recentEntries->first();
@@ -19,6 +21,7 @@ class DashboardController extends Controller
             'recentEntries' => $recentEntries,
             'lastEntry' => $lastEntry,
             'runningTimer' => $runningTimer,
+            'retainerBalances' => $retainers->forMonth($request->user()->retainerTimezone())->take(3),
         ]);
     }
 }

@@ -33,6 +33,20 @@
             </turbo-frame>
         @endif
 
+        @if($retainerBalances->isNotEmpty())
+            <section id="retainer-overview" class="rounded-xl border border-[var(--color-border)] bg-white p-4" aria-labelledby="retainer-heading">
+                <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                    <h2 id="retainer-heading" class="text-sm font-semibold text-gray-900">{{ __('Retainers') }}</h2>
+                    <a class="text-sm underline" href="{{ route('retainers.index') }}">{{ __('View all retainers') }}</a>
+                </div>
+                <ul class="space-y-2 text-sm">
+                    @foreach($retainerBalances as $balance)
+                        <li><x-retainer-summary :balance="$balance" /></li>
+                    @endforeach
+                </ul>
+            </section>
+        @endif
+
         <section class="border-b border-[var(--color-border)] pb-5">
             <h2 class="mb-3 text-sm font-semibold text-gray-900">{{ __('This week') }}</h2>
             <dl class="grid grid-cols-2 divide-x divide-[var(--color-border)]">
