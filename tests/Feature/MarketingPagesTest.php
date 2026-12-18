@@ -258,9 +258,16 @@ final class MarketingPagesTest extends TestCase
 
         $this->get('/blog/unknown-article')->assertNotFound();
 
+        $this->get('/blog/stop-losing-track-of-client-hours')
+            ->assertOk()
+            ->assertSee('<title>How to stop losing track of client hours | SimpleTimer</title>', false)
+            ->assertSee('Switch the timer when you switch clients')
+            ->assertSee('Start your free trial');
+
         $this->get('/sitemap.xml')
             ->assertOk()
             ->assertSee('<loc>'.$blog.'</loc>', false)
+            ->assertSee('<loc>'.url('/blog/stop-losing-track-of-client-hours').'</loc>', false)
             ->assertSee('<loc>'.$article.'</loc>', false)
             ->assertSee('<loc>'.url('/blog/prepare-a-freelance-invoice').'</loc>', false);
     }
