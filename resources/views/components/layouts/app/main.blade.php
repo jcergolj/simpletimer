@@ -41,9 +41,6 @@
                             <x-navbar.nav-item icon="chart-bar" :href="route('reports.index')" :current="request()->routeIs('reports.*')">
                                 {{ __('Reports') }}
                             </x-navbar.nav-item>
-                            <x-navbar.nav-item :href="route('retainers.index')" :current="request()->routeIs('retainers.*')">
-                                {{ __('Retainers') }}
-                            </x-navbar.nav-item>
                         </div>
                     </div>
 
@@ -88,9 +85,6 @@
                                     </x-navbar.nav-item>
                                     <x-navbar.nav-item icon="chart-bar" :href="route('reports.index')" :current="request()->routeIs('reports.*')" class="block w-full text-left" data-action="click->mobile-menu#close">
                                         {{ __('Reports') }}
-                                    </x-navbar.nav-item>
-                                    <x-navbar.nav-item :href="route('retainers.index')" :current="request()->routeIs('retainers.*')" class="block w-full text-left" data-action="click->mobile-menu#close">
-                                        {{ __('Retainers') }}
                                     </x-navbar.nav-item>
                                 </div>
                             </div>

@@ -31,21 +31,21 @@ final class ClientControllerTest extends TestCase
 
         $this->get(route('clients.create'))->assertOk()
             ->assertSee('<html', false)
-            ->assertSee('Monthly retainer');
+            ->assertSee('Monthly allowance (hours)')
+            ->assertSee('Leave blank if this client doesn’t have a monthly retainer.');
 
         $this->withHeaders(['Accept' => 'text/vnd.turbo-stream.html', 'Turbo-Frame' => 'client-create-form']);
 
         $this->post(route('clients.store'), [
             'name' => 'Acme Studio',
-            'retainer_enabled' => '1',
+            'monthly_retainer_hours' => '10.555',
         ])->assertUnprocessable()
             ->assertSee('<turbo-frame id="client-create-form">', false)
-            ->assertSee('Enter the monthly allowance when the retainer is enabled.')
+            ->assertSee('Enter the monthly allowance with at most two decimal places.')
             ->assertSee('value="Acme Studio"', false);
 
         $this->post(route('clients.store'), [
             'name' => 'Acme Studio',
-            'retainer_enabled' => '1',
             'monthly_retainer_hours' => '10.50',
         ])->assertOk()->assertSee('<turbo-stream action="refresh">', false);
 
@@ -71,7 +71,6 @@ final class ClientControllerTest extends TestCase
 
         $this->put(route('clients.update', $client), [
             'name' => $client->name,
-            'retainer_enabled' => '1',
             'monthly_retainer_hours' => '-1',
         ])->assertUnprocessable()
             ->assertSee('<turbo-frame id="'.$frame.'">', false)
@@ -81,7 +80,6 @@ final class ClientControllerTest extends TestCase
 
         $this->put(route('clients.update', $client), [
             'name' => $client->name,
-            'retainer_enabled' => '1',
             'monthly_retainer_hours' => '12',
         ])->assertOk()->assertSee('<turbo-stream action="refresh">', false);
 

@@ -40,7 +40,7 @@ final class UpdateTest extends TestCase
     #[Test]
     public function user_can_update_date_format(): void
     {
-        $user = User::factory()->create(['date_format' => 'us']);
+        $user = User::factory()->create(['date_format' => 'us', 'retainer_timezone' => 'Europe/Paris']);
 
         $response = $this->actingAs($user)->put(route('settings.preferences.update'), [
             'date_format' => 'eu',
@@ -49,6 +49,8 @@ final class UpdateTest extends TestCase
 
         $response->assertRedirect(route('settings.preferences.edit'));
         $this->assertSame('eu', $user->fresh()->date_format);
+
+        $this->assertSame('Europe/Paris', $user->fresh()->retainer_timezone);
     }
 
     #[Test]
@@ -63,6 +65,11 @@ final class UpdateTest extends TestCase
 
         $response->assertRedirect(route('settings.preferences.edit'));
         $this->assertSame('24', $user->fresh()->time_format);
+
+        $preferences = $this->get(route('settings.preferences.edit'))->assertOk();
+
+        $this->assertSame(1, preg_match('/name="time_format"\s+value="24"[^>]*\bchecked\b/s', $preferences->getContent()));
+        $this->assertSame(0, preg_match('/name="time_format"\s+value="12"[^>]*\bchecked\b/s', $preferences->getContent()));
     }
 
     #[Test]

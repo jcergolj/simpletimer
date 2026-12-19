@@ -1,10 +1,16 @@
-<x-layouts.app :title="__('Documentation')">
+<x-dynamic-component
+    :component="auth()->check() ? 'layouts.app' : 'layouts.marketing'"
+    :title="__('Documentation')"
+    :description="__('Learn to track time, manage clients and monthly retainers, and export reports in SimpleTimer.')"
+    :canonical="route('documentation')"
+>
     @php
         $chapters = [
             'first-timer' => __('Start your first timer'),
             'recent-entries' => __('Recent time entries'),
             'running-timer' => __('Edit or delete a running timer'),
             'clients' => __('Clients'),
+            'retainers' => __('Monthly retainers'),
             'projects' => __('Projects'),
             'time-entries' => __('Time entries'),
             'reports' => __('Reports'),
@@ -12,7 +18,7 @@
         ];
     @endphp
 
-    <div class="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
+    <div @class(['mx-auto grid max-w-5xl gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8', 'px-4 py-8 sm:px-6' => auth()->guest()])>
         <h1 class="text-3xl font-semibold tracking-tight text-gray-900 lg:col-span-2">{{ __('Documentation') }}</h1>
 
         <nav aria-labelledby="chapters-heading" class="self-start rounded-xl border border-[var(--color-border)] bg-white p-4 lg:sticky lg:top-20">
@@ -64,6 +70,14 @@
                 <img src="{{ asset('screenshots/clients.webp') }}" alt="{{ __('Client list with Add Client, Edit, and Delete controls') }}" class="w-full rounded-xl border border-[var(--color-border)]" loading="lazy" width="1280" height="665">
             </x-documentation.chapter>
 
+            <x-documentation.chapter id="retainers" :title="$chapters['retainers']">
+                <p><strong>{{ __('Set an allowance.') }}</strong> {{ __('On New Client or Edit Client, enter Monthly allowance (hours). Use 10.5 for 10h 30m, or leave it blank for no retainer.') }}</p>
+                <img src="{{ asset('screenshots/retainers-client.webp') }}" alt="{{ __('Edit Client form with a monthly allowance of 10.5 hours') }}" class="w-full rounded-xl border border-[var(--color-border)]" loading="lazy" width="760" height="610">
+                <p><strong>{{ __('Check the balance.') }}</strong> {{ __('See Hours left in Clients or View all retainers on the Dashboard. Green means above 25% left, orange means 25% or less, and red means no hours left or over allowance.') }}</p>
+                <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="{{ __('Dashboard retainer card with red, orange, and green balances') }}" class="w-full rounded-xl border border-[var(--color-border)]" loading="lazy" width="700" height="450">
+                <p>{{ __('Only completed time counts. Hours reset monthly with no rollover. Change the reset timezone in Settings → Preferences.') }}</p>
+            </x-documentation.chapter>
+
             <x-documentation.chapter id="projects" :title="$chapters['projects']">
                 <ul class="list-disc space-y-2 pl-5">
                     <li><strong>{{ __('Find a project:') }}</strong> {{ __('Open Projects to browse or search by project or client name.') }}</li>
@@ -103,4 +117,4 @@
             </x-documentation.chapter>
         </article>
     </div>
-</x-layouts.app>
+</x-dynamic-component>

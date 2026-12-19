@@ -4,6 +4,13 @@
         <!-- Header -->
         <h3 class="text-base font-semibold">{{ __('Edit Client') }}</h3>
 
+        @if($retainerBalance)
+            <section id="client-retainer-balance-{{ $client->id }}" class="rounded-lg border border-[var(--color-border)] p-3 text-sm">
+                <h4 class="mb-1 font-semibold">{{ __('This month’s retainer') }}</h4>
+                <x-retainer-summary :balance="$retainerBalance" />
+            </section>
+        @endif
+
         <!-- Form -->
         <form action="{{ route('clients.update', $client->id) }}" method="POST" class="space-y-3"
               @if($standalone ?? false) data-turbo-frame="_top" @endif>

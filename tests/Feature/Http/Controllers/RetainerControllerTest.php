@@ -205,7 +205,7 @@ final class RetainerControllerTest extends TestCase
         }
     }
 
-    public function test_both_pages_split_completed_work_at_the_accounts_month_boundary(): void
+    public function test_retainer_balances_split_completed_work_at_the_accounts_month_boundary(): void
     {
         $this->travelTo(CarbonImmutable::parse('2026-12-02 12:00:00 UTC'));
 
@@ -242,18 +242,40 @@ final class RetainerControllerTest extends TestCase
 
         $this->get('/retainers')->assertSee('2h of 1h used');
 
-        $this->put('/retainers/timezone', ['retainer_timezone' => 'America/New_York'])
-            ->assertRedirect('/retainers');
+        $this->put(route('settings.preferences.update'), [
+            'date_format' => 'us',
+            'time_format' => '12',
+            'retainer_timezone' => 'America/New_York',
+        ])->assertRedirectToRoute('settings.preferences.edit');
+
+        $this->get('/retainers')
+            ->assertSee('Resets use America/New_York')
+            ->assertSee(route('settings.preferences.edit').'#retainer-timezone', false)
+            ->assertDontSee('name="retainer_timezone"', false);
 
         foreach (['/retainers', '/dashboard'] as $page) {
             $this->get($page)->assertOk()->assertSeeInOrder([
                 '1h 30m of 1h used',
-                '30m over allowance',
-                'resets Jan 1',
                 '0h of 2h used',
                 '2h left',
-            ]);
+            ])->assertSee('30m over allowance')->assertSee('resets Jan 1');
         }
+
+        $this->get(route('clients.edit', $usedClient))->assertOk()
+            ->assertSee('1h 30m of 1h used')
+            ->assertSee('30m over allowance')
+            ->assertSee('resets Jan 1')
+            ->assertDontSee('0h of 2h used');
+
+        $this->get(route('clients.index'))->assertOk()
+            ->assertSeeInOrder(['Monthly hours', '2h', 'Hours left', '2h left'])
+            ->assertSeeInOrder(['Monthly hours', '1h', 'Hours left', '30m over allowance'])
+            ->assertDontSee(route('retainers.index'), false);
+
+        $this->get('/dashboard')
+            ->assertSeeInOrder(['Stop Timer', 'This week', 'Recent time entries', 'Retainers'])
+            ->assertSee(route('clients.edit', $usedClient), false)
+            ->assertSee('lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]', false);
 
         $this->travelTo(CarbonImmutable::parse('2027-01-01 04:59:59 UTC'));
 
@@ -262,6 +284,45 @@ final class RetainerControllerTest extends TestCase
         $this->travelTo(CarbonImmutable::parse('2027-01-01 05:00:00 UTC'));
 
         $this->get('/retainers')->assertSee('0h of 1h used')->assertSee('resets Feb 1');
+
+        $this->put(route('settings.preferences.update'), [
+            'date_format' => 'us',
+            'time_format' => '12',
+            'retainer_timezone' => '',
+        ])->assertRedirectToRoute('settings.preferences.edit');
+
+        $this->get('/retainers')->assertSee('Resets use '.config('app.timezone'));
+    }
+
+    public function test_the_dashboard_shows_only_the_three_lowest_retainers_with_status_dots(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-02 12:00:00 UTC'));
+
+        $start = now()->subDay()->startOfDay();
+
+        foreach (['Exhausted Co' => 36000, 'Low Co' => 27000, 'Available Co' => 21600] as $name => $duration) {
+            $client = Client::factory()->create(['name' => $name, 'monthly_retainer_hours' => '10']);
+
+            TimeEntry::factory()->withoutHourlyRate()->for($client)->create([
+                'project_id' => null,
+                'start_time' => $start,
+                'end_time' => $start->copy()->addSeconds($duration),
+                'duration' => $duration,
+            ]);
+        }
+
+        Client::factory()->create(['name' => 'Fourth Retainer Co', 'monthly_retainer_hours' => '8']);
+        Client::factory()->create(['name' => 'Fifth Retainer Co', 'monthly_retainer_hours' => '9']);
+
+        $this->actingAs(User::factory()->create());
+
+        $this->get('/dashboard')->assertSeeInOrder([
+            'Exhausted Co', '0h left', 'Retainer exhausted or over allowance.',
+            'Low Co', '2h 30m left', 'Retainer running low.',
+            'Available Co', '4h left', 'Retainer hours available.',
+        ])->assertDontSee('Fourth Retainer Co')->assertDontSee('Fifth Retainer Co');
+
+        $this->get('/retainers')->assertSee('Fourth Retainer Co')->assertSee('Fifth Retainer Co');
     }
 
     public function test_an_allowance_can_be_saved_retried_and_removed(): void
@@ -270,11 +331,12 @@ final class RetainerControllerTest extends TestCase
 
         $this->actingAs(User::factory()->create());
 
-        $this->get('/dashboard')->assertDontSee('retainer-overview');
+        $this->get('/dashboard')->assertDontSee('retainer-overview')
+            ->assertDontSee('lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]', false);
 
         $this->get(route('clients.edit', $client))->assertOk()->assertSee('Monthly allowance (hours)');
 
-        $allowance = ['name' => $client->name, 'retainer_enabled' => '1', 'monthly_retainer_hours' => '10.50'];
+        $allowance = ['name' => $client->name, 'monthly_retainer_hours' => '10.50'];
 
         $this->put(route('clients.update', $client), $allowance)->assertRedirectToRoute('clients.index');
 
@@ -284,7 +346,8 @@ final class RetainerControllerTest extends TestCase
             ->assertRedirectToRoute('clients.index');
 
         $this->get('/retainers')->assertSee('0h of 10h 30m used')
-            ->assertSee(route('clients.edit', $client), false);
+            ->assertSee(route('clients.edit', $client), false)
+            ->assertSee('aria-label="Edit client Renamed client"', false);
 
         $this->get('/dashboard')->assertSee('0h of 10h 30m used');
 
@@ -295,13 +358,16 @@ final class RetainerControllerTest extends TestCase
 
         $this->put(route('clients.update', $client), [
             'name' => 'Renamed client',
-            'retainer_enabled' => '0',
-            'monthly_retainer_hours' => '99',
+            'monthly_retainer_hours' => '',
         ])->assertRedirectToRoute('clients.index');
 
         $this->get('/dashboard')->assertDontSee('retainer-overview');
 
         $this->get('/retainers')->assertSee('No retainers set up yet.');
+
+        $this->get(route('clients.edit', $client))->assertDontSee('client-retainer-balance-', false);
+
+        $this->get(route('settings.preferences.edit'))->assertSee('Retainer reset timezone');
 
         $this->assertNotNull($entry->fresh());
     }
@@ -314,15 +380,15 @@ final class RetainerControllerTest extends TestCase
 
         $this->actingAs($user);
 
-        $this->putJson(route('clients.update', $client), ['name' => $client->name, 'retainer_enabled' => '1'])
+        $this->putJson(route('clients.update', $client), ['name' => $client->name, 'monthly_retainer_hours' => '-1'])
             ->assertUnprocessable()
             ->assertJsonValidationErrors('monthly_retainer_hours');
 
-        $this->putJson(route('clients.update', $client), ['name' => $client->name, 'retainer_enabled' => '1', 'monthly_retainer_hours' => '-1'])
-            ->assertUnprocessable()
-            ->assertJsonValidationErrors('monthly_retainer_hours');
-
-        $this->putJson('/retainers/timezone', ['retainer_timezone' => 'Not/A_Timezone'])
+        $this->putJson(route('settings.preferences.update'), [
+            'date_format' => 'us',
+            'time_format' => '12',
+            'retainer_timezone' => 'Not/A_Timezone',
+        ])
             ->assertUnprocessable()
             ->assertJsonValidationErrors('retainer_timezone');
 
@@ -343,7 +409,7 @@ final class RetainerControllerTest extends TestCase
         $this->withoutExceptionHandling();
 
         try {
-            $this->put(route('clients.update', $client), ['name' => $client->name, 'retainer_enabled' => '1', 'monthly_retainer_hours' => '12']);
+            $this->put(route('clients.update', $client), ['name' => $client->name, 'monthly_retainer_hours' => '12']);
             $this->fail('The failed write should not return a success redirect.');
         } catch (QueryException $exception) {
             $this->assertStringContainsString('Retainer write failed', $exception->getMessage());
@@ -353,7 +419,7 @@ final class RetainerControllerTest extends TestCase
 
         $this->get('/retainers')->assertSee('0h of 8h used');
 
-        $this->put(route('clients.update', $client), ['name' => $client->name, 'retainer_enabled' => '1', 'monthly_retainer_hours' => '12'])
+        $this->put(route('clients.update', $client), ['name' => $client->name, 'monthly_retainer_hours' => '12'])
             ->assertRedirectToRoute('clients.index');
 
         $this->get('/retainers')->assertSee('0h of 12h used');
@@ -367,10 +433,10 @@ final class RetainerControllerTest extends TestCase
 
         $this->get(route('clients.edit', $client))->assertRedirectToRoute('login');
 
-        $this->put(route('clients.update', $client), ['name' => $client->name, 'retainer_enabled' => '1', 'monthly_retainer_hours' => '12'])
+        $this->put(route('clients.update', $client), ['name' => $client->name, 'monthly_retainer_hours' => '12'])
             ->assertRedirectToRoute('login');
 
-        $this->put('/retainers/timezone', ['retainer_timezone' => 'America/New_York'])
+        $this->put(route('settings.preferences.update'), ['retainer_timezone' => 'America/New_York'])
             ->assertRedirectToRoute('login');
 
         $this->assertSame('8.00', $client->fresh()->monthly_retainer_hours);

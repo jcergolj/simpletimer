@@ -95,12 +95,14 @@ final class RegistrationTest extends TestCase
 
             $this->put("http://retainer-user.simpletimer.test/clients/{$client->id}", [
                 'name' => $client->name,
-                'retainer_enabled' => '1',
                 'monthly_retainer_hours' => '10',
             ])->assertRedirect('http://retainer-user.simpletimer.test/clients');
 
-            $this->put('http://retainer-user.simpletimer.test/retainers/timezone', ['retainer_timezone' => 'Europe/Paris'])
-                ->assertRedirect('http://retainer-user.simpletimer.test/retainers');
+            $this->put('http://retainer-user.simpletimer.test/settings/preferences', [
+                'date_format' => 'us',
+                'time_format' => '12',
+                'retainer_timezone' => 'Europe/Paris',
+            ])->assertRedirect('http://retainer-user.simpletimer.test/settings/preferences/edit');
 
             $this->get('http://retainer-user.simpletimer.test/dashboard')->assertOk()->assertSee('0h of 10h used');
         } finally {

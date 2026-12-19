@@ -263,6 +263,10 @@ Everything happens on your dashboard—no context switching.
 
 Reports page lets you filter by date, client, or project and export to CSV. Set your preferred date/time formats in Settings.
 
+### Monthly Retainers
+
+Set **Monthly allowance (hours)** when adding or editing a client (`10.5` means 10h 30m). Leave it blank for no retainer. Find hours left in **Clients** or open the full overview from the Dashboard. Completed time counts toward the allowance, which resets each month without rollover. Set the timezone in **Settings → Preferences**.
+
 ### Environment Variables
 
 Main settings in `.env`:

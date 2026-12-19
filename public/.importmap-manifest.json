@@ -40,11 +40,6 @@
         "preload": false
     },
     {
-        "module": "controllers/client_retainer_controller",
-        "path": "dist/js/controllers/client_retainer_controller-2a5d2a1e5d7f9c6189be4672225e477b15da2b9f.js",
-        "preload": false
-    },
-    {
         "module": "controllers/date_filter_controller",
         "path": "dist/js/controllers/date_filter_controller-3d78997b115050a20a5cc46c5a0199b8512379aa.js",
         "preload": false

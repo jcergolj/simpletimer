@@ -18,6 +18,34 @@ class RetainerBalances
     {
         $clients = Client::query()->whereNotNull('monthly_retainer_hours')->orderBy('name')->orderBy('id')->get();
 
+        return $this->balancesForClients($clients->toBase(), $timezone)
+            ->sortBy(fn (RetainerBalance $balance): int => $balance->remaining())
+            ->values();
+    }
+
+    public function forClient(Client $client, string $timezone): ?RetainerBalance
+    {
+        return $this->forClients(collect([$client]), $timezone)->first();
+    }
+
+    /**
+     * @param  Collection<int, Client>  $clients
+     * @return Collection<int, RetainerBalance>
+     */
+    public function forClients(Collection $clients, string $timezone): Collection
+    {
+        $retainerClients = $clients->filter(fn (Client $client): bool => $client->monthly_retainer_hours !== null);
+
+        return $this->balancesForClients($retainerClients, $timezone)
+            ->keyBy(fn (RetainerBalance $balance): int => $balance->client->id);
+    }
+
+    /**
+     * @param  Collection<int, Client>  $clients
+     * @return Collection<int, RetainerBalance>
+     */
+    private function balancesForClients(Collection $clients, string $timezone): Collection
+    {
         if ($clients->isEmpty()) {
             return collect();
         }
@@ -29,7 +57,7 @@ class RetainerBalances
         $end = $nextReset->setTimezone($storageTimezone);
 
         $clientColumn = 'coalesce(projects.client_id, time_entries.client_id)';
-        $clientIds = $clients->modelKeys();
+        $clientIds = $clients->pluck('id')->all();
 
         $entries = TimeEntry::query()
             ->completed()
@@ -62,15 +90,12 @@ class RetainerBalances
             $usedByClient[$clientId] = ($usedByClient[$clientId] ?? 0) + $this->secondsInMonth($entry, $start, $end);
         }
 
-        return $clients->toBase()
-            ->map(fn (Client $client): RetainerBalance => new RetainerBalance(
-                $client,
-                (int) round((float) $client->monthly_retainer_hours * 3600),
-                $usedByClient[$client->id] ?? 0,
-                $nextReset,
-            ))
-            ->sortBy(fn (RetainerBalance $balance): int => $balance->remaining())
-            ->values();
+        return $clients->map(fn (Client $client): RetainerBalance => new RetainerBalance(
+            $client,
+            (int) round((float) $client->monthly_retainer_hours * 3600),
+            $usedByClient[$client->id] ?? 0,
+            $nextReset,
+        ));
     }
 
     private function secondsInMonth(TimeEntry $entry, CarbonImmutable $start, CarbonImmutable $end): int

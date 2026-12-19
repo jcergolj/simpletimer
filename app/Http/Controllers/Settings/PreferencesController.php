@@ -7,6 +7,7 @@ use App\Enums\TimeFormat;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\UpdatePreferencesRequest;
 use App\ValueObjects\Money;
+use DateTimeZone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -22,6 +23,9 @@ class PreferencesController extends Controller
             'dateFormatOptions' => DateFormat::options(),
             'timeFormatOptions' => TimeFormat::options(),
             'hourly_rate' => $request->user()->hourlyRate,
+            'timezoneOptions' => DateTimeZone::listIdentifiers(),
+            'defaultTimezone' => config()->string('app.timezone'),
+            'retainerTimezone' => $request->user()->retainer_timezone ?? null,
         ]);
     }
 
@@ -34,6 +38,7 @@ class PreferencesController extends Controller
             'date_format' => $validated['date_format'],
             'time_format' => $validated['time_format'],
             'hourly_rate' => Money::fromValidated($validated),
+            ...$request->safe()->only(['retainer_timezone']),
         ]);
 
         InAppNotification::success(__('Preferences updated.'));

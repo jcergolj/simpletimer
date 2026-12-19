@@ -1,10 +1,10 @@
-@props(['entry', 'runningTimer' => null])
+@props(['entry', 'runningTimer' => null, 'compact' => false])
 
 <turbo-frame id="time-entry-{{ $entry->id }}">
     <div class="py-4">
         <!-- Stacked layout below large screens -->
-        <div class="lg:hidden">
-            <div class="flex items-start justify-between mb-3">
+        <div @class(['lg:hidden' => ! $compact])>
+            <div class="mb-2 flex items-start justify-between gap-4">
                 <div class="flex-1 min-w-0">
                     <h3 class="font-semibold text-base text-gray-900 truncate">
                         {{ $entry->client->name ?? __('No Client') }}
@@ -14,8 +14,8 @@
                     @endif
                 </div>
                 @if($entry->duration)
-                    <div class="text-right ml-3">
-                        <div class="text-lg font-mono font-bold text-gray-900">
+                    <div class="shrink-0 text-right">
+                        <div class="text-base font-semibold tabular-nums text-gray-900">
                             {{ $entry->formattedDuration }}
                         </div>
                         @if($entry->calculateEarnings())
@@ -28,7 +28,7 @@
             </div>
             
             <!-- Time info row -->
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3 text-xs text-gray-600">
+            <div class="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-600">
                 <div class="flex items-center">
                     <x-icons.clock class="h-3 w-3 mr-1" />
                     <span>
@@ -59,7 +59,7 @@
                 @elseif($runningTimer)
                     <button type="button"
                             disabled
-                            class="bg-gray-100 text-gray-400 px-2 py-1 h-7 rounded text-xs font-medium cursor-not-allowed inline-flex items-center space-x-1"
+                            class="bg-gray-100 text-gray-400 px-2 py-1 h-7 rounded text-xs font-medium cursor-not-allowed inline-flex items-center gap-1 leading-none"
                             title="{{ __('Another timer is running') }}">
                         <x-icons.play-circle class="h-3 w-3" />
                         <span>{{ __('Start') }}</span>
@@ -70,7 +70,7 @@
                         <input type="hidden" name="client_id" value="{{ $entry->client_id }}">
                         <input type="hidden" name="project_id" value="{{ $entry->project_id }}">
                         <button type="submit"
-                                class="btn-action-start px-2 py-1 h-7 rounded-lg text-xs inline-flex items-center space-x-1">
+                                class="btn-action-start px-2 py-1 h-7 rounded-lg text-xs inline-flex items-center gap-1 leading-none">
                             <x-icons.play-circle class="h-3 w-3" />
                             <span>{{ __('Start') }}</span>
                         </button>
@@ -79,7 +79,7 @@
 
                 @if($entry->end_time)
                     <a href="{{ route('time-entries.edit', ['timeEntry' => $entry, 'is_recent' => true]) }}"
-                       class="btn-action-edit px-2 py-1 h-7 rounded text-xs inline-flex items-center space-x-1"
+                       class="btn-action-edit px-2 py-1 h-7 rounded text-xs inline-flex items-center gap-1 leading-none"
                        data-turbo-frame="time-entry-{{ $entry->id }}">
                         <x-icons.edit class="h-3 w-3" />
                         <span>{{ __('Edit') }}</span>
@@ -89,7 +89,7 @@
                 <a href="{{ route('time-entries.destroy', ['timeEntry' => $entry, 'is_recent' => true]) }}"
                    data-turbo-method="delete"
                    data-turbo-confirm="{{ __('Are you sure you want to delete this time entry?') }}"
-                   class="btn-action-delete px-2 py-1 h-7 rounded text-xs inline-flex items-center space-x-1"
+                   class="btn-action-delete px-2 py-1 h-7 rounded text-xs inline-flex items-center gap-1 leading-none"
                    data-turbo-frame="_top">
                     <x-icons.delete class="h-3 w-3" />
                     <span>{{ __('Delete') }}</span>
@@ -98,6 +98,7 @@
         </div>
 
         <!-- Desktop layout -->
+        @unless($compact)
         <div class="hidden lg:block">
             <div class="flex items-center justify-between gap-4">
                 <div class="flex-1 min-w-0">
@@ -167,7 +168,7 @@
                         @elseif($runningTimer)
                             <button type="button"
                                     disabled
-                                    class="bg-gray-100 text-gray-400 px-3 py-2 rounded-lg text-sm font-medium cursor-not-allowed inline-flex items-center space-x-1"
+                                    class="bg-gray-100 text-gray-400 px-3 py-2 rounded-lg text-sm font-medium cursor-not-allowed inline-flex items-center gap-1 leading-none"
                                     title="{{ __('Another timer is running') }}">
                                 <x-icons.play-circle class="h-4 w-4" />
                                 <span>{{ __('Start') }}</span>
@@ -178,7 +179,7 @@
                                 <input type="hidden" name="client_id" value="{{ $entry->client_id }}">
                                 <input type="hidden" name="project_id" value="{{ $entry->project_id }}">
                                 <button type="submit"
-                                        class="btn-action-start px-3 py-2 rounded-lg text-sm inline-flex items-center space-x-1">
+                                        class="btn-action-start px-3 py-2 rounded-lg text-sm inline-flex items-center gap-1 leading-none">
                                     <x-icons.play-circle class="h-4 w-4" />
                                     <span>{{ __('Start') }}</span>
                                 </button>
@@ -187,7 +188,7 @@
 
                         @if($entry->end_time)
                             <a href="{{ route('time-entries.edit', ['timeEntry' => $entry, 'is_recent' => true]) }}"
-                               class="btn-action-edit px-3 py-2 rounded-lg text-sm inline-flex items-center space-x-1"
+                               class="btn-action-edit px-3 py-2 rounded-lg text-sm inline-flex items-center gap-1 leading-none"
                                data-turbo-frame="time-entry-{{ $entry->id }}">
                                 <x-icons.edit class="h-4 w-4" />
                                 <span>{{ __('Edit') }}</span>
@@ -197,7 +198,7 @@
                         <a href="{{ route('time-entries.destroy', ['timeEntry' => $entry, 'is_recent' => true]) }}"
                            data-turbo-method="delete"
                            data-turbo-confirm="{{ __('Are you sure you want to delete this time entry?') }}"
-                           class="btn-action-delete px-3 py-2 rounded-lg text-sm inline-flex items-center space-x-1"
+                           class="btn-action-delete px-3 py-2 rounded-lg text-sm inline-flex items-center gap-1 leading-none"
                            data-turbo-frame="_top">
                             <x-icons.delete class="h-4 w-4" />
                             <span>{{ __('Delete') }}</span>
@@ -206,5 +207,6 @@
                 </div>
             </div>
         </div>
+        @endunless
     </div>
 </turbo-frame>

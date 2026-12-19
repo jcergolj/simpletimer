@@ -21,12 +21,28 @@ final readonly class RetainerBalance
         return $this->allowance - $this->used;
     }
 
+    public function remainingStatus(): string
+    {
+        $remaining = $this->remaining();
+
+        return match (true) {
+            $remaining <= 0 => 'exhausted',
+            $remaining * 4 <= $this->allowance => 'low',
+            default => 'available',
+        };
+    }
+
     public function usageLabel(): string
     {
         return __(':used of :allowance used', [
             'used' => $this->formatDuration($this->used),
-            'allowance' => $this->formatDuration($this->allowance),
+            'allowance' => $this->allowanceLabel(),
         ]);
+    }
+
+    public function allowanceLabel(): string
+    {
+        return $this->formatDuration($this->allowance);
     }
 
     public function remainingLabel(): string

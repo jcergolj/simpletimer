@@ -14,6 +14,7 @@
 
 <h2>Group work by project and rate</h2>
 <p>If you charge €80 per hour for website updates, 3 hours 30 minutes is 3.5 hours, or €280 before any applicable tax. If support is billed at a different rate, give it its own line. Apply any agreed rounding rule consistently; don’t round each task unless that’s what you agreed with the client.</p>
+<p>For a prepaid client, don’t invoice the included hours again. Use the retainer balance to check usage, then itemize only extra work the client has approved at the agreed rate. If the balance is low but extra hours aren’t approved yet, <a href="{{ route('blog.show', 'what-to-say-when-prepaid-hours-run-low') }}" class="underline underline-offset-4">ask for approval before you go over</a>.</p>
 
 <h2>Send the summary and keep the detail</h2>
 <p>A line such as “Website updates, 1–15 June — 3.5 hours × €80” is easier to check than “Consulting — €280.” Create the invoice in your invoicing tool, and attach the client-filtered time report if they need the breakdown. Check the export for internal notes before sharing it.</p>

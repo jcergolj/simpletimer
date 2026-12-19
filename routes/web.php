@@ -42,6 +42,7 @@ Route::get('blog/{slug}', function (string $slug): View {
 })->where('slug', '[a-z0-9-]+')->name('blog.show');
 
 Route::view('/llms.txt', 'llms');
+Route::view('documentation', 'documentation')->name('documentation');
 
 Route::get('sitemap.xml', fn () => response()->view('sitemap')->header('Content-Type', 'application/xml'))->name('sitemap');
 
@@ -50,8 +51,6 @@ Route::get('dashboard', DashboardController::class)
     ->name('dashboard');
 
 Route::middleware(['auth'])->group(function () {
-    Route::view('documentation', 'documentation')->name('documentation');
-
     // Client routes
     Route::get('clients', [ClientController::class, 'index'])->name('clients.index');
     Route::get('clients/create', [ClientController::class, 'create'])->name('clients.create');
@@ -92,7 +91,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('report-exports', ReportExportController::class)->name('report-exports.show');
 
     Route::get('retainers', [RetainerController::class, 'index'])->name('retainers.index');
-    Route::put('retainers/timezone', [RetainerController::class, 'updateTimezone'])->name('retainers.timezone.update');
 
     Route::get('project-filter', ProjectFilterController::class)->name('project-filter');
 
