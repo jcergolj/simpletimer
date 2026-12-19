@@ -7,14 +7,8 @@
 <p>Log time against the client and the project you worked on. Add a short note that explains what you did, such as “Reviewed the onboarding draft” instead of “Admin.” If every project shares the same monthly pool, enter the allowance on the client in SimpleTimer. Completed time across that client’s projects counts toward it.</p>
 <p>If some projects are outside the agreement, keep them separate and use a filtered report to calculate the balance you share. See <a href="{{ route('blog.show', 'track-prepaid-hours-across-projects') }}" class="underline underline-offset-4">how to reconcile prepaid time across projects</a>.</p>
 
-<figure class="rounded-xl border border-[var(--color-border)] bg-white p-3 sm:p-4">
-    <a href="{{ asset('screenshots/retainers-dashboard.webp') }}" class="block cursor-zoom-in rounded-lg" aria-label="View the full-size retainer dashboard screenshot">
-        <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="Dashboard retainer balances showing hours used, time left, and upcoming reset dates" class="block h-auto w-full rounded-lg" loading="lazy" width="417" height="395">
-    </a>
-    <figcaption class="mt-3 text-sm">
-        The Dashboard shows up to three of the lowest balances. Select View all retainers for the full list.
-    </figcaption>
-</figure>
+<p>The Dashboard shows up to three of the lowest balances. Select <strong>View all retainers</strong> for the full list.</p>
+<x-documentation.demo file="check-retainer-balances" label="Watch: Check retainer balances" alt="Open View all retainers from the Dashboard to see each client’s hours left." height="672" />
 
 <h2>Send a balance the client can act on</h2>
 <p>Once a week, check the client’s <strong>Hours left</strong> in SimpleTimer. If your agreement uses a custom period, excludes some work, or carries hours forward, use a report for the agreed period and reconcile the balance separately. See the <a href="{{ route('documentation') }}#retainers" class="underline underline-offset-4">monthly retainer setup guide</a> for how allowances reset.</p>

@@ -145,17 +145,19 @@ final class MarketingPagesTest extends TestCase
     {
         $response = $this->get(route($routeName));
 
-        $response->assertOk()->assertSee('screenshots/reports.png', false);
+        $response->assertOk();
 
         if (in_array($routeName, ['marketing.time-tracker-for-freelancers', 'marketing.time-tracker-for-virtual-assistants'], true)) {
             $response->assertSee('demos/type-client-project-and-track-time.mp4', false)
                 ->assertSee('demos/check-retainer-balances.mp4', false);
-
-            return;
+        } else {
+            $response->assertSee('screenshots/running-timer.png', false)
+                ->assertSee('screenshots/workspace-retainers.webp', false);
         }
 
-        $response->assertSee('screenshots/running-timer.png', false)
-            ->assertSee('screenshots/workspace-retainers.webp', false);
+        $response->assertSee($routeName === 'marketing.time-tracker-for-virtual-assistants'
+            ? 'demos/filter-and-export-report.mp4'
+            : 'screenshots/reports.png', false);
     }
 
     #[Test]
@@ -225,7 +227,6 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('client-ready CSV or PDF reports')
             ->assertSee('Know what’s left before saying yes')
             ->assertSee(route('blog.show', 'what-to-say-when-prepaid-hours-run-low'), false)
-            ->assertSee('screenshots/reports.png', false)
             ->assertSee('Watch the 30-second demo')
             ->assertSee('€59')
             ->assertSee('60-day trial')
@@ -258,7 +259,8 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('property="og:image" content="'.asset('screenshots/retainers-dashboard.webp').'"', false)
             ->assertSee('type="application/ld+json"', false)
             ->assertSee('"@type":"BlogPosting"', false)
-            ->assertSeeInOrder(['href="'.asset('screenshots/retainers-dashboard.webp').'"', '<img src="'.asset('screenshots/retainers-dashboard.webp').'"', '</a>'], false)
+            ->assertSee('demos/check-retainer-balances.mp4', false)
+            ->assertSee('demos/check-retainer-balances.gif', false)
             ->assertSee('See where your client hours went.')
             ->assertSee('Tell us how you track prepaid hours.')
             ->assertSee('href="'.route('register').'"', false)
@@ -266,7 +268,8 @@ final class MarketingPagesTest extends TestCase
 
         $this->get('/blog/prepare-a-freelance-invoice')
             ->assertOk()
-            ->assertSeeInOrder(['href="'.asset('screenshots/reports.png?v=2').'"', '<img src="'.asset('screenshots/reports.png?v=2').'"', '</a>'], false)
+            ->assertSee('demos/filter-and-export-report.mp4', false)
+            ->assertSee('demos/filter-and-export-report.gif', false)
             ->assertSee('Group work by project and rate');
 
         $this->get('/blog/unknown-article')->assertNotFound();

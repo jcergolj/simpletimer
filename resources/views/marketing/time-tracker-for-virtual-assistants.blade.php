@@ -105,7 +105,7 @@
 
             <div class="mt-8 grid items-center gap-8 rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-6 lg:grid-cols-2 lg:p-8">
                 <div>
-                    <img src="{{ asset('screenshots/reports.png?v=2') }}" alt="SimpleTimer client report with export options" class="marketing-screenshot rounded-2xl" loading="lazy" width="1280" height="1000">
+                    <x-documentation.demo file="filter-and-export-report" :label="__('Watch: Filter a report and find Export CSV')" :alt="__('Choose a client and date range, generate the report, and find the Export CSV button.')" height="800" />
                 </div>
                 <div>
                     <p class="text-sm font-semibold uppercase tracking-wider text-[var(--color-primary)]">{{ __('Reports') }}</p>
