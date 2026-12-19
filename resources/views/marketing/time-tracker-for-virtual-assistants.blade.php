@@ -10,26 +10,19 @@
     <section class="border-b border-[var(--color-border)] py-12 sm:py-18 lg:py-24">
         <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
             <div class="lg:col-span-7">
-                <p class="mb-5 flex items-center gap-2 text-sm font-semibold text-[var(--color-primary-hover)]">
-                    <span class="accent-dot"></span>
-                    {{ __('For independent virtual assistants') }}
-                </p>
                 <h1 class="font-display text-4xl leading-[1.1] tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-6xl">
-                    {{ __('Time tracking for virtual assistants with multiple direct clients') }}
+                    {{ __('Time tracking for virtual assistants') }}
                 </h1>
                 <p class="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-text-secondary)] sm:mt-8 sm:text-xl">
-                    {{ __('Keep short client tasks accounted for without turning your workday into admin. Start, switch, and stop timers with enough detail to make your next report easy.') }}
+                    {{ __('Switch between clients, log quick tasks, and see how many prepaid hours are left.') }}
                 </p>
-                <div class="mt-6 rounded-xl border border-[var(--color-border)] bg-white p-4 sm:mt-8 sm:p-5">
-                    <p class="font-semibold text-[var(--color-text)]">{{ __('Best for solo VAs who choose their own tools and bill hourly or track prepaid client hours.') }}</p>
-                </div>
                 <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:gap-4">
                     @auth
                         <a href="{{ route('dashboard') }}" data-landing-event="va-dashboard" class="btn-primary inline-flex items-center justify-center rounded-xl px-7 py-4 font-semibold">{{ __('Go to your dashboard') }}</a>
                     @else
-                        <a href="{{ $trialUrl }}" data-landing-event="va-trial-start" class="btn-primary inline-flex items-center justify-center rounded-xl px-7 py-4 font-semibold">{{ __('Try it on your next client workday') }}</a>
+                        <a href="{{ $trialUrl }}" data-landing-event="va-trial-start" class="btn-primary inline-flex items-center justify-center rounded-xl px-7 py-4 font-semibold">{{ __('Start free trial') }}</a>
                     @endauth
-                    <a href="#fit" data-landing-event="va-fit-check" class="btn-secondary inline-flex items-center justify-center rounded-xl px-7 py-4 font-semibold">{{ __('See if it fits your workflow') }}</a>
+                    <a href="#fit" data-landing-event="va-fit-check" class="btn-secondary inline-flex items-center justify-center rounded-xl px-7 py-4 font-semibold">{{ __('Is it for me?') }}</a>
                 </div>
                 <p class="mt-3 text-sm text-[var(--color-text-muted)] sm:mt-4">{{ __('60-day trial. Then €59/year for the managed version.') }}</p>
             </div>
@@ -52,7 +45,6 @@
                             </div>
                         @endforeach
                     </div>
-                    <p class="mt-5 text-center text-sm text-[var(--color-text-muted)]">{{ __('Switch clients without losing the thread.') }}</p>
                 </div>
             </div>
         </div>

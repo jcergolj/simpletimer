@@ -110,7 +110,7 @@ final class MarketingPagesTest extends TestCase
             'virtual assistants' => [
                 'marketing.time-tracker-for-virtual-assistants',
                 'Time Tracking for Virtual Assistants | SimpleTimer',
-                'Time tracking for virtual assistants with multiple direct clients',
+                'Time tracking for virtual assistants',
             ],
         ];
     }
@@ -209,7 +209,7 @@ final class MarketingPagesTest extends TestCase
         $response = $this->get(route('marketing.time-tracker-for-virtual-assistants'));
 
         $response->assertOk()
-            ->assertSee('Best for solo VAs who choose their own tools and bill hourly or track prepaid client hours.')
+            ->assertSee('Switch between clients, log quick tasks, and see how many prepaid hours are left.')
             ->assertSee('Switch recent clients quickly')
             ->assertSee('Track short tasks accurately')
             ->assertSee('client-ready CSV or PDF reports')
