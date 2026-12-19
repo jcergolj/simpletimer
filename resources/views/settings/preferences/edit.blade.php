@@ -52,7 +52,7 @@
                                     value="{{ $value }}"
                                     class="h-4 w-4 focus:ring-[var(--color-primary)]"
                                     style="accent-color: var(--color-primary);"
-                                    @checked(old('time_format', $timeFormat->value) === $value)
+                                    @checked(old('time_format', $timeFormat->value) === (string) $value)
                                     required
                                 >
                                 <span class="ml-2 text-sm" style="color: var(--color-text);">{{ $label }}</span>
@@ -74,6 +74,18 @@
                     </div>
                     <x-form.error for="hourly_rate.amount" />
                     <x-form.error for="hourly_rate.currency" />
+                </div>
+
+                <div id="retainer-timezone" class="scroll-mt-24">
+                    <label class="mb-2 block text-sm font-medium" for="retainer_timezone">{{ __('Retainer reset timezone') }}</label>
+                    <select class="input-field w-full max-w-sm" id="retainer_timezone" name="retainer_timezone" aria-describedby="retainer-timezone-help">
+                        <option value="">{{ __('Installation default (:timezone)', ['timezone' => $defaultTimezone]) }}</option>
+                        @foreach($timezoneOptions as $timezone)
+                            <option value="{{ $timezone }}" @selected(old('retainer_timezone', $retainerTimezone) === $timezone)>{{ $timezone }}</option>
+                        @endforeach
+                    </select>
+                    <p class="mt-1 text-sm" id="retainer-timezone-help">{{ __('This timezone only affects retainer month boundaries.') }}</p>
+                    <x-form.error for="retainer_timezone" />
                 </div>
 
                 <div class="flex justify-end">

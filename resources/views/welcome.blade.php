@@ -75,6 +75,7 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
                         <a href="{{ route('blog.index') }}" class="nav-item rounded-lg px-3 py-2 text-sm font-medium">{{ __('Blog') }}</a>
+                        <a href="{{ route('documentation') }}" class="nav-item rounded-lg px-3 py-2 text-sm font-medium">{{ __('Documentation') }}</a>
                         @auth
                             <a href="{{ url('/dashboard') }}" class="btn-primary px-6 py-2.5 rounded-xl text-sm">{{ __('Dashboard') }}</a>
                         @else

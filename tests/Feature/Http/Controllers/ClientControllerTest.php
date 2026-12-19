@@ -25,6 +25,68 @@ final class ClientControllerTest extends TestCase
     }
 
     #[Test]
+    public function a_client_can_be_created_with_a_monthly_retainer(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->get(route('clients.create'))->assertOk()
+            ->assertSee('<html', false)
+            ->assertSee('Monthly allowance (hours)')
+            ->assertSee('Leave blank if this client doesn’t have a monthly retainer.');
+
+        $this->withHeaders(['Accept' => 'text/vnd.turbo-stream.html', 'Turbo-Frame' => 'client-create-form']);
+
+        $this->post(route('clients.store'), [
+            'name' => 'Acme Studio',
+            'monthly_retainer_hours' => '10.555',
+        ])->assertUnprocessable()
+            ->assertSee('<turbo-frame id="client-create-form">', false)
+            ->assertSee('Enter the monthly allowance with at most two decimal places.')
+            ->assertSee('value="Acme Studio"', false);
+
+        $this->post(route('clients.store'), [
+            'name' => 'Acme Studio',
+            'monthly_retainer_hours' => '10.50',
+        ])->assertOk()->assertSee('<turbo-stream action="refresh">', false);
+
+        $client = Client::query()->where('name', 'Acme Studio')->sole();
+
+        $this->assertSame('10.50', $client->monthly_retainer_hours);
+
+        $this->flushHeaders();
+
+        $this->get(route('retainers.index'))->assertSee('0h of 10h 30m used');
+    }
+
+    #[Test]
+    public function a_framed_client_edit_redisplays_an_invalid_allowance_and_can_then_save_it(): void
+    {
+        $client = Client::factory()->withoutHourlyRate()->create(['monthly_retainer_hours' => '8']);
+
+        $this->actingAs(User::factory()->create());
+
+        $frame = 'client-'.$client->id;
+
+        $this->withHeaders(['Accept' => 'text/vnd.turbo-stream.html', 'Turbo-Frame' => $frame]);
+
+        $this->put(route('clients.update', $client), [
+            'name' => $client->name,
+            'monthly_retainer_hours' => '-1',
+        ])->assertUnprocessable()
+            ->assertSee('<turbo-frame id="'.$frame.'">', false)
+            ->assertSee('value="-1"', false);
+
+        $this->assertSame('8.00', $client->fresh()->monthly_retainer_hours);
+
+        $this->put(route('clients.update', $client), [
+            'name' => $client->name,
+            'monthly_retainer_hours' => '12',
+        ])->assertOk()->assertSee('<turbo-stream action="refresh">', false);
+
+        $this->assertSame('12.00', $client->fresh()->monthly_retainer_hours);
+    }
+
+    #[Test]
     public function the_edit_form_displays_the_clients_existing_rate(): void
     {
         $user = User::factory()->create();

@@ -7,11 +7,13 @@
     />
 
     @forelse($clients as $client)
+        @php($balance = $retainerBalances->get($client->id))
+
         <turbo-frame id="client-{{ $client->id }}">
         <div class="border-t border-[var(--border)] px-4 py-4 sm:px-6">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                 <!-- Client Info -->
-                <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-4">
                     <div>
                         <div class="entry-label">{{ __('Client Name') }}</div>
                         <div class="entry-value">{{ $client->name }}</div>
@@ -23,6 +25,23 @@
                                 {{ $client->hourlyRate->formatted() }}/hr
                             @else
                                 <span style="color: var(--text-muted);">{{ __('No rate set') }}</span>
+                            @endif
+                        </div>
+                    </div>
+                    <div>
+                        <div class="entry-label">{{ __('Monthly hours') }}</div>
+                        <div class="entry-value">
+                            {{ $balance?->allowanceLabel() ?? '—' }}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="entry-label">{{ __('Hours left') }}</div>
+                        <div @class(['entry-value', 'text-red-700!' => ($balance?->remaining() ?? 0) < 0])>
+                            @if($balance)
+                                {{ $balance->remainingLabel() }}
+                                <span class="ml-1 inline-flex items-center"><x-retainer-status-dot :balance="$balance" /></span>
+                            @else
+                                —
                             @endif
                         </div>
                     </div>

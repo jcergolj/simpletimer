@@ -21,10 +21,10 @@
                class="btn-timer-stop inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2.5"
                data-keyboard-shortcuts-target="stopButton"
                title="{{ __('Stop Timer') }} (Ctrl+Shift+T)">
-                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="6" y="6" width="12" height="12" rx="1"></rect>
                 </svg>
-                {{ __('Stop Timer') }}
+                <span class="leading-none">{{ __('Stop Timer') }}</span>
             </a>
         </div>
 

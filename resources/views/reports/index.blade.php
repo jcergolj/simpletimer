@@ -58,8 +58,8 @@
                             </select>
                         </div>
                     </div>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <x-icon-button>
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                        <x-icon-button class="h-11">
                             <x-slot:icon>
                                 <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
@@ -67,7 +67,7 @@
                             </x-slot:icon>
                             {{ __('Generate') }}
                         </x-icon-button>
-                        <a href="{{ route('reports.index') }}" class="btn-link whitespace-nowrap">
+                        <a href="{{ route('reports.index') }}" class="inline-flex h-11 items-center justify-center whitespace-nowrap px-4 font-semibold text-[var(--text-secondary)] hover:text-[var(--text)]">
                             {{ __('Clear Filters') }}
                         </a>
                     </div>
@@ -123,8 +123,8 @@
                                 <option value="last_year" {{ request('date_range') == 'last_year' ? 'selected' : '' }}>{{ __('Last Year') }}</option>
                             </select>
                         </div>
-                        <div class="flex gap-2">
-                            <x-icon-button>
+                        <div class="flex items-center gap-2">
+                            <x-icon-button class="h-11">
                                 <x-slot:icon>
                                     <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
@@ -132,7 +132,7 @@
                                 </x-slot:icon>
                                 {{ __('Generate') }}
                             </x-icon-button>
-                            <a href="{{ route('reports.index') }}" class="btn-link whitespace-nowrap">
+                            <a href="{{ route('reports.index') }}" class="inline-flex h-11 items-center justify-center whitespace-nowrap px-4 font-semibold text-[var(--text-secondary)] hover:text-[var(--text)]">
                                 {{ __('Clear Filters') }}
                             </a>
                         </div>

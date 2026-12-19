@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * @property string $name
  * @property Money|null $hourlyRate
+ * @property numeric-string|null $monthly_retainer_hours
  */
 class Client extends Model
 {
@@ -20,6 +21,7 @@ class Client extends Model
     {
         return [
             'id' => 'integer',
+            'monthly_retainer_hours' => 'decimal:2',
         ];
     }
 

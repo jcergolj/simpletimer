@@ -245,7 +245,7 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('<title>How to track prepaid client hours | SimpleTimer</title>', false)
             ->assertSee('rel="canonical" href="'.$article.'"', false)
             ->assertSee('name="description" content="A simple way to track prepaid hours', false)
-            ->assertSeeInOrder(['href="'.asset('screenshots/time-entries.webp').'"', '<img src="'.asset('screenshots/time-entries.webp').'"', '</a>'], false)
+            ->assertSeeInOrder(['href="'.asset('screenshots/retainers-dashboard.webp').'"', '<img src="'.asset('screenshots/retainers-dashboard.webp').'"', '</a>'], false)
             ->assertSee('See where your client hours went.')
             ->assertSee('Tell us how you track prepaid hours.')
             ->assertSee('href="'.route('register').'"', false)
@@ -270,6 +270,31 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('<loc>'.url('/blog/stop-losing-track-of-client-hours').'</loc>', false)
             ->assertSee('<loc>'.$article.'</loc>', false)
             ->assertSee('<loc>'.url('/blog/prepare-a-freelance-invoice').'</loc>', false);
+    }
+
+    #[Test]
+    public function readers_can_find_the_new_retainer_guides(): void
+    {
+        $guides = [
+            'what-to-say-when-prepaid-hours-run-low' => 'Copy this email',
+            'track-prepaid-hours-across-projects' => 'Use a spreadsheet for exceptions',
+            'should-unused-retainer-hours-roll-over' => 'Capped rollover:',
+        ];
+
+        $index = $this->get(route('blog.index'))->assertOk();
+
+        $sitemap = $this->get(route('sitemap'))->assertOk();
+
+        foreach ($guides as $slug => $section) {
+            $url = route('blog.show', $slug);
+
+            $index->assertSee($url, false);
+            $sitemap->assertSee('<loc>'.$url.'</loc>', false);
+
+            $this->get($url)->assertOk()
+                ->assertSee('rel="canonical" href="'.$url.'"', false)
+                ->assertSee($section);
+        }
     }
 
     #[Test]

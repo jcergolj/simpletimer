@@ -6,10 +6,15 @@ namespace App\Http\Requests;
 
 use App\Enums\Currency;
 use App\Models\Project;
+use App\Models\TimeEntry;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class UpdateTimeEntryRequest extends AppFormRequest
 {
+    /** @var array{retainer_start_timestamp: ?int, retainer_end_timestamp: ?int} */
+    private array $retainerTimestamps;
+
     public function rules(): array
     {
         $projectRule = Rule::exists(Project::class, 'id');
@@ -45,5 +50,47 @@ class UpdateTimeEntryRequest extends AppFormRequest
             'hourly_rate[amount].min' => 'Hourly rate must be at least 0.',
             'hourly_rate[currency].required_with' => 'Currency is required when hourly rate is specified.',
         ];
+    }
+
+    public function after(): array
+    {
+        return [
+            function (Validator $validator): void {
+                if ($validator->errors()->isNotEmpty()) {
+                    return;
+                }
+
+                /** @var TimeEntry $entry */
+                $entry = $this->route('timeEntry');
+                $timestamps = $entry->retainerTimestampsForEdit(
+                    (string) $this->validated('start_time'),
+                    (string) $this->validated('end_time'),
+                );
+
+                if ($timestamps === null) {
+                    $validator->errors()->add('end_time', __('End time must be after start time.'));
+
+                    return;
+                }
+
+                $now = now()->getTimestamp();
+
+                if (($timestamps['retainer_start_timestamp'] ?? $now) > $now) {
+                    $validator->errors()->add('start_time', __('Start time cannot be in the future.'));
+                }
+
+                if (($timestamps['retainer_end_timestamp'] ?? $now) > $now) {
+                    $validator->errors()->add('end_time', __('End time cannot be in the future.'));
+                }
+
+                $this->retainerTimestamps = $timestamps;
+            },
+        ];
+    }
+
+    /** @return array{retainer_start_timestamp: ?int, retainer_end_timestamp: ?int} */
+    public function retainerTimestamps(): array
+    {
+        return $this->retainerTimestamps;
     }
 }

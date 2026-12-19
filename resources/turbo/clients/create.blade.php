@@ -8,7 +8,8 @@
     </div>
 
     <!-- Form -->
-    <form action="{{ route('clients.store') }}" method="POST" class="space-y-6">
+    <form action="{{ route('clients.store') }}" method="POST" class="space-y-6"
+          @if($standalone ?? false) data-turbo-frame="_top" @endif>
         @csrf
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -44,9 +45,11 @@
             </div>
         </div>
 
+        <x-form.client-retainer id="new-client-retainer" />
+
         <!-- Form Actions -->
         <div class="flex justify-end gap-2 mt-4">
-            <x-form.button.cancel :href="route('clients.index')" turboFrame="client-create-form">{{ __('Cancel') }}</x-form.button.cancel>
+            <x-form.button.cancel :href="route('clients.index')" :turboFrame="($standalone ?? false) ? '_top' : 'client-create-form'">{{ __('Cancel') }}</x-form.button.cancel>
             <x-form.button.save text="{{ __('Create Client') }}" />
         </div>
     </form>

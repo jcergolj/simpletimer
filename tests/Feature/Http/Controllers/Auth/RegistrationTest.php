@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Http\Controllers\Auth;
 
+use App\Models\Client;
+use App\Models\User;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -53,6 +58,60 @@ final class RegistrationTest extends TestCase
             ->assertRedirect($expectedRedirect);
 
         $response->assertSessionHas('tenant', 'testuser');
+    }
+
+    #[Test]
+    public function a_new_hosted_account_can_open_the_dashboard_and_configure_a_retainer(): void
+    {
+        // Initialize the test transaction before connecting to the file-backed databases.
+        User::query()->count();
+
+        $template = database_path('template.sqlite');
+
+        $directory = sys_get_temp_dir().'/simpletimer-'.Str::uuid();
+
+        File::makeDirectory($directory);
+
+        try {
+            File::copy($template, $directory.'/template.sqlite');
+            File::copy($template, $directory.'/main.sqlite');
+            $this->app->useDatabasePath($directory);
+            Config::set('database.connections.provisioning', [
+                'driver' => 'sqlite',
+                'database' => $directory.'/main.sqlite',
+            ]);
+            DB::setDefaultConnection('provisioning');
+
+            $this->post('http://simpletimer.test/register', [
+                'username' => 'retainer-user',
+                'email' => 'retainer@example.com',
+                'password' => 'password',
+                'password_confirmation' => 'password',
+            ])->assertRedirect('http://retainer-user.simpletimer.test/dashboard');
+
+            $this->get('http://retainer-user.simpletimer.test/dashboard')->assertOk()->assertDontSee('retainer-overview');
+
+            $client = Client::factory()->create();
+
+            $this->put("http://retainer-user.simpletimer.test/clients/{$client->id}", [
+                'name' => $client->name,
+                'monthly_retainer_hours' => '10',
+            ])->assertRedirect('http://retainer-user.simpletimer.test/clients');
+
+            $this->put('http://retainer-user.simpletimer.test/settings/preferences', [
+                'date_format' => 'us',
+                'time_format' => '12',
+                'retainer_timezone' => 'Europe/Paris',
+            ])->assertRedirect('http://retainer-user.simpletimer.test/settings/preferences/edit');
+
+            $this->get('http://retainer-user.simpletimer.test/dashboard')->assertOk()->assertSee('0h of 10h used');
+        } finally {
+            DB::purge('tenant');
+            DB::purge('provisioning');
+            DB::setDefaultConnection('sqlite');
+            $this->app->useDatabasePath(dirname($template));
+            File::deleteDirectory($directory);
+        }
     }
 
     #[Test]

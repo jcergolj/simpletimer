@@ -75,6 +75,23 @@ final class TimeEntryControllerTest extends TestCase
     }
 
     #[Test]
+    public function a_completed_entry_can_be_edited_with_numeric_json_dates(): void
+    {
+        $entry = TimeEntry::factory()->withoutHourlyRate()->create();
+
+        $this->actingAs(User::factory()->create());
+
+        $this->putJson(route('time-entries.update', $entry), [
+            'start_time' => 20200101,
+            'end_time' => 20200102,
+            'notes' => 'Updated through JSON',
+            'is_recent' => true,
+        ])->assertRedirectToRoute('dashboard');
+
+        $this->assertSame('Updated through JSON', $entry->fresh()->notes);
+    }
+
+    #[Test]
     public function pagination_preserves_time_entry_filters(): void
     {
         $user = User::factory()->create();

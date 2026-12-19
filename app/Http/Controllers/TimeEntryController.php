@@ -131,6 +131,7 @@ class TimeEntryController extends Controller
             'client_id' => $validated['client_id'] ?? null,
             'project_id' => $validated['project_id'] ?? null,
             'hourly_rate' => $hourlyRate,
+            ...$request->retainerTimestamps(),
         ]);
 
         Log::channel('time-entries')->info('time-entry-updated', $timeEntry->fresh()->toArray());

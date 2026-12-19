@@ -19,6 +19,7 @@ class UpdatePreferencesRequest extends AppFormRequest
             'time_format' => ['required', 'string', Rule::enum(TimeFormat::class)],
             'hourly_rate.amount' => ['nullable', 'numeric', 'min:0', 'max:100000000'],
             'hourly_rate.currency' => ['required_with:hourly_rate.amount', 'string', Rule::enum(Currency::class)],
+            'retainer_timezone' => ['sometimes', 'nullable', 'string', 'timezone'],
         ];
     }
 }
