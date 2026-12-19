@@ -83,14 +83,18 @@
 
             <div class="mt-12 grid gap-8 lg:grid-cols-2">
                 <figure class="overflow-hidden rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-lg">
-                    <img src="{{ asset('screenshots/running-timer.png?v=2') }}" alt="SimpleTimer running timer for a client task" class="marketing-screenshot" loading="lazy" width="1280" height="950">
+                    <div class="p-3 sm:p-5">
+                        <x-documentation.demo file="type-client-project-and-track-time" :label="__('Watch: Start and stop a timer')" :alt="__('Type a client and project name, create both, then start and stop the timer.')" height="672" />
+                    </div>
                     <figcaption class="p-6">
                         <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('Track the task in one click') }}</h3>
                         <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('Start or stop a timer for the client and project you are working on.') }}</p>
                     </figcaption>
                 </figure>
                 <figure class="overflow-hidden rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-lg">
-                    <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="SimpleTimer retainer balances showing hours left and clients over their allowance" class="marketing-screenshot" loading="lazy" width="417" height="395">
+                    <div class="p-3 sm:p-5">
+                        <x-documentation.demo file="check-retainer-balances" :label="__('Watch: Check retainer balances')" :alt="__('Open View all retainers from the Dashboard to see each client’s hours left.')" height="672" />
+                    </div>
                     <figcaption class="p-6">
                         <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('Know what’s left before saying yes') }}</h3>
                         <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('If a client has 2 hours left and the next task needs 3, you can ask for approval for the extra hour or agree to move the task to next month.') }}</p>

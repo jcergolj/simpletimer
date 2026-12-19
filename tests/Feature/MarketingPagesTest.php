@@ -145,10 +145,17 @@ final class MarketingPagesTest extends TestCase
     {
         $response = $this->get(route($routeName));
 
-        $response->assertOk()
-            ->assertSee('screenshots/running-timer.png', false)
-            ->assertSee('screenshots/workspace-retainers.webp', false)
-            ->assertSee('screenshots/reports.png', false);
+        $response->assertOk()->assertSee('screenshots/reports.png', false);
+
+        if (in_array($routeName, ['marketing.time-tracker-for-freelancers', 'marketing.time-tracker-for-virtual-assistants'], true)) {
+            $response->assertSee('demos/type-client-project-and-track-time.mp4', false)
+                ->assertSee('demos/check-retainer-balances.mp4', false);
+
+            return;
+        }
+
+        $response->assertSee('screenshots/running-timer.png', false)
+            ->assertSee('screenshots/workspace-retainers.webp', false);
     }
 
     #[Test]
@@ -165,6 +172,8 @@ final class MarketingPagesTest extends TestCase
             ->assertDontSee('<span>Bill</span>', false)
             ->assertSee('Start the timer in one click with your last client and project already selected.')
             ->assertSee('See what to bill and how many prepaid hours are left.')
+            ->assertSee('demos/type-client-project-and-track-time.webp')
+            ->assertSee('demos/type-client-project-and-track-time.mp4')
             ->assertSee('screenshots/running-timer.png?v=2', false)
             ->assertSee('screenshots/reports.png?v=2', false)
             ->assertSee('screenshots/start-tracking-with-new-client.png?v=2', false)
@@ -214,8 +223,6 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('Switch recent clients quickly')
             ->assertSee('Track short tasks accurately')
             ->assertSee('client-ready CSV or PDF reports')
-            ->assertSee('screenshots/running-timer.png', false)
-            ->assertSee('screenshots/retainers-dashboard.webp', false)
             ->assertSee('Know what’s left before saying yes')
             ->assertSee(route('blog.show', 'what-to-say-when-prepaid-hours-run-low'), false)
             ->assertSee('screenshots/reports.png', false)

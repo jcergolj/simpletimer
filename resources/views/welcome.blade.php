@@ -166,7 +166,7 @@
                 </div>
 
                 <div class="min-w-0">
-                    <img src="{{ asset('screenshots/workspace-retainers.webp') }}" alt="SimpleTimer dashboard showing the timer, weekly hours and earnings, recent entries, and retainer balances" class="h-auto w-full rounded-xl border border-[var(--color-border)]" width="1280" height="1020">
+                    <x-documentation.demo file="type-client-project-and-track-time" :label="__('Watch: Start and stop a timer')" :alt="__('Type a client and project name, create both, then start and stop the timer.')" height="672" />
                 </div>
             </div>
         </div>
