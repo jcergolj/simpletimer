@@ -194,6 +194,7 @@
                         <x-icons.play-circle class="h-5 w-5" aria-hidden="true" />
                         {{ __('Watch the demo on YouTube') }}
                     </a>
+                    <a href="{{ route('documentation') }}#first-timer" class="mt-4 block text-sm font-semibold text-[var(--color-primary-hover)] underline underline-offset-4">{{ __('Watch short demos in the guide') }}</a>
                 </div>
             </div>
         </div>

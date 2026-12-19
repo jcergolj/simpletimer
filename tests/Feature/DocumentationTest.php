@@ -53,8 +53,13 @@ final class DocumentationTest extends TestCase
             ->assertSee('Monthly allowance (hours)')
             ->assertSee('Settings → Preferences')
             ->assertSee('Green means above 25% left')
-            ->assertSee('screenshots/start-tracking-with-new-client.png')
-            ->assertSee('screenshots/reports.png');
+            ->assertSee('<video controls playsinline preload="none"', false)
+            ->assertSee('demos/start-and-stop-timer.mp4')
+            ->assertSee('demos/add-client-project-and-start-timer.gif')
+            ->assertSee('demos/start-and-stop-timer.gif')
+            ->assertSee('demos/restart-timer-from-recent-entries.gif')
+            ->assertSee('demos/check-retainer-balances.gif')
+            ->assertSee('demos/filter-and-export-report.gif');
     }
 
     #[Test]
@@ -70,6 +75,8 @@ final class DocumentationTest extends TestCase
             ->assertSee('screenshots/retainers-client.webp')
             ->assertSee('screenshots/retainers-dashboard.webp');
 
-        $this->get(route('home'))->assertSee('href="'.route('documentation').'"', false);
+        $this->get(route('home'))
+            ->assertSee('href="'.route('documentation').'"', false)
+            ->assertSee('href="'.route('documentation').'#first-timer"', false);
     }
 }

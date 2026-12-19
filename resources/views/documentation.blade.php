@@ -38,8 +38,8 @@
                     <li><strong>{{ __('Click Start Timer.') }}</strong></li>
                     <li><strong>{{ __('Click Stop Timer.') }}</strong> {{ __('This saves the time entry.') }}</li>
                 </ol>
-                <img src="{{ asset('screenshots/start-tracking-with-new-client.png?v=2') }}" alt="{{ __('Creating a client from the timer') }}" class="w-full rounded-xl border border-[var(--color-border)]" width="1280" height="805">
-                <img src="{{ asset('screenshots/start-tracking-with-new-project.png?v=2') }}" alt="{{ __('Creating a project from the timer') }}" class="w-full rounded-xl border border-[var(--color-border)]" loading="lazy" width="1280" height="805">
+                <x-documentation.demo file="add-client-project-and-start-timer" :label="__('Watch: Add a client and project, then start a timer')" :alt="__('Create Harbor Studio and its Website updates project on the Dashboard, then click Start Timer.')" height="672" />
+                <x-documentation.demo file="start-and-stop-timer" :label="__('Watch: Start and stop a timer')" :alt="__('Start a timer for a client project, then stop it to save the entry.')" height="672" />
             </x-documentation.chapter>
 
             <x-documentation.chapter id="recent-entries" :title="$chapters['recent-entries']">
@@ -49,7 +49,7 @@
                     <li><strong>{{ __('Edit or Delete') }}</strong> {{ __('lets you correct or remove an entry.') }}</li>
                     <li><strong>{{ __('View all entries') }}</strong> {{ __('opens the full list.') }}</li>
                 </ul>
-                <img src="{{ asset('screenshots/workspace-retainers.webp') }}" alt="{{ __('Dashboard with recent time entries and their actions next to retainer balances') }}" class="w-full rounded-xl border border-[var(--color-border)]" loading="lazy" width="1280" height="1020">
+                <x-documentation.demo file="restart-timer-from-recent-entries" :label="__('Watch: Start again from a recent entry')" :alt="__('Click Start on a recent entry to begin a new session for the same client and project.')" height="672" />
             </x-documentation.chapter>
 
             <x-documentation.chapter id="running-timer" :title="$chapters['running-timer']">
@@ -75,6 +75,7 @@
                 <img src="{{ asset('screenshots/retainers-client.webp') }}" alt="{{ __('Edit Client form with a monthly allowance of 10.5 hours') }}" class="w-full max-w-[574px] rounded-xl border border-[var(--color-border)]" loading="lazy" width="574" height="264">
                 <p><strong>{{ __('Check the balance.') }}</strong> {{ __('See Hours left in Clients or View all retainers on the Dashboard. Green means above 25% left, orange means 25% or less, and red means no hours left or over allowance.') }}</p>
                 <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="{{ __('Dashboard retainer card with red, orange, and green balances') }}" class="w-full max-w-[417px] rounded-xl border border-[var(--color-border)]" loading="lazy" width="417" height="395">
+                <x-documentation.demo file="check-retainer-balances" :label="__('Watch: Check retainer balances')" :alt="__('Open View all retainers from the Dashboard to see each client’s hours left.')" height="672" />
                 <p>{{ __('Only completed time counts. Hours reset monthly with no rollover. Change the reset timezone in Settings → Preferences.') }}</p>
             </x-documentation.chapter>
 
@@ -103,7 +104,7 @@
                     <li><strong>{{ __('Click Export CSV.') }}</strong> {{ __('This downloads the filtered results.') }}</li>
                 </ol>
                 <p>{{ __('To correct a report, edit the time entries it uses and generate it again.') }}</p>
-                <img src="{{ asset('screenshots/reports.png?v=2') }}" alt="{{ __('Report filters, totals, and CSV export') }}" class="w-full rounded-xl border border-[var(--color-border)]" loading="lazy" width="1280" height="1000">
+                <x-documentation.demo file="filter-and-export-report" :label="__('Watch: Filter a report and find Export CSV')" :alt="__('Choose a client and date range, generate the report, and find the Export CSV button.')" height="800" />
             </x-documentation.chapter>
 
             <x-documentation.chapter id="preferences" :title="$chapters['preferences']">
