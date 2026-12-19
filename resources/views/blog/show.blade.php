@@ -1,9 +1,35 @@
+@php
+    $canonical = route('blog.show', $slug);
+    $image = isset($article['image']) ? asset($article['image']) : null;
+    $structuredData = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BlogPosting',
+        'headline' => $article['title'],
+        'description' => $article['description'],
+        'url' => $canonical,
+        'mainEntityOfPage' => $canonical,
+        'inLanguage' => 'en',
+        'publisher' => [
+            '@type' => 'Organization',
+            'name' => 'SimpleTimer',
+            'url' => route('home'),
+        ],
+    ];
+
+    if ($image !== null) {
+        $structuredData['image'] = $image;
+    }
+@endphp
+
 <x-layouts.marketing
     :title="$article['title'].' | SimpleTimer'"
     :description="$article['description']"
-    :canonical="route('blog.show', $slug)"
+    :canonical="$canonical"
+    :image="$image"
     type="article"
 >
+    <script type="application/ld+json">@json($structuredData)</script>
+
     <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
         <a href="{{ route('blog.index') }}" class="text-sm font-semibold text-[var(--color-primary-hover)] underline underline-offset-4">Back to the blog</a>
         <h1 class="mt-6 font-display text-4xl leading-[1.1] tracking-tight sm:text-5xl">{{ $article['title'] }}</h1>

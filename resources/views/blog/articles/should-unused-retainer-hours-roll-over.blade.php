@@ -1,6 +1,6 @@
 <p>Use a no-rollover allowance if the client is paying to reserve time each month. If their work comes in bursts, a small rollover can help, provided you agree on a cap and when those hours expire.</p>
 
-<h2>Compare both policies with the same numbers</h2>
+<h2>No rollover vs. capped rollover: a 10-hour example</h2>
 <p>A client prepays for 10 hours a month and uses 7 hours in June.</p>
 <ul class="list-disc space-y-2 pl-6">
     <li><strong>No rollover:</strong> The 3 unused hours expire at the end of June. July starts with the normal 10 hours.</li>
@@ -13,5 +13,5 @@
 <p>An unpaid overage is different again. If you logged more time than the client prepaid for and haven’t agreed how to charge it, flag it separately and resolve it with the client. Don’t automatically deduct it from next month’s balance or treat it as approved for invoicing.</p>
 
 <h2>Track any carryover separately</h2>
-<p>SimpleTimer’s monthly retainers reset without rollover. If your agreement allows a carryover, keep the credit and its expiry in a spreadsheet alongside your time report. Don’t increase the recurring allowance just to add one month’s credit.</p>
+<p>SimpleTimer’s monthly retainers reset without rollover. If your agreement allows a carryover, keep the credit and its expiry in a spreadsheet alongside your time report. Follow the <a href="{{ route('blog.show', 'track-prepaid-hours-across-projects') }}#spreadsheet" class="underline underline-offset-4">spreadsheet workflow for prepaid hours</a> to reconcile the credit with work logged across projects.</p>
 <p>Do you let unused hours expire or carry a few forward? <a href="{{ route('home') }}#contact" class="underline underline-offset-4">Share your current policy</a>.</p>

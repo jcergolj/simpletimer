@@ -1,4 +1,4 @@
-@props(['title', 'description', 'canonical', 'type' => 'website'])
+@props(['title', 'description', 'canonical', 'type' => 'website', 'image' => null])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -11,7 +11,7 @@
 
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
-    <meta property="og:image" content="{{ asset('screenshots/workspace-retainers.webp') }}">
+    <meta property="og:image" content="{{ $image ?? asset('screenshots/workspace-retainers.webp') }}">
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:type" content="{{ $type }}">
     <meta name="twitter:card" content="summary_large_image">

@@ -11,7 +11,7 @@
     <figcaption class="mt-3 text-sm">Check the exact hours left before you estimate the cost of the next request.</figcaption>
 </figure>
 
-<h2>Copy this email</h2>
+<h2>Copy this email: ask the client to approve extra hours</h2>
 <blockquote class="space-y-3 rounded-lg border-l-4 border-[var(--color-primary)] bg-white p-4 text-base">
     <p><strong>Subject: Approval for the next update</strong></p>
     <p>Hi Alex,</p>
