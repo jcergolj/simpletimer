@@ -26,26 +26,8 @@
                 </div>
                 <p class="mt-3 text-sm text-[var(--color-text-muted)] sm:mt-4">{{ __('60-day trial. Then €59/year for the managed version.') }}</p>
             </div>
-            <div class="lg:col-span-5">
-                <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5 shadow-sm">
-                    <div class="mb-4 flex items-center justify-between border-b border-[var(--color-border-light)] pb-4">
-                        <span class="font-display text-lg text-[var(--color-text)]">{{ __('Today') }}</span>
-                        <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">{{ __('Tracking') }}</span>
-                    </div>
-                    <div class="space-y-3">
-                        @foreach ([['Northstar VA support', 'Inbox and calendar', '01:18:42'], ['Mira Studio', 'Content scheduling', '00:42:16'], ['Oak & Pine', 'Weekly admin', '00:27:09']] as $entry)
-                            <div class="rounded-2xl bg-[var(--color-bg)] p-4">
-                                <div class="flex items-center justify-between gap-4">
-                                    <div>
-                                        <p class="font-semibold text-[var(--color-text)]">{{ $entry[0] }}</p>
-                                        <p class="mt-1 text-sm text-[var(--color-text-secondary)]">{{ $entry[1] }}</p>
-                                    </div>
-                                    <span class="font-mono text-sm text-[var(--color-primary)]">{{ $entry[2] }}</span>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
+            <div class="min-w-0 lg:col-span-5">
+                <x-documentation.demo file="restart-timer-from-recent-entries" :label="__('Watch: Start again from a recent entry')" :alt="__('Click Start on a recent entry to begin a new session for the same client and project.')" height="672" />
             </div>
         </div>
     </section>

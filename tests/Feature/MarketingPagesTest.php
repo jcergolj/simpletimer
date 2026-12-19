@@ -222,6 +222,8 @@ final class MarketingPagesTest extends TestCase
 
         $response->assertOk()
             ->assertSee('Switch between clients, log quick tasks, and see how many prepaid hours are left.')
+            ->assertSee('demos/restart-timer-from-recent-entries.mp4', false)
+            ->assertSee('demos/restart-timer-from-recent-entries.gif', false)
             ->assertSee('Switch recent clients quickly')
             ->assertSee('Track short tasks accurately')
             ->assertSee('client-ready CSV or PDF reports')
