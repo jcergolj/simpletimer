@@ -126,17 +126,17 @@
 
                     <div class="space-y-3">
                         <p class="text-xl font-medium text-[var(--color-text)]">
-                            {{ __('One click. Your client and project already selected.') }}
+                            {{ __('Start the timer in one click with your last client and project already selected.') }}
                         </p>
                         <p class="text-lg text-[var(--color-text-secondary)] leading-relaxed">
-                            {{ __('Track client work, review your hours and billable totals, and export a report for your invoicing tool.') }}
+                            {{ __('See what to bill and how many prepaid hours are left.') }}
                         </p>
                     </div>
 
                     <div class="space-y-1">
                         <p class="font-semibold text-[var(--color-text)]">{{ __('An app that tracks time, not you.') }}</p>
                         <p class="text-base text-[var(--color-text-muted)]">
-                            {{ __('No screenshots, activity scores or mouse tracking.') }}
+                            {{ __('No screenshots, activity scores, or mouse tracking.') }}
                         </p>
                     </div>
 
