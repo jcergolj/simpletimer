@@ -49,7 +49,7 @@
                     <li><strong>{{ __('Edit or Delete') }}</strong> {{ __('lets you correct or remove an entry.') }}</li>
                     <li><strong>{{ __('View all entries') }}</strong> {{ __('opens the full list.') }}</li>
                 </ul>
-                <img src="{{ asset('screenshots/dashboard.png?v=2') }}" alt="{{ __('Dashboard with recent time entries and their actions') }}" class="w-full rounded-xl border border-[var(--color-border)]" loading="lazy" width="1280" height="805">
+                <img src="{{ asset('screenshots/workspace-retainers.webp') }}" alt="{{ __('Dashboard with recent time entries and their actions next to retainer balances') }}" class="w-full rounded-xl border border-[var(--color-border)]" loading="lazy" width="1280" height="1020">
             </x-documentation.chapter>
 
             <x-documentation.chapter id="running-timer" :title="$chapters['running-timer']">

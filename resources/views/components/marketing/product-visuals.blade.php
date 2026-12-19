@@ -20,11 +20,11 @@
             </figure>
             <figure class="overflow-hidden rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-lg">
                 <div class="bg-[var(--color-surface-raised)] p-3 sm:p-5">
-                    <img src="{{ asset('screenshots/dashboard.png?v=2') }}" alt="SimpleTimer dashboard" class="block h-auto w-full rounded-xl shadow-sm" loading="lazy" width="1280" height="805">
+                    <img src="{{ asset('screenshots/workspace-retainers.webp') }}" alt="SimpleTimer dashboard with the timer, weekly totals, recent entries, and retainer balances" class="block h-auto w-full rounded-xl shadow-sm" loading="lazy" width="1280" height="1020">
                 </div>
                 <figcaption class="p-6">
                     <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('Review the day at a glance') }}</h3>
-                    <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('See recent entries, clients, projects, and totals in one place.') }}</p>
+                    <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('See recent entries, weekly totals, and hours left on monthly retainers in one place.') }}</p>
                 </figcaption>
             </figure>
         </div>

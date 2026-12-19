@@ -10,7 +10,7 @@
     {{-- Open Graph --}}
     <meta property="og:title" content="Time Tracking App for Freelancers | SimpleTimer">
     <meta property="og:description" content="For freelancers and consultants who bill by the hour. Track client work, review billable totals, and export reports for your invoicing tool.">
-    <meta property="og:image" content="{{ asset('screenshots/workspace-dashboard.webp') }}">
+    <meta property="og:image" content="{{ asset('screenshots/workspace-retainers.webp') }}">
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:type" content="website">
 
@@ -18,7 +18,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Time Tracking App for Freelancers | SimpleTimer">
     <meta name="twitter:description" content="For freelancers and consultants who bill by the hour. Track client work, review billable totals, and export reports for your invoicing tool.">
-    <meta name="twitter:image" content="{{ asset('screenshots/workspace-dashboard.webp') }}">
+    <meta name="twitter:image" content="{{ asset('screenshots/workspace-retainers.webp') }}">
 
     {{-- Structured Data --}}
     <script type="application/ld+json">
@@ -166,7 +166,7 @@
                 </div>
 
                 <div class="min-w-0">
-                    <img src="{{ asset('screenshots/workspace-dashboard.webp') }}" alt="SimpleTimer dashboard with a running timer, weekly hours and earnings, and recent entries" class="h-auto w-full rounded-xl border border-[var(--color-border)]" width="1280" height="805">
+                    <img src="{{ asset('screenshots/workspace-retainers.webp') }}" alt="SimpleTimer dashboard showing the timer, weekly hours and earnings, recent entries, and retainer balances" class="h-auto w-full rounded-xl border border-[var(--color-border)]" width="1280" height="1020">
                 </div>
             </div>
         </div>
@@ -184,7 +184,7 @@
                 </p>
             </div>
             <div class="card grid items-center gap-5 p-4 sm:grid-cols-2 sm:p-6">
-                <img src="{{ asset('screenshots/workspace-dashboard.webp') }}" alt="" class="h-auto w-full rounded-lg border border-[var(--color-border)]" width="1280" height="805" loading="lazy">
+                <img src="{{ asset('screenshots/workspace-retainers.webp') }}" alt="" class="h-auto w-full rounded-lg border border-[var(--color-border)]" width="1280" height="1020" loading="lazy">
                 <div>
                     <h3 class="text-lg font-semibold">{{ __('SimpleTimer in 30 seconds') }}</h3>
                     <p class="mt-1 mb-4 text-sm text-[var(--color-text-secondary)]">

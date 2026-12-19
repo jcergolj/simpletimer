@@ -68,7 +68,7 @@
                 @foreach ([
                     ['01', 'Switch recent clients quickly', 'Keep active clients and projects close at hand, so a quick change of task does not become a memory test.'],
                     ['02', 'Track short tasks accurately', 'Start and stop focused work, or add time manually when a small task is already finished.'],
-                    ['03', 'Use the right rate for each client', 'Set client- or project-specific hourly rates so your totals reflect the agreement you actually made.'],
+                    ['03', 'Keep prepaid hours in view', 'Give each client a monthly allowance so inbox work, scheduling, and website updates can all count toward the same balance.'],
                     ['04', 'Send a useful report', 'Filter your work and export client-ready CSV or PDF reports for the next review or billing step.'],
                 ] as $feature)
                     <article class="rounded-2xl border-2 border-[var(--color-border-light)] bg-[var(--color-bg)] p-7">
@@ -85,8 +85,8 @@
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
             <div class="mx-auto max-w-3xl text-center">
                 <p class="text-sm font-semibold uppercase tracking-wider text-[var(--color-primary)]">{{ __('See the workflow') }}</p>
-                <h2 class="mt-3 text-3xl font-display text-[var(--color-text)] sm:text-4xl">{{ __('Start a timer, switch work, send the report') }}</h2>
-                <p class="mt-4 text-lg leading-relaxed text-[var(--color-text-secondary)]">{{ __('The interface stays focused: choose the client, track the task, and review the totals when the work is done.') }}</p>
+                <h2 class="mt-3 text-3xl font-display text-[var(--color-text)] sm:text-4xl">{{ __('Track the task, check the balance, share the work') }}</h2>
+                <p class="mt-4 text-lg leading-relaxed text-[var(--color-text-secondary)]">{{ __('Log work by client and project, then see who is running low before you take on the next request.') }}</p>
             </div>
 
             <div class="mt-12 grid gap-8 lg:grid-cols-2">
@@ -98,10 +98,11 @@
                     </figcaption>
                 </figure>
                 <figure class="overflow-hidden rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-lg">
-                    <img src="{{ asset('screenshots/dashboard.png?v=2') }}" alt="SimpleTimer dashboard with client time totals" class="marketing-screenshot" loading="lazy" width="1280" height="805">
+                    <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="SimpleTimer retainer balances showing hours left and clients over their allowance" class="marketing-screenshot" loading="lazy" width="700" height="450">
                     <figcaption class="p-6">
-                        <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('See where the day went') }}</h3>
-                        <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('Review recent entries and client totals without rebuilding your day from memory.') }}</p>
+                        <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('Know what’s left before saying yes') }}</h3>
+                        <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('If a client has 2 hours left and the next task needs 3, you can ask for approval for the extra hour or agree to move the task to next month.') }}</p>
+                        <a href="{{ route('blog.show', 'what-to-say-when-prepaid-hours-run-low') }}" class="mt-3 inline-block font-semibold underline underline-offset-4">{{ __('See a copyable client email') }}</a>
                     </figcaption>
                 </figure>
             </div>
@@ -161,7 +162,7 @@
                 </div>
                 <div class="rounded-2xl bg-orange-50 p-7">
                     <h3 class="text-xl font-display text-orange-900">{{ __('Not trying to be...') }}</h3>
-                    <p class="mt-4 leading-relaxed text-orange-900">{{ __('SimpleTimer is for tracking and reporting time. It does not replace your invoicing, CRM, or retainer-management workflow.') }}</p>
+                    <p class="mt-4 leading-relaxed text-orange-900">{{ __('SimpleTimer tracks time and prepaid balances. It does not manage invoices, client relationships, payments, or approvals.') }}</p>
                 </div>
             </div>
         </div>

@@ -147,7 +147,7 @@ final class MarketingPagesTest extends TestCase
 
         $response->assertOk()
             ->assertSee('screenshots/running-timer.png', false)
-            ->assertSee('screenshots/dashboard.png', false)
+            ->assertSee('screenshots/workspace-retainers.webp', false)
             ->assertSee('screenshots/reports.png', false);
     }
 
@@ -214,14 +214,16 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('Track short tasks accurately')
             ->assertSee('client-ready CSV or PDF reports')
             ->assertSee('screenshots/running-timer.png', false)
-            ->assertSee('screenshots/dashboard.png', false)
+            ->assertSee('screenshots/retainers-dashboard.webp', false)
+            ->assertSee('Know what’s left before saying yes')
+            ->assertSee(route('blog.show', 'what-to-say-when-prepaid-hours-run-low'), false)
             ->assertSee('screenshots/reports.png', false)
             ->assertSee('Watch the 30-second demo')
             ->assertSee('€59')
             ->assertSee('60-day trial')
             ->assertSee('data-landing-event="va-trial-start"', false)
             ->assertSee('utm_campaign=va_landing', false)
-            ->assertSee('does not replace your invoicing, CRM, or retainer-management workflow');
+            ->assertSee('does not manage invoices, client relationships, payments, or approvals');
     }
 
     #[Test]
