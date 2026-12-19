@@ -174,8 +174,8 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('See what to bill and how many prepaid hours are left.')
             ->assertSee('demos/type-client-project-and-track-time.webp')
             ->assertSee('demos/type-client-project-and-track-time.mp4')
-            ->assertSee('screenshots/running-timer.png?v=2', false)
-            ->assertSee('screenshots/reports.png?v=2', false)
+            ->assertSee('demos/start-and-stop-timer.mp4', false)
+            ->assertSee('demos/filter-and-export-report.mp4', false)
             ->assertSee('screenshots/start-tracking-with-new-client.png?v=2', false)
             ->assertSee('An app that tracks time, not you.')
             ->assertDontSee('developers');

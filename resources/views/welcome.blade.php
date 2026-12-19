@@ -300,9 +300,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20">
                 <!-- Feature 1: Track Time Instantly -->
                 <div class="space-y-6">
-                    <div class="screenshot-container relative mb-6">
-                        <img src="{{ asset('screenshots/running-timer.png?v=2') }}" alt="Running timer with keyboard shortcuts" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="950">
-                    </div>
+                    <x-documentation.demo file="start-and-stop-timer" :label="__('Watch: Start and stop a timer')" :alt="__('Start a timer for a client project, then stop it to save the entry.')" height="672" />
                     <div class="inline-flex items-center gap-2 bg-[var(--color-primary-light)] text-[var(--color-primary)] px-4 py-2 rounded-full text-sm font-semibold">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -330,9 +328,7 @@
 
                 <!-- Feature 2: Reports That Get You Paid -->
                 <div class="space-y-6">
-                    <div class="screenshot-container relative mb-6">
-                        <img src="{{ asset('screenshots/reports.png?v=2') }}" alt="CSV reports showing per-client totals" class="marketing-screenshot relative z-10" loading="lazy" width="1280" height="1000">
-                    </div>
+                    <x-documentation.demo file="filter-and-export-report" :label="__('Watch: Filter a report and find Export CSV')" :alt="__('Choose a client and date range, generate the report, and find the Export CSV button.')" height="800" />
                     <div class="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
