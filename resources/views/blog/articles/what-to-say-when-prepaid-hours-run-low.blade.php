@@ -6,7 +6,7 @@
 
 <figure class="rounded-xl border border-[var(--color-border)] bg-white p-3 sm:p-4">
     <a href="{{ asset('screenshots/retainers-dashboard.webp') }}" class="block cursor-zoom-in rounded-lg" aria-label="View the full-size retainer dashboard screenshot">
-        <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="SimpleTimer retainer card showing a low balance alongside a balance already over allowance" class="block h-auto w-full rounded-lg" loading="lazy" width="700" height="450">
+        <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="SimpleTimer retainer card showing a low balance alongside a balance already over allowance" class="block h-auto w-full rounded-lg" loading="lazy" width="417" height="395">
     </a>
     <figcaption class="mt-3 text-sm">Check the exact hours left before you estimate the cost of the next request.</figcaption>
 </figure>

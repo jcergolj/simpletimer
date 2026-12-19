@@ -98,7 +98,7 @@
                     </figcaption>
                 </figure>
                 <figure class="overflow-hidden rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-lg">
-                    <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="SimpleTimer retainer balances showing hours left and clients over their allowance" class="marketing-screenshot" loading="lazy" width="700" height="450">
+                    <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="SimpleTimer retainer balances showing hours left and clients over their allowance" class="marketing-screenshot" loading="lazy" width="417" height="395">
                     <figcaption class="p-6">
                         <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('Know what’s left before saying yes') }}</h3>
                         <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('If a client has 2 hours left and the next task needs 3, you can ask for approval for the extra hour or agree to move the task to next month.') }}</p>

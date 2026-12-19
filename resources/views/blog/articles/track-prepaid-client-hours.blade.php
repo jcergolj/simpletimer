@@ -9,7 +9,7 @@
 
 <figure class="rounded-xl border border-[var(--color-border)] bg-white p-3 sm:p-4">
     <a href="{{ asset('screenshots/retainers-dashboard.webp') }}" class="block cursor-zoom-in rounded-lg" aria-label="View the full-size retainer dashboard screenshot">
-        <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="Dashboard retainer balances showing hours used, time left, and upcoming reset dates" class="block h-auto w-full rounded-lg" loading="lazy" width="700" height="450">
+        <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="Dashboard retainer balances showing hours used, time left, and upcoming reset dates" class="block h-auto w-full rounded-lg" loading="lazy" width="417" height="395">
     </a>
     <figcaption class="mt-3 text-sm">
         The Dashboard shows up to three of the lowest balances. Select View all retainers for the full list.

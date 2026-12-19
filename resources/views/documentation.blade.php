@@ -72,9 +72,9 @@
 
             <x-documentation.chapter id="retainers" :title="$chapters['retainers']">
                 <p><strong>{{ __('Set an allowance.') }}</strong> {{ __('On New Client or Edit Client, enter Monthly allowance (hours). Use 10.5 for 10h 30m, or leave it blank for no retainer.') }}</p>
-                <img src="{{ asset('screenshots/retainers-client.webp') }}" alt="{{ __('Edit Client form with a monthly allowance of 10.5 hours') }}" class="w-full rounded-xl border border-[var(--color-border)]" loading="lazy" width="760" height="610">
+                <img src="{{ asset('screenshots/retainers-client.webp') }}" alt="{{ __('Edit Client form with a monthly allowance of 10.5 hours') }}" class="w-full max-w-[574px] rounded-xl border border-[var(--color-border)]" loading="lazy" width="574" height="264">
                 <p><strong>{{ __('Check the balance.') }}</strong> {{ __('See Hours left in Clients or View all retainers on the Dashboard. Green means above 25% left, orange means 25% or less, and red means no hours left or over allowance.') }}</p>
-                <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="{{ __('Dashboard retainer card with red, orange, and green balances') }}" class="w-full rounded-xl border border-[var(--color-border)]" loading="lazy" width="700" height="450">
+                <img src="{{ asset('screenshots/retainers-dashboard.webp') }}" alt="{{ __('Dashboard retainer card with red, orange, and green balances') }}" class="w-full max-w-[417px] rounded-xl border border-[var(--color-border)]" loading="lazy" width="417" height="395">
                 <p>{{ __('Only completed time counts. Hours reset monthly with no rollover. Change the reset timezone in Settings → Preferences.') }}</p>
             </x-documentation.chapter>
 

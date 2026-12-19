@@ -5,7 +5,7 @@
 
 <figure class="rounded-xl border border-[var(--color-border)] bg-white p-3 sm:p-4">
     <a href="{{ asset('screenshots/retainers-client.webp') }}" class="block cursor-zoom-in rounded-lg" aria-label="View the full-size client allowance screenshot">
-        <img src="{{ asset('screenshots/retainers-client.webp') }}" alt="Edit Client in SimpleTimer showing a 10.5-hour monthly allowance" class="block h-auto w-full rounded-lg" loading="lazy" width="760" height="610">
+        <img src="{{ asset('screenshots/retainers-client.webp') }}" alt="Edit Client in SimpleTimer showing a 10.5-hour monthly allowance" class="block h-auto w-full rounded-lg" loading="lazy" width="574" height="264">
     </a>
     <figcaption class="mt-3 text-sm">Set the allowance once on the client and keep logging time to individual projects.</figcaption>
 </figure>
