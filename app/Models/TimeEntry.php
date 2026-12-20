@@ -225,7 +225,7 @@ class TimeEntry extends Model
 
     public function calculateBillableEarnings(int $overageSeconds = 0): ?Money
     {
-        if ($this->retainerClient() === null) {
+        if (! $this->retainerClient() instanceof Client) {
             return $this->calculateEarnings();
         }
 
@@ -234,7 +234,7 @@ class TimeEntry extends Model
 
     public function billableHourlyRate(int $overageSeconds = 0): ?Money
     {
-        return $this->retainerClient() === null || $overageSeconds > 0 ? $this->getEffectiveHourlyRate() : null;
+        return ! $this->retainerClient() instanceof Client || $overageSeconds > 0 ? $this->getEffectiveHourlyRate() : null;
     }
 
     public function calculateEarnings(): ?Money
