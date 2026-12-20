@@ -16,7 +16,10 @@ abstract class SaveClientRequest extends AppFormRequest
             'name' => ['required', 'string', 'max:255'],
             'hourly_rate.amount' => ['nullable', 'numeric', 'min:0', 'max:100000000'],
             'hourly_rate.currency' => ['required_with:hourly_rate.amount', 'string', Rule::enum(Currency::class)],
-            'monthly_retainer_hours' => ['sometimes', 'nullable', 'numeric', 'decimal:0,2', 'min:0.01', 'max:999999.99'],
+            'monthly_retainer_hours' => [
+                Rule::requiredIf(fn (): bool => $this->boolean('bill_retainer_overage')),
+                'nullable', 'numeric', 'decimal:0,2', 'min:0.01', 'max:999999.99',
+            ],
             'bill_retainer_overage' => ['sometimes', 'boolean'],
         ];
     }
@@ -25,6 +28,8 @@ abstract class SaveClientRequest extends AppFormRequest
     {
         return [
             'monthly_retainer_hours.decimal' => __('Enter the monthly allowance with at most two decimal places.'),
+            'monthly_retainer_hours.required' => __('Enter a monthly allowance to bill overage.'),
+            'monthly_retainer_hours.min' => __('Enter a monthly allowance of at least 0.01 hours.'),
         ];
     }
 

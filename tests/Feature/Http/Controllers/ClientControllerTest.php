@@ -31,7 +31,7 @@ final class ClientControllerTest extends TestCase
 
         $this->get(route('clients.create'))->assertOk()
             ->assertSee('<html', false)
-            ->assertSee('Monthly allowance (hours)')
+            ->assertSeeInOrder(['Retainer settings', 'Monthly allowance (hours)', 'Bill overage at the hourly rate'])
             ->assertSee('Leave blank if this client doesn’t have a monthly retainer.');
 
         $this->withHeaders(['Accept' => 'text/vnd.turbo-stream.html', 'Turbo-Frame' => 'client-create-form']);
@@ -57,6 +57,21 @@ final class ClientControllerTest extends TestCase
         $this->flushHeaders();
 
         $this->get(route('retainers.index'))->assertSee('0h of 10h 30m used');
+    }
+
+    #[Test]
+    public function overage_billing_requires_a_positive_monthly_allowance(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        foreach ([[], ['monthly_retainer_hours' => null], ['monthly_retainer_hours' => 0]] as $allowance) {
+            $this->postJson(route('clients.store'), [
+                'name' => 'Acme Studio',
+                'bill_retainer_overage' => '1',
+                ...$allowance,
+            ])->assertUnprocessable()
+                ->assertJsonValidationErrors('monthly_retainer_hours');
+        }
     }
 
     #[Test]
