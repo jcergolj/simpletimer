@@ -265,7 +265,11 @@ Reports page lets you filter by date, client, or project and export to CSV. Set 
 
 ### Monthly Retainers
 
-Set **Monthly allowance (hours)** when adding or editing a client (`10.5` means 10h 30m). Leave it blank for no retainer. Find hours left in **Clients** or open the full overview from the Dashboard. Completed time counts toward the allowance, which resets each month without rollover. Set the timezone in **Settings → Preferences**.
+From **Clients**, select **Add Client** or **Edit** an existing client. Under **Retainer settings**, enter **Monthly allowance (hours)** (`10.5` means 10h 30m) and save. Leave it blank for no retainer. An existing client keeps their projects and entries, and any completed work this month counts toward the allowance.
+
+Reports and CSV exports include all tracked hours but exclude hours covered by the allowance from earnings. Enable **Bill overage at the hourly rate** to bill only extra time at the applicable rate. This is off by default and requires a positive monthly allowance. Reports use the client's current settings for past months too.
+
+Find hours left in **Clients** or open the full overview from the Dashboard. The allowance resets each month without rollover. Set the timezone in **Settings → Preferences**.
 
 ### Environment Variables
 

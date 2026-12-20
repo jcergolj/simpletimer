@@ -72,7 +72,10 @@ final class DocumentationTest extends TestCase
             ->assertSee('id="retainers"', false)
             ->assertSee('Monthly allowance (hours)')
             ->assertSee('Settings → Preferences')
-            ->assertSee('screenshots/retainers-client.webp')
+            ->assertSee('Retainer settings')
+            ->assertSee('Bill overage at the hourly rate')
+            ->assertSee('demos/add-client-retainer.gif')
+            ->assertSee('demos/convert-client-to-retainer.gif')
             ->assertSee('screenshots/retainers-dashboard.webp');
 
         $this->get(route('home'))

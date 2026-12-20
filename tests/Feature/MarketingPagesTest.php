@@ -274,6 +274,8 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('"@type":"BlogPosting"', false)
             ->assertSee('demos/check-retainer-balances.mp4', false)
             ->assertSee('demos/check-retainer-balances.gif', false)
+            ->assertSee('Switch an existing client to a monthly retainer')
+            ->assertSee('demos/convert-client-to-retainer.gif', false)
             ->assertSee('You’ve used 8 hours, so they have 2 left.')
             ->assertSee('href="'.route('marketing.time-tracker-for-virtual-assistants').'"', false)
             ->assertSee('See where your client hours went.')

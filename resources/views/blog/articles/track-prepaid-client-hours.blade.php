@@ -14,6 +14,11 @@
 <p>The Dashboard shows up to three of the lowest balances. Select <strong>View all retainers</strong> for the full list.</p>
 <x-documentation.demo file="check-retainer-balances" label="Watch: Check retainer balances" alt="Open View all retainers from the Dashboard to see each client’s hours left." height="672" />
 
+<h2>Switch an existing client to a monthly retainer</h2>
+<p>Open <strong>Clients</strong>, select <strong>Edit</strong> next to the client, then enter their monthly allowance under <strong>Retainer settings</strong>. Save the existing client so their projects and time entries stay together. Work already completed this month counts toward the allowance, so check the remaining balance after saving.</p>
+<p>If the agreement allows you to charge for extra time, select <strong>Bill overage at the hourly rate</strong>. For a client with 10 hours included and 12 hours worked, the report shows all 12 hours, but only 2 contribute to hourly earnings. Reports use the current retainer settings even for past months, so export any historical billing reports you need before switching.</p>
+<x-documentation.demo file="convert-client-to-retainer" label="Watch: Convert an existing client to a retainer" alt="Edit an existing client to set a monthly allowance and opt in to overage billing." height="760" />
+
 <h2>Send a balance the client can act on</h2>
 <p>Once a week, check the client’s <strong>Hours left</strong> in SimpleTimer. If your agreement uses a custom period, excludes some work, or carries hours forward, use a report for the agreed period and reconcile the balance separately. See the <a href="{{ route('documentation') }}#retainers" class="underline underline-offset-4">monthly retainer setup guide</a> for how allowances reset.</p>
 <p>Include a recommendation with the number: “You have 3h 15m left. I estimate the next request will take 4h. Should I spend the remaining time on the first part, or would you like to approve another hour?” Get that decision before doing the extra work.</p>
