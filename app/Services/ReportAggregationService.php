@@ -7,10 +7,11 @@ use Illuminate\Support\Collection;
 
 class ReportAggregationService
 {
-    public function calculateEarningsByCurrency(Collection $timeEntries): Collection
+    /** @param array<int, int> $overageByEntry */
+    public function calculateEarningsByCurrency(Collection $timeEntries, array $overageByEntry): Collection
     {
         return $timeEntries
-            ->map(fn ($entry) => $entry->calculateEarnings())
+            ->map(fn ($entry) => $entry->calculateBillableEarnings($overageByEntry[$entry->id] ?? 0))
             ->filter()
             ->groupBy(fn ($earnings) => $earnings->currency->value)
             ->map(function ($currencyEarnings) {
@@ -21,11 +22,12 @@ class ReportAggregationService
             });
     }
 
-    public function calculateProjectTotals(Collection $timeEntries): Collection
+    /** @param array<int, int> $overageByEntry */
+    public function calculateProjectTotals(Collection $timeEntries, array $overageByEntry): Collection
     {
         return $timeEntries
             ->groupBy('project_id')
-            ->map(function ($entries) {
+            ->map(function ($entries) use ($overageByEntry) {
                 $firstEntry = $entries->first();
                 $project = $firstEntry->project;
 
@@ -35,21 +37,10 @@ class ReportAggregationService
 
                 $hours = $entries->sum('duration') / 3600;
 
-                $projectEarningsByCurrency = $entries
-                    ->map(fn ($entry) => $entry->calculateEarnings())
-                    ->filter()
-                    ->groupBy(fn ($earnings) => $earnings->currency->value)
-                    ->map(function ($currencyEarnings) {
-                        $currency = $currencyEarnings->first()->currency;
-                        $totalAmount = $currencyEarnings->sum('amount');
-
-                        return new Money($totalAmount, $currency);
-                    });
-
                 return [
                     'project' => $project,
                     'hours' => $hours,
-                    'earningsByCurrency' => $projectEarningsByCurrency,
+                    'earningsByCurrency' => $this->calculateEarningsByCurrency($entries, $overageByEntry),
                     'entry_count' => $entries->count(),
                 ];
             })

@@ -8,11 +8,13 @@ use Illuminate\Support\Collection;
 
 class CsvExportService
 {
+    /** @param array<int, int> $overageByEntry */
     public function generateTimeEntryCsv(
         Collection $timeEntries,
         Collection $earningsByCurrency,
         float $totalHours,
-        Collection $projectTotals
+        Collection $projectTotals,
+        array $overageByEntry = [],
     ): string {
         $stream = fopen('php://temp', 'r+');
 
@@ -29,7 +31,9 @@ class CsvExportService
         ]);
 
         foreach ($timeEntries as $entry) {
-            $earnings = $entry->calculateEarnings();
+            $overage = $overageByEntry[$entry->id] ?? 0;
+            $earnings = $entry->calculateBillableEarnings($overage);
+            $hourlyRate = $entry->billableHourlyRate($overage);
 
             $this->writeRow($stream, [
                 $entry->start_time->format('Y-m-d'),
@@ -39,7 +43,7 @@ class CsvExportService
                 $entry->client instanceof Client ? $entry->client->name : '',
                 $entry->project instanceof Project ? $entry->project->name : '',
                 $entry->notes ?? '',
-                $entry->getEffectiveHourlyRate()?->formattedForCsv() ?? '',
+                $hourlyRate?->formattedForCsv() ?? '',
                 $earnings?->formattedForCsv() ?? '',
             ]);
         }

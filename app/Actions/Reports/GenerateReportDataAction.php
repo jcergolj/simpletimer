@@ -5,13 +5,15 @@ namespace App\Actions\Reports;
 use App\Http\Requests\ReportFilterRequest;
 use App\Models\TimeEntry;
 use App\Services\ReportAggregationService;
+use App\Services\RetainerBalances;
 use App\ValueObjects\DateRangeFilter;
 use App\ValueObjects\ReportData;
 
 class GenerateReportDataAction
 {
     public function __construct(
-        protected ReportAggregationService $aggregationService
+        protected ReportAggregationService $aggregationService,
+        protected RetainerBalances $retainerBalances,
     ) {}
 
     public function execute(ReportFilterRequest $request): ReportData
@@ -23,17 +25,19 @@ class GenerateReportDataAction
         );
 
         $timeEntries = $this->buildQuery($request, $dateFilter)->get();
+        $overageByEntry = $this->retainerBalances->billableOverageByEntry($timeEntries, $request->user()->retainerTimezone());
 
         $totalHours = $this->aggregationService->calculateTotalHours($timeEntries);
-        $earningsByCurrency = $this->aggregationService->calculateEarningsByCurrency($timeEntries);
-        $projectTotals = $this->aggregationService->calculateProjectTotals($timeEntries);
+        $earningsByCurrency = $this->aggregationService->calculateEarningsByCurrency($timeEntries, $overageByEntry);
+        $projectTotals = $this->aggregationService->calculateProjectTotals($timeEntries, $overageByEntry);
 
         return new ReportData(
             timeEntries: $timeEntries,
             totalHours: $totalHours,
             earningsByCurrency: $earningsByCurrency,
             projectTotals: $projectTotals,
-            dateFilter: $dateFilter
+            dateFilter: $dateFilter,
+            overageByEntry: $overageByEntry,
         );
     }
 

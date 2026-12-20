@@ -52,14 +52,83 @@ class RetainerBalances
 
         $monthStart = CarbonImmutable::now($timezone)->startOfMonth();
         $nextReset = $monthStart->addMonth()->startOfMonth();
+        $usedByClient = [];
+        foreach ($this->entriesForPeriod($clients->pluck('id')->all(), $monthStart, $nextReset)->cursor() as $entry) {
+            $clientId = (int) $entry->getAttribute('retainer_client_id');
+            $usedByClient[$clientId] = ($usedByClient[$clientId] ?? 0) + $this->secondsInMonth($entry, $monthStart, $nextReset);
+        }
+
+        return $clients->map(fn (Client $client): RetainerBalance => new RetainerBalance(
+            $client,
+            (int) round((float) $client->monthly_retainer_hours * 3600),
+            $usedByClient[$client->id] ?? 0,
+            $nextReset,
+        ));
+    }
+
+    /**
+     * @param  Collection<int, TimeEntry>  $entries
+     * @return array<int, int>
+     */
+    public function billableOverageByEntry(Collection $entries, string $timezone): array
+    {
+        $months = [];
+        $allowances = [];
+        foreach ($entries as $entry) {
+            $client = $entry->retainerClient();
+            if ($client === null || ! $client->bill_retainer_overage) {
+                continue;
+            }
+
+            $allowances[$client->id] = (int) round((float) $client->monthly_retainer_hours * 3600);
+            $start = $this->entryStartTimestamp($entry);
+            $end = $entry->retainer_end_timestamp ?? $this->legacyEndTimestamp($entry);
+            $month = CarbonImmutable::createFromTimestamp($start, $timezone)->startOfMonth();
+            do {
+                $months[$month->getTimestamp()][$client->id][$entry->id] = true;
+                $month = $month->addMonth()->startOfMonth();
+            } while ($month->getTimestamp() < $end);
+        }
+
+        $overage = [];
+        foreach ($months as $timestamp => $selectedByClient) {
+            $start = CarbonImmutable::createFromTimestamp($timestamp, $timezone);
+            $end = $start->addMonth()->startOfMonth();
+            $remaining = $allowances;
+            $monthEntries = $this->entriesForPeriod(array_keys($selectedByClient), $start, $end)->get()
+                ->sortBy(fn (TimeEntry $entry): array => [$this->entryStartTimestamp($entry), $entry->id]);
+
+            foreach ($monthEntries as $entry) {
+                $clientId = (int) $entry->getAttribute('retainer_client_id');
+                $seconds = $this->secondsInMonth($entry, $start, $end);
+                $covered = min($remaining[$clientId], $seconds);
+                $remaining[$clientId] -= $covered;
+                if (isset($selectedByClient[$clientId][$entry->id])) {
+                    $overage[$entry->id] = ($overage[$entry->id] ?? 0) + $seconds - $covered;
+                }
+            }
+        }
+
+        return $overage;
+    }
+
+    private function entryStartTimestamp(TimeEntry $entry): int
+    {
+        return $entry->retainer_start_timestamp ?? $entry->start_time->getTimestamp();
+    }
+
+    /**
+     * @param  list<int>  $clientIds
+     * @return Builder<TimeEntry>
+     */
+    private function entriesForPeriod(array $clientIds, CarbonImmutable $start, CarbonImmutable $end): Builder
+    {
         $storageTimezone = config()->string('app.timezone');
-        $start = $monthStart->setTimezone($storageTimezone);
-        $end = $nextReset->setTimezone($storageTimezone);
-
+        $start = $start->setTimezone($storageTimezone);
+        $end = $end->setTimezone($storageTimezone);
         $clientColumn = 'coalesce(projects.client_id, time_entries.client_id)';
-        $clientIds = $clients->pluck('id')->all();
 
-        $entries = TimeEntry::query()
+        return TimeEntry::query()
             ->completed()
             ->leftJoin('projects', 'projects.id', '=', 'time_entries.project_id')
             ->where(function (Builder $query) use ($clientIds): void {
@@ -80,22 +149,8 @@ class RetainerBalances
                         ->where('end_time', '>', $start->subDay());
                 });
             })
-            ->select(['time_entries.start_time', 'time_entries.end_time', 'time_entries.duration', 'retainer_start_timestamp', 'retainer_end_timestamp'])
-            ->selectRaw($clientColumn.' as retainer_client_id')
-            ->cursor();
-
-        $usedByClient = [];
-        foreach ($entries as $entry) {
-            $clientId = (int) $entry->getAttribute('retainer_client_id');
-            $usedByClient[$clientId] = ($usedByClient[$clientId] ?? 0) + $this->secondsInMonth($entry, $start, $end);
-        }
-
-        return $clients->map(fn (Client $client): RetainerBalance => new RetainerBalance(
-            $client,
-            (int) round((float) $client->monthly_retainer_hours * 3600),
-            $usedByClient[$client->id] ?? 0,
-            $nextReset,
-        ));
+            ->select(['time_entries.id', 'time_entries.start_time', 'time_entries.end_time', 'time_entries.duration', 'retainer_start_timestamp', 'retainer_end_timestamp'])
+            ->selectRaw($clientColumn.' as retainer_client_id');
     }
 
     private function secondsInMonth(TimeEntry $entry, CarbonImmutable $start, CarbonImmutable $end): int

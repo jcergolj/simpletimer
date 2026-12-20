@@ -200,7 +200,7 @@ class TimeEntry extends Model
             $projectRate = $this->project->hourlyRate;
 
             if ($this->project->relationLoaded('client')) {
-                $projectClientRate = $this->project->client->hourlyRate;
+                $projectClientRate = $this->project->client->hourlyRate ?? null;
             }
         }
 
@@ -214,6 +214,27 @@ class TimeEntry extends Model
             ?? $clientRate
             ?? $fallbackRate
             ?? auth()->user()?->hourlyRate;
+    }
+
+    public function retainerClient(): ?Client
+    {
+        $client = $this->project->client ?? $this->client;
+
+        return $client?->monthly_retainer_hours !== null ? $client : null;
+    }
+
+    public function calculateBillableEarnings(int $overageSeconds = 0): ?Money
+    {
+        if ($this->retainerClient() === null) {
+            return $this->calculateEarnings();
+        }
+
+        return $overageSeconds > 0 ? $this->getEffectiveHourlyRate()?->earnings($overageSeconds) : null;
+    }
+
+    public function billableHourlyRate(int $overageSeconds = 0): ?Money
+    {
+        return $this->retainerClient() === null || $overageSeconds > 0 ? $this->getEffectiveHourlyRate() : null;
     }
 
     public function calculateEarnings(): ?Money

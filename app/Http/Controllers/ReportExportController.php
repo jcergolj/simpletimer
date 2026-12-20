@@ -17,7 +17,8 @@ class ReportExportController extends Controller
             $reportData->timeEntries,
             $reportData->earningsByCurrency,
             $reportData->totalHours,
-            $reportData->projectTotals
+            $reportData->projectTotals,
+            $reportData->overageByEntry,
         );
 
         $filename = 'time_report_'.now()->format('Y_m_d_H_i_s').'.csv';

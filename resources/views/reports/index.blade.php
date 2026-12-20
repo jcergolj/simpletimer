@@ -253,10 +253,10 @@
                                              <div class="font-mono text-gray-900">{{ App\ValueObjects\Duration::formatSeconds($timeEntry->duration) }}</div>
                                     </td>
                                     <td class="py-4 px-6 text-gray-900">
-                                        {{ $timeEntry->getEffectiveHourlyRate()?->formatted() ?? __('Not set') }}
+                                        {{ $timeEntry->billableHourlyRate($reportData->overageByEntry[$timeEntry->id] ?? 0)?->formatted() ?? ($timeEntry->retainerClient() ? __('Retainer') : __('Not set')) }}
                                     </td>
                                     <td class="py-4 px-6">
-                                        <span class="font-medium text-green-600">{{ $timeEntry->calculateEarnings()?->formatted() ?? '-' }}</span>
+                                        <span class="font-medium text-green-600">{{ $timeEntry->calculateBillableEarnings($reportData->overageByEntry[$timeEntry->id] ?? 0)?->formatted() ?? '-' }}</span>
                                     </td>
                                     <td class="py-4 px-6">
                                         <div class="max-w-xs truncate text-sm text-gray-500">

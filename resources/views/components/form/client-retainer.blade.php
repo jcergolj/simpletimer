@@ -1,4 +1,4 @@
-@props(['id', 'allowance' => null])
+@props(['id', 'allowance' => null, 'billOverage' => false])
 
 <div class="form-control">
     <label class="label" for="{{ $id }}">
@@ -11,4 +11,11 @@
         {{ __('Leave blank if this client doesn’t have a monthly retainer. Use decimal hours, such as 10.5 for 10h 30m. Unused hours do not carry over.') }}
     </p>
     <x-form.error for="monthly_retainer_hours" />
+    <input type="hidden" name="bill_retainer_overage" value="0">
+    <label class="label justify-start gap-2">
+        <input type="checkbox" name="bill_retainer_overage" value="1" class="checkbox"
+               @checked(old('bill_retainer_overage', $billOverage))>
+        <span>{{ __('Bill time above the monthly allowance at the applicable hourly rate') }}</span>
+    </label>
+    <x-form.error for="bill_retainer_overage" />
 </div>

@@ -50,7 +50,7 @@
                 </div>
             </div>
 
-            <x-form.client-retainer :id="'client-retainer-'.$client->id" :allowance="$client->monthly_retainer_hours" />
+            <x-form.client-retainer :id="'client-retainer-'.$client->id" :allowance="$client->monthly_retainer_hours" :bill-overage="$client->bill_retainer_overage" />
 
             <!-- Form Actions -->
             <div class="flex flex-wrap justify-end gap-2">

@@ -17,6 +17,7 @@ abstract class SaveClientRequest extends AppFormRequest
             'hourly_rate.amount' => ['nullable', 'numeric', 'min:0', 'max:100000000'],
             'hourly_rate.currency' => ['required_with:hourly_rate.amount', 'string', Rule::enum(Currency::class)],
             'monthly_retainer_hours' => ['sometimes', 'nullable', 'numeric', 'decimal:0,2', 'min:0.01', 'max:999999.99'],
+            'bill_retainer_overage' => ['sometimes', 'boolean'],
         ];
     }
 
@@ -27,7 +28,7 @@ abstract class SaveClientRequest extends AppFormRequest
         ];
     }
 
-    /** @return array{name: string, hourly_rate: Money|null, monthly_retainer_hours?: string|float|int|null} */
+    /** @return array{name: string, hourly_rate: Money|null, monthly_retainer_hours?: string|float|int|null, bill_retainer_overage?: bool} */
     public function clientAttributes(): array
     {
         $validated = $this->validated();
@@ -38,6 +39,10 @@ abstract class SaveClientRequest extends AppFormRequest
 
         if (array_key_exists('monthly_retainer_hours', $validated)) {
             $attributes['monthly_retainer_hours'] = $validated['monthly_retainer_hours'];
+        }
+
+        if (array_key_exists('bill_retainer_overage', $validated)) {
+            $attributes['bill_retainer_overage'] = $this->boolean('bill_retainer_overage');
         }
 
         return $attributes;

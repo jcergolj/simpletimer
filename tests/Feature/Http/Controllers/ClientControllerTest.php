@@ -52,6 +52,7 @@ final class ClientControllerTest extends TestCase
         $client = Client::query()->where('name', 'Acme Studio')->sole();
 
         $this->assertSame('10.50', $client->monthly_retainer_hours);
+        $this->assertFalse($client->bill_retainer_overage);
 
         $this->flushHeaders();
 
@@ -81,9 +82,11 @@ final class ClientControllerTest extends TestCase
         $this->put(route('clients.update', $client), [
             'name' => $client->name,
             'monthly_retainer_hours' => '12',
+            'bill_retainer_overage' => '1',
         ])->assertOk()->assertSee('<turbo-stream action="refresh">', false);
 
         $this->assertSame('12.00', $client->fresh()->monthly_retainer_hours);
+        $this->assertTrue($client->fresh()->bill_retainer_overage);
     }
 
     #[Test]

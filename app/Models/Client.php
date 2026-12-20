@@ -22,6 +22,7 @@ class Client extends Model
         return [
             'id' => 'integer',
             'monthly_retainer_hours' => 'decimal:2',
+            'bill_retainer_overage' => 'boolean',
         ];
     }
 
