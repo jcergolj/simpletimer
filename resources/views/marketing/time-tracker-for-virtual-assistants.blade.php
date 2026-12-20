@@ -1,6 +1,6 @@
 <x-layouts.marketing
-    title="Time Tracking for Virtual Assistants | SimpleTimer"
-    description="Simple time tracking for independent virtual assistants managing direct clients. Switch clients, track short tasks, apply rates, and export client-ready reports."
+    title="Retainer Hours Tracker for Virtual Assistants | SimpleTimer"
+    description="Track prepaid client hours and see what each client has left this month. SimpleTimer is built for solo virtual assistants who sell monthly hour packages."
     :canonical="route('marketing.time-tracker-for-virtual-assistants')"
 >
     @php
@@ -10,11 +10,12 @@
     <section class="border-b border-[var(--color-border)] py-12 sm:py-18 lg:py-24">
         <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
             <div class="lg:col-span-7">
+                <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-[var(--color-primary)]">{{ __('For solo virtual assistants with monthly hour packages') }}</p>
                 <h1 class="font-display text-4xl leading-[1.1] tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-6xl">
-                    {{ __('Time tracking for virtual assistants') }}
+                    {{ __('See how many hours each client has left this month') }}
                 </h1>
                 <p class="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-text-secondary)] sm:mt-8 sm:text-xl">
-                    {{ __('Switch between clients, log quick tasks, and see how many prepaid hours are left.') }}
+                    {{ __('Your client bought 10 hours, used 8, and just sent another request. See that they have 2 hours left before you say yes, without updating a separate spreadsheet.') }}
                 </p>
                 <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:gap-4">
                     @auth
@@ -27,7 +28,7 @@
                 <p class="mt-3 text-sm text-[var(--color-text-muted)] sm:mt-4">{{ __('60-day trial. Then €59/year for the managed version.') }}</p>
             </div>
             <div class="min-w-0 lg:col-span-5">
-                <x-documentation.demo file="restart-timer-from-recent-entries" :label="__('Watch: Start again from a recent entry')" :alt="__('Click Start on a recent entry to begin a new session for the same client and project.')" height="672" />
+                <x-documentation.demo file="check-retainer-balances" :label="__('Watch: Check retainer balances')" :alt="__('Open View all retainers from the Dashboard to see each client’s hours left.')" height="672" />
             </div>
         </div>
     </section>
@@ -75,12 +76,11 @@
                 </figure>
                 <figure class="overflow-hidden rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-lg">
                     <div class="p-3 sm:p-5">
-                        <x-documentation.demo file="check-retainer-balances" :label="__('Watch: Check retainer balances')" :alt="__('Open View all retainers from the Dashboard to see each client’s hours left.')" height="672" />
+                        <x-documentation.demo file="restart-timer-from-recent-entries" :label="__('Watch: Start again from a recent entry')" :alt="__('Click Start on a recent entry to begin a new session for the same client and project.')" height="672" />
                     </div>
                     <figcaption class="p-6">
-                        <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('Know what’s left before saying yes') }}</h3>
-                        <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('If a client has 2 hours left and the next task needs 3, you can ask for approval for the extra hour or agree to move the task to next month.') }}</p>
-                        <a href="{{ route('blog.show', 'what-to-say-when-prepaid-hours-run-low') }}" class="mt-3 inline-block font-semibold underline underline-offset-4">{{ __('See a copyable client email') }}</a>
+                        <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('Switch back to a recent client') }}</h3>
+                        <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('Restart from a recent entry. When you stop the timer, the time counts toward that client’s monthly allowance.') }}</p>
                     </figcaption>
                 </figure>
             </div>
@@ -93,6 +93,7 @@
                     <p class="text-sm font-semibold uppercase tracking-wider text-[var(--color-primary)]">{{ __('Reports') }}</p>
                     <h3 class="mt-3 text-3xl font-display text-[var(--color-text)]">{{ __('Give clients a clear record of the work') }}</h3>
                     <p class="mt-4 leading-relaxed text-[var(--color-text-secondary)]">{{ __('Filter the period, client, or project, then export a CSV or PDF for the next step in your existing workflow.') }}</p>
+                    <a href="{{ route('blog.show', 'what-to-say-when-prepaid-hours-run-low') }}" class="mt-3 block font-semibold underline underline-offset-4">{{ __('See what to say when a client’s hours run low') }}</a>
                     <a href="https://www.youtube.com/watch?v=iAdK0C3ZuuM" target="_blank" rel="noopener noreferrer" data-landing-event="va-demo-video" class="btn-secondary mt-6 inline-flex items-center rounded-xl px-6 py-3 font-semibold">{{ __('Watch the 30-second demo') }}</a>
                 </div>
             </div>

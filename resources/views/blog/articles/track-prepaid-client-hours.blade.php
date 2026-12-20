@@ -1,5 +1,9 @@
 <p>To track prepaid client hours, start with the agreed allowance and subtract the completed work it covers. If a client prepays for 10 hours and uses 6h 45m, they have 3h 15m left. Check that balance weekly and share it before the next request is likely to exceed it.</p>
 
+<h2>A monthly hour package in practice</h2>
+<p>Say you’re a solo virtual assistant. One client buys 10 hours a month. You spend 3 hours on inbox triage, 2 hours on scheduling, and 3 hours updating their website. You’ve used 8 hours, so they have 2 left. When they ask you to organize a webinar that you estimate will take 3 hours, you can offer to do the first 2 hours now or ask them to approve 1 extra hour.</p>
+<p>Keep a separate balance for each client. If you already use a timer and a spreadsheet, the number you need before replying is <strong>this month’s allowance minus completed time covered by the package</strong>. In <a href="{{ route('marketing.time-tracker-for-virtual-assistants') }}" class="underline underline-offset-4">SimpleTimer for virtual assistants</a>, set a monthly allowance on each client and check the balances together. The allowance resets each month without rollover.</p>
+
 <h2>Agree on what counts before work starts</h2>
 <p>Write down the hours included, when the period resets, and whether unused time carries over. Confirm whether meetings and email count toward the balance. Agree on when you’ll flag a low balance and who can approve extra work.</p>
 

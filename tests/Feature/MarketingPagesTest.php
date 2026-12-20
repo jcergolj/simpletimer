@@ -109,8 +109,8 @@ final class MarketingPagesTest extends TestCase
             ],
             'virtual assistants' => [
                 'marketing.time-tracker-for-virtual-assistants',
-                'Time Tracking for Virtual Assistants | SimpleTimer',
-                'Time tracking for virtual assistants',
+                'Retainer Hours Tracker for Virtual Assistants | SimpleTimer',
+                'See how many hours each client has left this month',
             ],
         ];
     }
@@ -158,6 +158,18 @@ final class MarketingPagesTest extends TestCase
         $response->assertSee($routeName === 'marketing.time-tracker-for-virtual-assistants'
             ? 'demos/filter-and-export-report.mp4'
             : 'screenshots/reports.png', false);
+    }
+
+    #[Test]
+    public function the_virtual_assistant_page_shows_balances_before_the_timer(): void
+    {
+        $this->get(route('marketing.time-tracker-for-virtual-assistants'))
+            ->assertOk()
+            ->assertSee('Your client bought 10 hours, used 8, and just sent another request.')
+            ->assertSeeInOrder([
+                'demos/check-retainer-balances.mp4',
+                'demos/type-client-project-and-track-time.mp4',
+            ], false);
     }
 
     #[Test]
@@ -221,13 +233,12 @@ final class MarketingPagesTest extends TestCase
         $response = $this->get(route('marketing.time-tracker-for-virtual-assistants'));
 
         $response->assertOk()
-            ->assertSee('Switch between clients, log quick tasks, and see how many prepaid hours are left.')
+            ->assertSee('For solo virtual assistants with monthly hour packages')
             ->assertSee('demos/restart-timer-from-recent-entries.mp4', false)
             ->assertSee('demos/restart-timer-from-recent-entries.gif', false)
             ->assertSee('Switch recent clients quickly')
             ->assertSee('Track short tasks accurately')
             ->assertSee('client-ready CSV or PDF reports')
-            ->assertSee('Know what’s left before saying yes')
             ->assertSee(route('blog.show', 'what-to-say-when-prepaid-hours-run-low'), false)
             ->assertSee('Watch the 30-second demo')
             ->assertSee('€59')
@@ -263,6 +274,8 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('"@type":"BlogPosting"', false)
             ->assertSee('demos/check-retainer-balances.mp4', false)
             ->assertSee('demos/check-retainer-balances.gif', false)
+            ->assertSee('You’ve used 8 hours, so they have 2 left.')
+            ->assertSee('href="'.route('marketing.time-tracker-for-virtual-assistants').'"', false)
             ->assertSee('See where your client hours went.')
             ->assertSee('Tell us how you track prepaid hours.')
             ->assertSee('href="'.route('register').'"', false)
