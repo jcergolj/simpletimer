@@ -1,17 +1,12 @@
-<p>Use <strong>one allowance for the client</strong> and log time under <strong>each project</strong>. That gives you one balance to share and a breakdown of where the hours went.</p>
+<p>Give the client <strong>one pot of hours</strong>. Write down which project each job belongs to, so you can see both where the time went and how much is left.</p>
 
 <x-documentation.demo file="filter-and-export-report" label="Watch: Run one report for the client’s work" alt="Filter a report by client and dates, then run it and find Export CSV." height="800" />
 
-<h2>Set one allowance for the client</h2>
-<p>In SimpleTimer, open <strong>Clients → Edit → Retainer settings</strong> and enter the <strong>Monthly allowance (hours)</strong>. For 10 hours 30 minutes, enter <code>10.5</code>.</p>
-<p>Completed time across all of the client’s projects counts toward the allowance. It resets monthly without rollover. Set the reset timezone in <strong>Settings → Preferences</strong>.</p>
+<h2>Set the hours once</h2>
+<p>Open <strong>Clients → Edit → Retainer settings</strong>. For 10 hours 30 minutes a month, enter <code>10.5</code>. Finished work on any of the client’s projects counts.</p>
 
-<h2>See the project breakdown without splitting the balance</h2>
-<p>With a 10h 30m allowance, you log 3h on website updates, 2h 30m on email campaigns, and 1h on support. That’s <strong>6h 30m used and 4h left</strong>.</p>
-<p>Filter the report by client and dates, then <strong>leave Project blank</strong> to include all projects. Check the Retainers page for the remaining calendar-month balance.</p>
-<p>If an entry crosses the monthly reset, SimpleTimer splits the time between the two retainer months. Check that entry separately when reconciling a date-filtered report.</p>
+<h2>See all the work in one report</h2>
+<p>Pick the client and dates. <strong>Leave Project blank</strong> to see all their projects. To see the hours left this month, open <strong>Retainers</strong>.</p>
 
 <h2 id="spreadsheet">Use a spreadsheet when only some projects count</h2>
-<p>For a custom period or an agreement covering selected projects, <strong>export the report to CSV</strong>. In your sheet, keep one row per covered project. In this example, add <code>3:00</code>, <code>2:30</code>, and <code>1:00</code>, then subtract the sum from <code>10:30</code>.</p>
-<p>Adjust entries that span your custom reset and record any credit you carry forward. Use a duration format such as <code>[h]:mm</code> so totals don’t wrap at 24 hours. <strong>Share the balance from your sheet</strong> if the retainer excludes some of the client’s projects.</p>
-<p>How do you split prepaid time across projects? <a href="{{ route('home') }}#contact" class="underline underline-offset-4">Tell us how you do it</a>.</p>
+<p>SimpleTimer counts all the client’s projects. If only some are included, download the report and <strong>subtract just the hours for those projects</strong> from what the client paid for.</p>

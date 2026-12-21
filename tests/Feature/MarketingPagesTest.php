@@ -273,10 +273,10 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('type="application/ld+json"', false)
             ->assertSee('"@type":"BlogPosting"', false)
             ->assertSee('demos/check-retainer-balances.mp4', false)
-            ->assertSeeInOrder(['demos/check-retainer-balances.gif', 'Check the balance before taking on the next task'], false)
+            ->assertSeeInOrder(['demos/check-retainer-balances.gif', 'Check the hours before you say yes'], false)
             ->assertSee('Switch an existing client to a monthly retainer')
             ->assertSee('demos/convert-client-to-retainer.gif', false)
-            ->assertSee('You’ve used 8 hours, so they have 2 left.')
+            ->assertSee('2 hours left')
             ->assertSee('href="'.route('marketing.time-tracker-for-virtual-assistants').'"', false)
             ->assertSee('See where your client hours went.')
             ->assertSee('Tell us how you track prepaid hours.')
@@ -286,7 +286,7 @@ final class MarketingPagesTest extends TestCase
         $this->get('/blog/prepare-a-freelance-invoice')
             ->assertOk()
             ->assertSee('demos/filter-and-export-report.mp4', false)
-            ->assertSeeInOrder(['demos/filter-and-export-report.gif', 'Group work by project and rate'], false);
+            ->assertSeeInOrder(['demos/filter-and-export-report.gif', 'Show what each job cost'], false);
 
         $this->get('/blog/unknown-article')->assertNotFound();
 
@@ -310,7 +310,7 @@ final class MarketingPagesTest extends TestCase
         $guides = [
             'what-to-say-when-prepaid-hours-run-low' => ['check-retainer-balances', 'Copy this email'],
             'track-prepaid-hours-across-projects' => ['filter-and-export-report', 'Use a spreadsheet when only some projects count'],
-            'should-unused-retainer-hours-roll-over' => ['check-retainer-balances', 'Capped rollover:'],
+            'should-unused-retainer-hours-roll-over' => ['check-retainer-balances', 'What happens to 3 unused hours?'],
         ];
 
         $index = $this->get(route('blog.index'))->assertOk();
