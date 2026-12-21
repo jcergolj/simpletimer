@@ -71,7 +71,7 @@
                     </div>
                     <figcaption class="p-6">
                         <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('Track the task in one click') }}</h3>
-                        <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('Start or stop a timer for the client and project you are working on.') }}</p>
+                        <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('If the right client and project are already selected, just click Start Timer. Click Stop Timer when you’re done to save your time.') }}</p>
                     </figcaption>
                 </figure>
                 <figure class="overflow-hidden rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-lg">
