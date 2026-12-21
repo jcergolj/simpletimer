@@ -75,7 +75,7 @@
 
                 <!-- Desktop XL: Single line layout -->
                 <div class="hidden xl:block" data-responsive-form-layout>
-                    <div class="flex items-end gap-4 mb-4">
+                    <div class="flex items-end gap-4">
                         <div class="flex-1">
                             <label class="label">{{ __('Client') }}</label>
                             <select name="client_id" class="input-field" aria-label="{{ __('Client') }}">
@@ -138,36 +138,37 @@
                         </div>
                     </div>
                 </div>
-                <div class="flex flex-wrap gap-2 justify-between items-center">
-                    <a href="{{ route('report-exports.show', request()->all()) }}" class="btn-export" data-turbo="false" download>
-                        <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                        </svg>
-                        <span class="leading-none">{{ __('Export CSV') }}</span>
-                    </a>
-
-                    <!-- Summary Stats Inline -->
-                    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                        <div>
-                            <div class="text-gray-500">{{ __('Total Hours') }}</div>
-                            <div class="text-lg font-bold text-gray-900">{{ number_format($reportData->totalHours, 1) }}h</div>
-                        </div>
-                        <div>
-                            <div class="text-gray-500">{{ __('Total Earnings') }}</div>
-                            @if($reportData->earningsByCurrency->isNotEmpty())
-                                <div class="text-lg font-bold text-gray-900">
-                                    @foreach($reportData->earningsByCurrency as $currencyCode => $totalMoney)
-                                        <div>{{ $totalMoney->formatted() }} ({{ $currencyCode }})</div>
-                                    @endforeach
-                                </div>
-                            @else
-                                <div class="text-lg font-bold text-gray-900">{{ __('No earnings') }}</div>
-                            @endif
-                        </div>
-                    </div>
-                </div>
             </form>
         </div>
+
+        <section class="card card-padded" aria-labelledby="report-results-heading">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="report-results-heading" class="text-lg font-semibold text-gray-900">{{ __('Report results') }}</h2>
+                <a href="{{ route('report-exports.show', request()->all()) }}" class="btn-export" data-turbo="false" download>
+                    <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span class="leading-none">{{ __('Export CSV') }}</span>
+                </a>
+            </div>
+
+            <dl class="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+                <div>
+                    <dt class="text-gray-500">{{ __('Total Hours') }}</dt>
+                    <dd class="text-lg font-bold tabular-nums text-gray-900">{{ number_format($reportData->totalHours, 1) }}h</dd>
+                </div>
+                <div>
+                    <dt class="text-gray-500">{{ __('Total Earnings') }}</dt>
+                    <dd class="text-lg font-bold tabular-nums text-gray-900">
+                        @forelse($reportData->earningsByCurrency as $currencyCode => $totalMoney)
+                            <div>{{ $totalMoney->formatted() }} ({{ $currencyCode }})</div>
+                        @empty
+                            {{ __('No earnings') }}
+                        @endforelse
+                    </dd>
+                </div>
+            </dl>
+        </section>
 
         <!-- Project Summary -->
         @if($reportData->projectTotals->isNotEmpty())

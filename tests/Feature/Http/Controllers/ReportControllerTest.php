@@ -44,6 +44,17 @@ final class ReportControllerTest extends TestCase
         $response = $this->actingAs($user)->get(route('reports.index', ['client_id' => $client->id]));
 
         $response->assertOk()
+            ->assertSeeInOrder([
+                'Clear Filters',
+                '</form>',
+                'Report results',
+                e(route('report-exports.show', ['client_id' => $client->id])),
+                'Export CSV',
+                'Total Hours',
+                '2.0h',
+                'Total Earnings',
+                'Summary by project',
+            ], false)
             ->assertSee('project-only target')
             ->assertSee('direct target')
             ->assertDontSee('unrelated entry');
