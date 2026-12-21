@@ -76,11 +76,11 @@
                 </figure>
                 <figure class="overflow-hidden rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-lg">
                     <div class="p-3 sm:p-5">
-                        <x-documentation.demo file="restart-timer-from-recent-entries" :label="__('Watch: Start again from a recent entry')" :alt="__('Click Start on a recent entry to begin a new session for the same client and project.')" height="672" />
+                        <x-documentation.demo file="restart-timer-from-recent-entries" :label="__('Watch: Click Start under Recent time entries')" :alt="__('Click Start beside Acme Creative under Recent time entries. A new timer starts for Acme Creative and Design support.')" height="672" />
                     </div>
                     <figcaption class="p-6">
-                        <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('Switch back to a recent client') }}</h3>
-                        <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('Restart from a recent entry. When you stop the timer, the time counts toward that client’s monthly allowance.') }}</p>
+                        <h3 class="text-xl font-display text-[var(--color-text)]">{{ __('Start a new timer from a past entry') }}</h3>
+                        <p class="mt-2 text-[var(--color-text-secondary)]">{{ __('Under Recent time entries, click Start on a past entry. SimpleTimer starts a new timer for the same client and project.') }}</p>
                     </figcaption>
                 </figure>
             </div>
