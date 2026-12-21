@@ -273,7 +273,7 @@ final class MarketingPagesTest extends TestCase
             ->assertSee('type="application/ld+json"', false)
             ->assertSee('"@type":"BlogPosting"', false)
             ->assertSee('demos/check-retainer-balances.mp4', false)
-            ->assertSee('demos/check-retainer-balances.gif', false)
+            ->assertSeeInOrder(['demos/check-retainer-balances.gif', 'Check the balance before taking on the next task'], false)
             ->assertSee('Switch an existing client to a monthly retainer')
             ->assertSee('demos/convert-client-to-retainer.gif', false)
             ->assertSee('You’ve used 8 hours, so they have 2 left.')
@@ -286,15 +286,14 @@ final class MarketingPagesTest extends TestCase
         $this->get('/blog/prepare-a-freelance-invoice')
             ->assertOk()
             ->assertSee('demos/filter-and-export-report.mp4', false)
-            ->assertSee('demos/filter-and-export-report.gif', false)
-            ->assertSee('Group work by project and rate');
+            ->assertSeeInOrder(['demos/filter-and-export-report.gif', 'Group work by project and rate'], false);
 
         $this->get('/blog/unknown-article')->assertNotFound();
 
         $this->get('/blog/stop-losing-track-of-client-hours')
             ->assertOk()
             ->assertSee('<title>How to stop losing track of client hours | SimpleTimer</title>', false)
-            ->assertSee('Switch the timer when you switch clients')
+            ->assertSeeInOrder(['<strong>Switch the timer when you switch clients.</strong>', 'demos/restart-timer-from-recent-entries.gif', 'Log quick tasks while they’re fresh'], false)
             ->assertSee('Start your free trial');
 
         $this->get('/sitemap.xml')
@@ -309,16 +308,16 @@ final class MarketingPagesTest extends TestCase
     public function readers_can_find_the_new_retainer_guides(): void
     {
         $guides = [
-            'what-to-say-when-prepaid-hours-run-low' => 'Copy this email',
-            'track-prepaid-hours-across-projects' => 'Use a spreadsheet for exceptions',
-            'should-unused-retainer-hours-roll-over' => 'Capped rollover:',
+            'what-to-say-when-prepaid-hours-run-low' => ['check-retainer-balances', 'Copy this email'],
+            'track-prepaid-hours-across-projects' => ['filter-and-export-report', 'Use a spreadsheet when only some projects count'],
+            'should-unused-retainer-hours-roll-over' => ['check-retainer-balances', 'Capped rollover:'],
         ];
 
         $index = $this->get(route('blog.index'))->assertOk();
 
         $sitemap = $this->get(route('sitemap'))->assertOk();
 
-        foreach ($guides as $slug => $section) {
+        foreach ($guides as $slug => [$demo, $section]) {
             $url = route('blog.show', $slug);
 
             $index->assertSee($url, false);
@@ -326,7 +325,7 @@ final class MarketingPagesTest extends TestCase
 
             $this->get($url)->assertOk()
                 ->assertSee('rel="canonical" href="'.$url.'"', false)
-                ->assertSee($section);
+                ->assertSeeInOrder(['demos/'.$demo.'.gif', $section], false);
         }
     }
 
